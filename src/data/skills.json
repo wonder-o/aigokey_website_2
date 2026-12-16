@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2026-12-15T20:23:23.626Z",
+  "lastSyncedAt": "2026-12-16T12:30:16.492Z",
   "skills": [
     {
       "id": "anthropic-xlsx",
@@ -19,9 +19,9 @@
       "branch": "main",
       "path": "skills/xlsx",
       "source": "Anthropic",
-      "stars": 208378,
-      "forks": 24408,
-      "repoUpdatedAt": "2026-12-15T20:20:07Z",
+      "stars": 208590,
+      "forks": 24427,
+      "repoUpdatedAt": "2026-12-16T12:26:37Z",
       "rating": 9.5,
       "dimensions": {
         "usefulness": 9.8,
@@ -74,7 +74,7 @@
         "en": "Analyses, charts, models, or workbooks"
       },
       "license": "NOASSERTION",
-      "openIssues": 1631,
+      "openIssues": 1628,
       "available": true
     },
     {
@@ -94,9 +94,9 @@
       "branch": "main",
       "path": "skills/.curated/openai-docs",
       "source": "OpenAI",
-      "stars": 30197,
-      "forks": 2249,
-      "repoUpdatedAt": "2026-12-15T20:12:12Z",
+      "stars": 30333,
+      "forks": 2258,
+      "repoUpdatedAt": "2026-12-16T12:27:04Z",
       "rating": 9.5,
       "dimensions": {
         "usefulness": 9.8,
@@ -149,7 +149,7 @@
         "en": "Sourced findings, notes, or research documents"
       },
       "license": "NOASSERTION",
-      "openIssues": 306,
+      "openIssues": 309,
       "available": true
     },
     {
@@ -169,9 +169,9 @@
       "branch": "main",
       "path": "skills/systematic-debugging",
       "source": "Superpowers",
-      "stars": 338422,
-      "forks": 30202,
-      "repoUpdatedAt": "2026-12-15T20:22:28Z",
+      "stars": 338945,
+      "forks": 30239,
+      "repoUpdatedAt": "2026-12-16T12:29:20Z",
       "rating": 9.4,
       "dimensions": {
         "usefulness": 9.8,
@@ -224,7 +224,7 @@
         "en": "Code, tests, or reviewable changes"
       },
       "license": "MIT",
-      "openIssues": 242,
+      "openIssues": 243,
       "available": true
     },
     {
@@ -245,9 +245,9 @@
       "branch": "main",
       "path": "skills/docx",
       "source": "Anthropic",
-      "stars": 208378,
-      "forks": 24408,
-      "repoUpdatedAt": "2026-12-15T20:20:07Z",
+      "stars": 208590,
+      "forks": 24427,
+      "repoUpdatedAt": "2026-12-16T12:26:37Z",
       "rating": 9.4,
       "dimensions": {
         "usefulness": 9.7,
@@ -300,7 +300,7 @@
         "en": "Deliverable documents with visual verification"
       },
       "license": "NOASSERTION",
-      "openIssues": 1631,
+      "openIssues": 1628,
       "available": true
     },
     {
@@ -321,9 +321,9 @@
       "branch": "main",
       "path": "skills/pptx",
       "source": "Anthropic",
-      "stars": 208378,
-      "forks": 24408,
-      "repoUpdatedAt": "2026-12-15T20:20:07Z",
+      "stars": 208590,
+      "forks": 24427,
+      "repoUpdatedAt": "2026-12-16T12:26:37Z",
       "rating": 9.4,
       "dimensions": {
         "usefulness": 9.7,
@@ -376,7 +376,7 @@
         "en": "Designs, visual assets, or implementation guidance"
       },
       "license": "NOASSERTION",
-      "openIssues": 1631,
+      "openIssues": 1628,
       "available": true
     },
     {
@@ -396,9 +396,9 @@
       "branch": "main",
       "path": "skills/.curated/playwright",
       "source": "OpenAI",
-      "stars": 30197,
-      "forks": 2249,
-      "repoUpdatedAt": "2026-12-15T20:12:12Z",
+      "stars": 30333,
+      "forks": 2258,
+      "repoUpdatedAt": "2026-12-16T12:27:04Z",
       "rating": 9.4,
       "dimensions": {
         "usefulness": 9.8,
@@ -453,7 +453,7 @@
         "en": "Code, tests, or reviewable changes"
       },
       "license": "NOASSERTION",
-      "openIssues": 306,
+      "openIssues": 309,
       "available": true
     },
     {
@@ -473,9 +473,9 @@
       "branch": "main",
       "path": "skills/test-driven-development",
       "source": "Superpowers",
-      "stars": 338422,
-      "forks": 30202,
-      "repoUpdatedAt": "2026-12-15T20:22:28Z",
+      "stars": 338945,
+      "forks": 30239,
+      "repoUpdatedAt": "2026-12-16T12:29:20Z",
       "rating": 9.3,
       "dimensions": {
         "usefulness": 9.6,
@@ -529,8 +529,462 @@
         "en": "Code, tests, or reviewable changes"
       },
       "license": "MIT",
-      "openIssues": 242,
+      "openIssues": 243,
       "available": true
+    },
+    {
+      "id": "superpowers-parallel-agents",
+      "name": "Dispatching Parallel Agents",
+      "description": {
+        "zh": "识别彼此独立且没有共享状态的任务，并协调多个 Agent 并行推进。",
+        "en": "Identify independent tasks without shared state and coordinate multiple agents to work on them in parallel."
+      },
+      "category": "project",
+      "professions": [
+        "developer",
+        "manager",
+        "researcher"
+      ],
+      "repo": "obra/superpowers",
+      "branch": "main",
+      "path": "skills/dispatching-parallel-agents",
+      "source": "Superpowers",
+      "stars": 338945,
+      "forks": 30239,
+      "openIssues": 243,
+      "license": "MIT",
+      "repoUpdatedAt": "2026-12-16T12:29:20Z",
+      "rating": 9.3,
+      "dimensions": {
+        "usefulness": 9.3,
+        "reliability": 9.3,
+        "ease": 8.8,
+        "maintenance": 9.4,
+        "documentation": 8.9,
+        "safety": 9.1
+      },
+      "review": {
+        "zh": "用明确的步骤和检查点组织工程任务，适合降低多任务协作中的遗漏。",
+        "en": "Organizes engineering work with explicit steps and checkpoints to reduce omissions across multiple tasks."
+      },
+      "bestFor": {
+        "zh": "实施规划、并行协作与分支收尾",
+        "en": "Implementation planning, parallel collaboration, and branch completion"
+      },
+      "caution": {
+        "zh": "涉及多 Agent 或分支操作时，应先确认任务独立性和共享状态。",
+        "en": "Confirm task independence and shared state before multi-agent or branch operations."
+      },
+      "tags": [
+        "agents",
+        "parallel",
+        "coordination"
+      ],
+      "official": false,
+      "featured": false,
+      "available": true,
+      "difficulty": "advanced",
+      "maturity": "growing",
+      "setupTimeMinutes": 10,
+      "risk": "medium",
+      "platforms": [
+        "cross-platform"
+      ],
+      "permissions": [
+        "none"
+      ],
+      "taskTypes": [
+        "plan",
+        "execute",
+        "verify"
+      ],
+      "prerequisites": {
+        "zh": "需要明确的任务拆分、验收标准和版本控制环境。",
+        "en": "Requires clear task decomposition, acceptance criteria, and version control."
+      },
+      "outputs": {
+        "zh": "实施结果、验证记录或可集成的分支变更",
+        "en": "Implementation results, verification records, or integrable branch changes"
+      }
+    },
+    {
+      "id": "superpowers-finish-branch",
+      "name": "Finishing a Development Branch",
+      "description": {
+        "zh": "在实现和测试完成后，以结构化方式选择合并、PR、保留或清理开发分支。",
+        "en": "Choose a structured merge, PR, retention, or cleanup path after implementation and tests are complete."
+      },
+      "category": "project",
+      "professions": [
+        "developer",
+        "devops",
+        "manager"
+      ],
+      "repo": "obra/superpowers",
+      "branch": "main",
+      "path": "skills/finishing-a-development-branch",
+      "source": "Superpowers",
+      "stars": 338945,
+      "forks": 30239,
+      "openIssues": 243,
+      "license": "MIT",
+      "repoUpdatedAt": "2026-12-16T12:29:20Z",
+      "rating": 9.3,
+      "dimensions": {
+        "usefulness": 9.3,
+        "reliability": 9.3,
+        "ease": 8.8,
+        "maintenance": 9.4,
+        "documentation": 8.9,
+        "safety": 9.1
+      },
+      "review": {
+        "zh": "用明确的步骤和检查点组织工程任务，适合降低多任务协作中的遗漏。",
+        "en": "Organizes engineering work with explicit steps and checkpoints to reduce omissions across multiple tasks."
+      },
+      "bestFor": {
+        "zh": "实施规划、并行协作与分支收尾",
+        "en": "Implementation planning, parallel collaboration, and branch completion"
+      },
+      "caution": {
+        "zh": "涉及多 Agent 或分支操作时，应先确认任务独立性和共享状态。",
+        "en": "Confirm task independence and shared state before multi-agent or branch operations."
+      },
+      "tags": [
+        "git",
+        "branch",
+        "delivery"
+      ],
+      "official": false,
+      "featured": false,
+      "available": true,
+      "difficulty": "intermediate",
+      "maturity": "growing",
+      "setupTimeMinutes": 10,
+      "risk": "medium",
+      "platforms": [
+        "cross-platform"
+      ],
+      "permissions": [
+        "git",
+        "shell"
+      ],
+      "taskTypes": [
+        "verify",
+        "review",
+        "integrate"
+      ],
+      "prerequisites": {
+        "zh": "需要明确的任务拆分、验收标准和版本控制环境。",
+        "en": "Requires clear task decomposition, acceptance criteria, and version control."
+      },
+      "outputs": {
+        "zh": "实施结果、验证记录或可集成的分支变更",
+        "en": "Implementation results, verification records, or integrable branch changes"
+      }
+    },
+    {
+      "id": "superpowers-subagent-development",
+      "name": "Subagent-Driven Development",
+      "description": {
+        "zh": "按实施计划拆分独立任务，并在当前会话中用子 Agent 分工实现和复核。",
+        "en": "Split an implementation plan into independent tasks and use subagents in the current session for delivery and review."
+      },
+      "category": "project",
+      "professions": [
+        "developer",
+        "architect",
+        "manager"
+      ],
+      "repo": "obra/superpowers",
+      "branch": "main",
+      "path": "skills/subagent-driven-development",
+      "source": "Superpowers",
+      "stars": 338945,
+      "forks": 30239,
+      "openIssues": 243,
+      "license": "MIT",
+      "repoUpdatedAt": "2026-12-16T12:29:20Z",
+      "rating": 9.3,
+      "dimensions": {
+        "usefulness": 9.3,
+        "reliability": 9.3,
+        "ease": 8.8,
+        "maintenance": 9.4,
+        "documentation": 8.9,
+        "safety": 9.1
+      },
+      "review": {
+        "zh": "用明确的步骤和检查点组织工程任务，适合降低多任务协作中的遗漏。",
+        "en": "Organizes engineering work with explicit steps and checkpoints to reduce omissions across multiple tasks."
+      },
+      "bestFor": {
+        "zh": "实施规划、并行协作与分支收尾",
+        "en": "Implementation planning, parallel collaboration, and branch completion"
+      },
+      "caution": {
+        "zh": "涉及多 Agent 或分支操作时，应先确认任务独立性和共享状态。",
+        "en": "Confirm task independence and shared state before multi-agent or branch operations."
+      },
+      "tags": [
+        "agents",
+        "implementation",
+        "review"
+      ],
+      "official": false,
+      "featured": false,
+      "available": true,
+      "difficulty": "advanced",
+      "maturity": "growing",
+      "setupTimeMinutes": 15,
+      "risk": "high",
+      "platforms": [
+        "cross-platform"
+      ],
+      "permissions": [
+        "filesystem",
+        "shell"
+      ],
+      "taskTypes": [
+        "plan",
+        "execute",
+        "review"
+      ],
+      "prerequisites": {
+        "zh": "需要明确的任务拆分、验收标准和版本控制环境。",
+        "en": "Requires clear task decomposition, acceptance criteria, and version control."
+      },
+      "outputs": {
+        "zh": "实施结果、验证记录或可集成的分支变更",
+        "en": "Implementation results, verification records, or integrable branch changes"
+      }
+    },
+    {
+      "id": "superpowers-git-worktrees",
+      "name": "Using Git Worktrees",
+      "description": {
+        "zh": "为功能开发创建隔离工作区，并验证目录、分支和仓库状态，避免干扰当前改动。",
+        "en": "Create isolated workspaces for feature development and verify paths, branches, and repository state without disturbing current changes."
+      },
+      "category": "development",
+      "professions": [
+        "developer",
+        "devops"
+      ],
+      "repo": "obra/superpowers",
+      "branch": "main",
+      "path": "skills/using-git-worktrees",
+      "source": "Superpowers",
+      "stars": 338945,
+      "forks": 30239,
+      "openIssues": 243,
+      "license": "MIT",
+      "repoUpdatedAt": "2026-12-16T12:29:20Z",
+      "rating": 9.3,
+      "dimensions": {
+        "usefulness": 9.3,
+        "reliability": 9.3,
+        "ease": 8.8,
+        "maintenance": 9.4,
+        "documentation": 8.9,
+        "safety": 9.1
+      },
+      "review": {
+        "zh": "把成熟工程实践固化为可重复执行的流程，适合减少实现偏差和返工。",
+        "en": "Turns established engineering practice into a repeatable workflow that reduces implementation drift and rework."
+      },
+      "bestFor": {
+        "zh": "代码实现、架构调整与工程协作",
+        "en": "Implementation, architecture changes, and engineering collaboration"
+      },
+      "caution": {
+        "zh": "可能执行代码或修改仓库，使用前应确认分支、权限与验证范围。",
+        "en": "May execute code or modify a repository; confirm the branch, permissions, and verification scope first."
+      },
+      "tags": [
+        "git",
+        "worktree",
+        "isolation"
+      ],
+      "official": false,
+      "featured": false,
+      "available": true,
+      "difficulty": "intermediate",
+      "maturity": "growing",
+      "setupTimeMinutes": 10,
+      "risk": "medium",
+      "platforms": [
+        "cross-platform"
+      ],
+      "permissions": [
+        "git",
+        "filesystem",
+        "shell"
+      ],
+      "taskTypes": [
+        "configure",
+        "build",
+        "verify"
+      ],
+      "prerequisites": {
+        "zh": "需要可访问的代码仓库和对应开发环境。",
+        "en": "Requires an accessible repository and the relevant development environment."
+      },
+      "outputs": {
+        "zh": "代码、配置、测试或可审查的工程变更",
+        "en": "Code, configuration, tests, or reviewable engineering changes"
+      }
+    },
+    {
+      "id": "superpowers-using-skills",
+      "name": "Using Superpowers",
+      "description": {
+        "zh": "建立先发现、再调用适用 Skill 的工作方式，让 Agent 在任务开始时遵循明确流程。",
+        "en": "Establish a discover-then-invoke workflow so agents follow applicable skill guidance from the start of a task."
+      },
+      "category": "ai-agents",
+      "professions": [
+        "developer",
+        "manager",
+        "operations"
+      ],
+      "repo": "obra/superpowers",
+      "branch": "main",
+      "path": "skills/using-superpowers",
+      "source": "Superpowers",
+      "stars": 338945,
+      "forks": 30239,
+      "openIssues": 243,
+      "license": "MIT",
+      "repoUpdatedAt": "2026-12-16T12:29:20Z",
+      "rating": 9.3,
+      "dimensions": {
+        "usefulness": 9.3,
+        "reliability": 9.3,
+        "ease": 8.8,
+        "maintenance": 9.4,
+        "documentation": 8.9,
+        "safety": 9.1
+      },
+      "review": {
+        "zh": "聚焦 Agent 能力的创建、安装和调试，适合维护可复用的智能工作流。",
+        "en": "Focuses on creating, installing, and debugging agent capabilities for reusable intelligent workflows."
+      },
+      "bestFor": {
+        "zh": "Agent 构建、Skill 管理与运行调试",
+        "en": "Agent building, skill management, and runtime debugging"
+      },
+      "caution": {
+        "zh": "安装或共享能力前应审查来源、指令和所请求的工具权限。",
+        "en": "Review the source, instructions, and requested tool access before installing or sharing capabilities."
+      },
+      "tags": [
+        "skills",
+        "workflow",
+        "agents"
+      ],
+      "official": false,
+      "featured": false,
+      "available": true,
+      "difficulty": "starter",
+      "maturity": "growing",
+      "setupTimeMinutes": 5,
+      "risk": "low",
+      "platforms": [
+        "cross-platform"
+      ],
+      "permissions": [
+        "none"
+      ],
+      "taskTypes": [
+        "research",
+        "plan",
+        "execute"
+      ],
+      "prerequisites": {
+        "zh": "需要 Codex 或兼容 Agent 环境以及目标仓库访问权限。",
+        "en": "Requires Codex or a compatible agent environment and access to the target repository."
+      },
+      "outputs": {
+        "zh": "Skill、Agent 配置、调试报告或安装结果",
+        "en": "Skills, agent configuration, debug reports, or installation results"
+      }
+    },
+    {
+      "id": "superpowers-writing-skills",
+      "name": "Writing Skills",
+      "description": {
+        "zh": "创建、编辑并在部署前验证 Skills 的触发条件、指令结构和实际工作流。",
+        "en": "Create, edit, and verify skill triggers, instruction structure, and real workflows before deployment."
+      },
+      "category": "ai-agents",
+      "professions": [
+        "developer",
+        "operations",
+        "manager"
+      ],
+      "repo": "obra/superpowers",
+      "branch": "main",
+      "path": "skills/writing-skills",
+      "source": "Superpowers",
+      "stars": 338945,
+      "forks": 30239,
+      "openIssues": 243,
+      "license": "MIT",
+      "repoUpdatedAt": "2026-12-16T12:29:20Z",
+      "rating": 9.3,
+      "dimensions": {
+        "usefulness": 9.3,
+        "reliability": 9.3,
+        "ease": 8.8,
+        "maintenance": 9.4,
+        "documentation": 8.9,
+        "safety": 9.1
+      },
+      "review": {
+        "zh": "聚焦 Agent 能力的创建、安装和调试，适合维护可复用的智能工作流。",
+        "en": "Focuses on creating, installing, and debugging agent capabilities for reusable intelligent workflows."
+      },
+      "bestFor": {
+        "zh": "Agent 构建、Skill 管理与运行调试",
+        "en": "Agent building, skill management, and runtime debugging"
+      },
+      "caution": {
+        "zh": "安装或共享能力前应审查来源、指令和所请求的工具权限。",
+        "en": "Review the source, instructions, and requested tool access before installing or sharing capabilities."
+      },
+      "tags": [
+        "skills",
+        "authoring",
+        "testing"
+      ],
+      "official": false,
+      "featured": false,
+      "available": true,
+      "difficulty": "advanced",
+      "maturity": "growing",
+      "setupTimeMinutes": 20,
+      "risk": "medium",
+      "platforms": [
+        "cross-platform"
+      ],
+      "permissions": [
+        "filesystem",
+        "shell"
+      ],
+      "taskTypes": [
+        "build",
+        "edit",
+        "verify"
+      ],
+      "prerequisites": {
+        "zh": "需要 Codex 或兼容 Agent 环境以及目标仓库访问权限。",
+        "en": "Requires Codex or a compatible agent environment and access to the target repository."
+      },
+      "outputs": {
+        "zh": "Skill、Agent 配置、调试报告或安装结果",
+        "en": "Skills, agent configuration, debug reports, or installation results"
+      }
     },
     {
       "id": "anthropic-frontend-design",
@@ -549,9 +1003,9 @@
       "branch": "main",
       "path": "skills/frontend-design",
       "source": "Anthropic",
-      "stars": 208378,
-      "forks": 24408,
-      "repoUpdatedAt": "2026-12-15T20:20:07Z",
+      "stars": 208590,
+      "forks": 24427,
+      "repoUpdatedAt": "2026-12-16T12:26:37Z",
       "rating": 9.3,
       "dimensions": {
         "usefulness": 9.5,
@@ -604,7 +1058,7 @@
         "en": "Designs, visual assets, or implementation guidance"
       },
       "license": "NOASSERTION",
-      "openIssues": 1631,
+      "openIssues": 1628,
       "available": true
     },
     {
@@ -625,9 +1079,9 @@
       "branch": "main",
       "path": "skills/skill-creator",
       "source": "Anthropic",
-      "stars": 208378,
-      "forks": 24408,
-      "repoUpdatedAt": "2026-12-15T20:20:07Z",
+      "stars": 208590,
+      "forks": 24427,
+      "repoUpdatedAt": "2026-12-16T12:26:37Z",
       "rating": 9.3,
       "dimensions": {
         "usefulness": 9.5,
@@ -680,7 +1134,7 @@
         "en": "Organized outputs, automations, or knowledge assets"
       },
       "license": "NOASSERTION",
-      "openIssues": 1631,
+      "openIssues": 1628,
       "available": true
     },
     {
@@ -701,11 +1155,11 @@
       "branch": "main",
       "path": "skills/algorithmic-art",
       "source": "Anthropic",
-      "stars": 208378,
-      "forks": 24408,
-      "openIssues": 1631,
+      "stars": 208590,
+      "forks": 24427,
+      "openIssues": 1628,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T20:20:07Z",
+      "repoUpdatedAt": "2026-12-16T12:26:37Z",
       "rating": 9.3,
       "dimensions": {
         "usefulness": 9.3,
@@ -776,11 +1230,11 @@
       "branch": "main",
       "path": "skills/brand-guidelines",
       "source": "Anthropic",
-      "stars": 208378,
-      "forks": 24408,
-      "openIssues": 1631,
+      "stars": 208590,
+      "forks": 24427,
+      "openIssues": 1628,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T20:20:07Z",
+      "repoUpdatedAt": "2026-12-16T12:26:37Z",
       "rating": 9.3,
       "dimensions": {
         "usefulness": 9.3,
@@ -851,11 +1305,11 @@
       "branch": "main",
       "path": "skills/canvas-design",
       "source": "Anthropic",
-      "stars": 208378,
-      "forks": 24408,
-      "openIssues": 1631,
+      "stars": 208590,
+      "forks": 24427,
+      "openIssues": 1628,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T20:20:07Z",
+      "repoUpdatedAt": "2026-12-16T12:26:37Z",
       "rating": 9.3,
       "dimensions": {
         "usefulness": 9.3,
@@ -926,11 +1380,11 @@
       "branch": "main",
       "path": "skills/doc-coauthoring",
       "source": "Anthropic",
-      "stars": 208378,
-      "forks": 24408,
-      "openIssues": 1631,
+      "stars": 208590,
+      "forks": 24427,
+      "openIssues": 1628,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T20:20:07Z",
+      "repoUpdatedAt": "2026-12-16T12:26:37Z",
       "rating": 9.3,
       "dimensions": {
         "usefulness": 9.3,
@@ -1001,11 +1455,11 @@
       "branch": "main",
       "path": "skills/internal-comms",
       "source": "Anthropic",
-      "stars": 208378,
-      "forks": 24408,
-      "openIssues": 1631,
+      "stars": 208590,
+      "forks": 24427,
+      "openIssues": 1628,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T20:20:07Z",
+      "repoUpdatedAt": "2026-12-16T12:26:37Z",
       "rating": 9.3,
       "dimensions": {
         "usefulness": 9.3,
@@ -1076,11 +1530,11 @@
       "branch": "main",
       "path": "skills/pdf",
       "source": "Anthropic",
-      "stars": 208378,
-      "forks": 24408,
-      "openIssues": 1631,
+      "stars": 208590,
+      "forks": 24427,
+      "openIssues": 1628,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T20:20:07Z",
+      "repoUpdatedAt": "2026-12-16T12:26:37Z",
       "rating": 9.3,
       "dimensions": {
         "usefulness": 9.3,
@@ -1152,11 +1606,11 @@
       "branch": "main",
       "path": "skills/slack-gif-creator",
       "source": "Anthropic",
-      "stars": 208378,
-      "forks": 24408,
-      "openIssues": 1631,
+      "stars": 208590,
+      "forks": 24427,
+      "openIssues": 1628,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T20:20:07Z",
+      "repoUpdatedAt": "2026-12-16T12:26:37Z",
       "rating": 9.3,
       "dimensions": {
         "usefulness": 9.3,
@@ -1227,11 +1681,11 @@
       "branch": "main",
       "path": "skills/theme-factory",
       "source": "Anthropic",
-      "stars": 208378,
-      "forks": 24408,
-      "openIssues": 1631,
+      "stars": 208590,
+      "forks": 24427,
+      "openIssues": 1628,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T20:20:07Z",
+      "repoUpdatedAt": "2026-12-16T12:26:37Z",
       "rating": 9.3,
       "dimensions": {
         "usefulness": 9.3,
@@ -1300,9 +1754,9 @@
       "branch": "main",
       "path": "skills/react-best-practices",
       "source": "Vercel Labs",
-      "stars": 35976,
-      "forks": 3157,
-      "repoUpdatedAt": "2026-12-15T19:02:41Z",
+      "stars": 35994,
+      "forks": 3158,
+      "repoUpdatedAt": "2026-12-16T11:59:01Z",
       "rating": 9.3,
       "dimensions": {
         "usefulness": 9.7,
@@ -1375,9 +1829,9 @@
       "branch": "main",
       "path": "skills/.curated/security-best-practices",
       "source": "OpenAI",
-      "stars": 30197,
-      "forks": 2249,
-      "repoUpdatedAt": "2026-12-15T20:12:12Z",
+      "stars": 30333,
+      "forks": 2258,
+      "repoUpdatedAt": "2026-12-16T12:27:04Z",
       "rating": 9.3,
       "dimensions": {
         "usefulness": 9.6,
@@ -1430,7 +1884,7 @@
         "en": "Risk registers, threat models, or remediation guidance"
       },
       "license": "NOASSERTION",
-      "openIssues": 306,
+      "openIssues": 309,
       "available": true
     },
     {
@@ -1451,11 +1905,11 @@
       "branch": "main",
       "path": "skills/brainstorming",
       "source": "Superpowers",
-      "stars": 338422,
-      "forks": 30202,
-      "openIssues": 242,
+      "stars": 338945,
+      "forks": 30239,
+      "openIssues": 243,
       "license": "MIT",
-      "repoUpdatedAt": "2026-12-15T20:22:28Z",
+      "repoUpdatedAt": "2026-12-16T12:29:20Z",
       "rating": 9.2,
       "dimensions": {
         "usefulness": 9.1,
@@ -1526,11 +1980,11 @@
       "branch": "main",
       "path": "skills/verification-before-completion",
       "source": "Superpowers",
-      "stars": 338422,
-      "forks": 30202,
-      "openIssues": 242,
+      "stars": 338945,
+      "forks": 30239,
+      "openIssues": 243,
       "license": "MIT",
-      "repoUpdatedAt": "2026-12-15T20:22:28Z",
+      "repoUpdatedAt": "2026-12-16T12:29:20Z",
       "rating": 9.2,
       "dimensions": {
         "usefulness": 9.1,
@@ -1585,460 +2039,6 @@
       "available": true
     },
     {
-      "id": "superpowers-parallel-agents",
-      "name": "Dispatching Parallel Agents",
-      "description": {
-        "zh": "识别彼此独立且没有共享状态的任务，并协调多个 Agent 并行推进。",
-        "en": "Identify independent tasks without shared state and coordinate multiple agents to work on them in parallel."
-      },
-      "category": "project",
-      "professions": [
-        "developer",
-        "manager",
-        "researcher"
-      ],
-      "repo": "obra/superpowers",
-      "branch": "main",
-      "path": "skills/dispatching-parallel-agents",
-      "source": "Superpowers",
-      "stars": 338422,
-      "forks": 30202,
-      "openIssues": 242,
-      "license": "MIT",
-      "repoUpdatedAt": "2026-12-15T20:22:28Z",
-      "rating": 9.2,
-      "dimensions": {
-        "usefulness": 9.3,
-        "reliability": 9.3,
-        "ease": 8.8,
-        "maintenance": 9.4,
-        "documentation": 8.9,
-        "safety": 9.1
-      },
-      "review": {
-        "zh": "用明确的步骤和检查点组织工程任务，适合降低多任务协作中的遗漏。",
-        "en": "Organizes engineering work with explicit steps and checkpoints to reduce omissions across multiple tasks."
-      },
-      "bestFor": {
-        "zh": "实施规划、并行协作与分支收尾",
-        "en": "Implementation planning, parallel collaboration, and branch completion"
-      },
-      "caution": {
-        "zh": "涉及多 Agent 或分支操作时，应先确认任务独立性和共享状态。",
-        "en": "Confirm task independence and shared state before multi-agent or branch operations."
-      },
-      "tags": [
-        "agents",
-        "parallel",
-        "coordination"
-      ],
-      "official": false,
-      "featured": false,
-      "available": true,
-      "difficulty": "advanced",
-      "maturity": "growing",
-      "setupTimeMinutes": 10,
-      "risk": "medium",
-      "platforms": [
-        "cross-platform"
-      ],
-      "permissions": [
-        "none"
-      ],
-      "taskTypes": [
-        "plan",
-        "execute",
-        "verify"
-      ],
-      "prerequisites": {
-        "zh": "需要明确的任务拆分、验收标准和版本控制环境。",
-        "en": "Requires clear task decomposition, acceptance criteria, and version control."
-      },
-      "outputs": {
-        "zh": "实施结果、验证记录或可集成的分支变更",
-        "en": "Implementation results, verification records, or integrable branch changes"
-      }
-    },
-    {
-      "id": "superpowers-finish-branch",
-      "name": "Finishing a Development Branch",
-      "description": {
-        "zh": "在实现和测试完成后，以结构化方式选择合并、PR、保留或清理开发分支。",
-        "en": "Choose a structured merge, PR, retention, or cleanup path after implementation and tests are complete."
-      },
-      "category": "project",
-      "professions": [
-        "developer",
-        "devops",
-        "manager"
-      ],
-      "repo": "obra/superpowers",
-      "branch": "main",
-      "path": "skills/finishing-a-development-branch",
-      "source": "Superpowers",
-      "stars": 338422,
-      "forks": 30202,
-      "openIssues": 242,
-      "license": "MIT",
-      "repoUpdatedAt": "2026-12-15T20:22:28Z",
-      "rating": 9.2,
-      "dimensions": {
-        "usefulness": 9.3,
-        "reliability": 9.3,
-        "ease": 8.8,
-        "maintenance": 9.4,
-        "documentation": 8.9,
-        "safety": 9.1
-      },
-      "review": {
-        "zh": "用明确的步骤和检查点组织工程任务，适合降低多任务协作中的遗漏。",
-        "en": "Organizes engineering work with explicit steps and checkpoints to reduce omissions across multiple tasks."
-      },
-      "bestFor": {
-        "zh": "实施规划、并行协作与分支收尾",
-        "en": "Implementation planning, parallel collaboration, and branch completion"
-      },
-      "caution": {
-        "zh": "涉及多 Agent 或分支操作时，应先确认任务独立性和共享状态。",
-        "en": "Confirm task independence and shared state before multi-agent or branch operations."
-      },
-      "tags": [
-        "git",
-        "branch",
-        "delivery"
-      ],
-      "official": false,
-      "featured": false,
-      "available": true,
-      "difficulty": "intermediate",
-      "maturity": "growing",
-      "setupTimeMinutes": 10,
-      "risk": "medium",
-      "platforms": [
-        "cross-platform"
-      ],
-      "permissions": [
-        "git",
-        "shell"
-      ],
-      "taskTypes": [
-        "verify",
-        "review",
-        "integrate"
-      ],
-      "prerequisites": {
-        "zh": "需要明确的任务拆分、验收标准和版本控制环境。",
-        "en": "Requires clear task decomposition, acceptance criteria, and version control."
-      },
-      "outputs": {
-        "zh": "实施结果、验证记录或可集成的分支变更",
-        "en": "Implementation results, verification records, or integrable branch changes"
-      }
-    },
-    {
-      "id": "superpowers-subagent-development",
-      "name": "Subagent-Driven Development",
-      "description": {
-        "zh": "按实施计划拆分独立任务，并在当前会话中用子 Agent 分工实现和复核。",
-        "en": "Split an implementation plan into independent tasks and use subagents in the current session for delivery and review."
-      },
-      "category": "project",
-      "professions": [
-        "developer",
-        "architect",
-        "manager"
-      ],
-      "repo": "obra/superpowers",
-      "branch": "main",
-      "path": "skills/subagent-driven-development",
-      "source": "Superpowers",
-      "stars": 338422,
-      "forks": 30202,
-      "openIssues": 242,
-      "license": "MIT",
-      "repoUpdatedAt": "2026-12-15T20:22:28Z",
-      "rating": 9.2,
-      "dimensions": {
-        "usefulness": 9.3,
-        "reliability": 9.3,
-        "ease": 8.8,
-        "maintenance": 9.4,
-        "documentation": 8.9,
-        "safety": 9.1
-      },
-      "review": {
-        "zh": "用明确的步骤和检查点组织工程任务，适合降低多任务协作中的遗漏。",
-        "en": "Organizes engineering work with explicit steps and checkpoints to reduce omissions across multiple tasks."
-      },
-      "bestFor": {
-        "zh": "实施规划、并行协作与分支收尾",
-        "en": "Implementation planning, parallel collaboration, and branch completion"
-      },
-      "caution": {
-        "zh": "涉及多 Agent 或分支操作时，应先确认任务独立性和共享状态。",
-        "en": "Confirm task independence and shared state before multi-agent or branch operations."
-      },
-      "tags": [
-        "agents",
-        "implementation",
-        "review"
-      ],
-      "official": false,
-      "featured": false,
-      "available": true,
-      "difficulty": "advanced",
-      "maturity": "growing",
-      "setupTimeMinutes": 15,
-      "risk": "high",
-      "platforms": [
-        "cross-platform"
-      ],
-      "permissions": [
-        "filesystem",
-        "shell"
-      ],
-      "taskTypes": [
-        "plan",
-        "execute",
-        "review"
-      ],
-      "prerequisites": {
-        "zh": "需要明确的任务拆分、验收标准和版本控制环境。",
-        "en": "Requires clear task decomposition, acceptance criteria, and version control."
-      },
-      "outputs": {
-        "zh": "实施结果、验证记录或可集成的分支变更",
-        "en": "Implementation results, verification records, or integrable branch changes"
-      }
-    },
-    {
-      "id": "superpowers-git-worktrees",
-      "name": "Using Git Worktrees",
-      "description": {
-        "zh": "为功能开发创建隔离工作区，并验证目录、分支和仓库状态，避免干扰当前改动。",
-        "en": "Create isolated workspaces for feature development and verify paths, branches, and repository state without disturbing current changes."
-      },
-      "category": "development",
-      "professions": [
-        "developer",
-        "devops"
-      ],
-      "repo": "obra/superpowers",
-      "branch": "main",
-      "path": "skills/using-git-worktrees",
-      "source": "Superpowers",
-      "stars": 338422,
-      "forks": 30202,
-      "openIssues": 242,
-      "license": "MIT",
-      "repoUpdatedAt": "2026-12-15T20:22:28Z",
-      "rating": 9.2,
-      "dimensions": {
-        "usefulness": 9.3,
-        "reliability": 9.3,
-        "ease": 8.8,
-        "maintenance": 9.4,
-        "documentation": 8.9,
-        "safety": 9.1
-      },
-      "review": {
-        "zh": "把成熟工程实践固化为可重复执行的流程，适合减少实现偏差和返工。",
-        "en": "Turns established engineering practice into a repeatable workflow that reduces implementation drift and rework."
-      },
-      "bestFor": {
-        "zh": "代码实现、架构调整与工程协作",
-        "en": "Implementation, architecture changes, and engineering collaboration"
-      },
-      "caution": {
-        "zh": "可能执行代码或修改仓库，使用前应确认分支、权限与验证范围。",
-        "en": "May execute code or modify a repository; confirm the branch, permissions, and verification scope first."
-      },
-      "tags": [
-        "git",
-        "worktree",
-        "isolation"
-      ],
-      "official": false,
-      "featured": false,
-      "available": true,
-      "difficulty": "intermediate",
-      "maturity": "growing",
-      "setupTimeMinutes": 10,
-      "risk": "medium",
-      "platforms": [
-        "cross-platform"
-      ],
-      "permissions": [
-        "git",
-        "filesystem",
-        "shell"
-      ],
-      "taskTypes": [
-        "configure",
-        "build",
-        "verify"
-      ],
-      "prerequisites": {
-        "zh": "需要可访问的代码仓库和对应开发环境。",
-        "en": "Requires an accessible repository and the relevant development environment."
-      },
-      "outputs": {
-        "zh": "代码、配置、测试或可审查的工程变更",
-        "en": "Code, configuration, tests, or reviewable engineering changes"
-      }
-    },
-    {
-      "id": "superpowers-using-skills",
-      "name": "Using Superpowers",
-      "description": {
-        "zh": "建立先发现、再调用适用 Skill 的工作方式，让 Agent 在任务开始时遵循明确流程。",
-        "en": "Establish a discover-then-invoke workflow so agents follow applicable skill guidance from the start of a task."
-      },
-      "category": "ai-agents",
-      "professions": [
-        "developer",
-        "manager",
-        "operations"
-      ],
-      "repo": "obra/superpowers",
-      "branch": "main",
-      "path": "skills/using-superpowers",
-      "source": "Superpowers",
-      "stars": 338422,
-      "forks": 30202,
-      "openIssues": 242,
-      "license": "MIT",
-      "repoUpdatedAt": "2026-12-15T20:22:28Z",
-      "rating": 9.2,
-      "dimensions": {
-        "usefulness": 9.3,
-        "reliability": 9.3,
-        "ease": 8.8,
-        "maintenance": 9.4,
-        "documentation": 8.9,
-        "safety": 9.1
-      },
-      "review": {
-        "zh": "聚焦 Agent 能力的创建、安装和调试，适合维护可复用的智能工作流。",
-        "en": "Focuses on creating, installing, and debugging agent capabilities for reusable intelligent workflows."
-      },
-      "bestFor": {
-        "zh": "Agent 构建、Skill 管理与运行调试",
-        "en": "Agent building, skill management, and runtime debugging"
-      },
-      "caution": {
-        "zh": "安装或共享能力前应审查来源、指令和所请求的工具权限。",
-        "en": "Review the source, instructions, and requested tool access before installing or sharing capabilities."
-      },
-      "tags": [
-        "skills",
-        "workflow",
-        "agents"
-      ],
-      "official": false,
-      "featured": false,
-      "available": true,
-      "difficulty": "starter",
-      "maturity": "growing",
-      "setupTimeMinutes": 5,
-      "risk": "low",
-      "platforms": [
-        "cross-platform"
-      ],
-      "permissions": [
-        "none"
-      ],
-      "taskTypes": [
-        "research",
-        "plan",
-        "execute"
-      ],
-      "prerequisites": {
-        "zh": "需要 Codex 或兼容 Agent 环境以及目标仓库访问权限。",
-        "en": "Requires Codex or a compatible agent environment and access to the target repository."
-      },
-      "outputs": {
-        "zh": "Skill、Agent 配置、调试报告或安装结果",
-        "en": "Skills, agent configuration, debug reports, or installation results"
-      }
-    },
-    {
-      "id": "superpowers-writing-skills",
-      "name": "Writing Skills",
-      "description": {
-        "zh": "创建、编辑并在部署前验证 Skills 的触发条件、指令结构和实际工作流。",
-        "en": "Create, edit, and verify skill triggers, instruction structure, and real workflows before deployment."
-      },
-      "category": "ai-agents",
-      "professions": [
-        "developer",
-        "operations",
-        "manager"
-      ],
-      "repo": "obra/superpowers",
-      "branch": "main",
-      "path": "skills/writing-skills",
-      "source": "Superpowers",
-      "stars": 338422,
-      "forks": 30202,
-      "openIssues": 242,
-      "license": "MIT",
-      "repoUpdatedAt": "2026-12-15T20:22:28Z",
-      "rating": 9.2,
-      "dimensions": {
-        "usefulness": 9.3,
-        "reliability": 9.3,
-        "ease": 8.8,
-        "maintenance": 9.4,
-        "documentation": 8.9,
-        "safety": 9.1
-      },
-      "review": {
-        "zh": "聚焦 Agent 能力的创建、安装和调试，适合维护可复用的智能工作流。",
-        "en": "Focuses on creating, installing, and debugging agent capabilities for reusable intelligent workflows."
-      },
-      "bestFor": {
-        "zh": "Agent 构建、Skill 管理与运行调试",
-        "en": "Agent building, skill management, and runtime debugging"
-      },
-      "caution": {
-        "zh": "安装或共享能力前应审查来源、指令和所请求的工具权限。",
-        "en": "Review the source, instructions, and requested tool access before installing or sharing capabilities."
-      },
-      "tags": [
-        "skills",
-        "authoring",
-        "testing"
-      ],
-      "official": false,
-      "featured": false,
-      "available": true,
-      "difficulty": "advanced",
-      "maturity": "growing",
-      "setupTimeMinutes": 20,
-      "risk": "medium",
-      "platforms": [
-        "cross-platform"
-      ],
-      "permissions": [
-        "filesystem",
-        "shell"
-      ],
-      "taskTypes": [
-        "build",
-        "edit",
-        "verify"
-      ],
-      "prerequisites": {
-        "zh": "需要 Codex 或兼容 Agent 环境以及目标仓库访问权限。",
-        "en": "Requires Codex or a compatible agent environment and access to the target repository."
-      },
-      "outputs": {
-        "zh": "Skill、Agent 配置、调试报告或安装结果",
-        "en": "Skills, agent configuration, debug reports, or installation results"
-      }
-    },
-    {
       "id": "anthropic-claude-api",
       "name": "Claude API",
       "description": {
@@ -2055,11 +2055,11 @@
       "branch": "main",
       "path": "skills/claude-api",
       "source": "Anthropic",
-      "stars": 208378,
-      "forks": 24408,
-      "openIssues": 1631,
+      "stars": 208590,
+      "forks": 24427,
+      "openIssues": 1628,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T20:20:07Z",
+      "repoUpdatedAt": "2026-12-16T12:26:37Z",
       "rating": 9.2,
       "dimensions": {
         "usefulness": 9.3,
@@ -2131,11 +2131,11 @@
       "branch": "main",
       "path": "skills/web-artifacts-builder",
       "source": "Anthropic",
-      "stars": 208378,
-      "forks": 24408,
-      "openIssues": 1631,
+      "stars": 208590,
+      "forks": 24427,
+      "openIssues": 1628,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T20:20:07Z",
+      "repoUpdatedAt": "2026-12-16T12:26:37Z",
       "rating": 9.2,
       "dimensions": {
         "usefulness": 9.3,
@@ -2206,11 +2206,11 @@
       "branch": "main",
       "path": "skills/webapp-testing",
       "source": "Anthropic",
-      "stars": 208378,
-      "forks": 24408,
-      "openIssues": 1631,
+      "stars": 208590,
+      "forks": 24427,
+      "openIssues": 1628,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T20:20:07Z",
+      "repoUpdatedAt": "2026-12-16T12:26:37Z",
       "rating": 9.2,
       "dimensions": {
         "usefulness": 9.3,
@@ -2281,9 +2281,9 @@
       "branch": "main",
       "path": "skills/web-design-guidelines",
       "source": "Vercel Labs",
-      "stars": 35976,
-      "forks": 3157,
-      "repoUpdatedAt": "2026-12-15T19:02:41Z",
+      "stars": 35994,
+      "forks": 3158,
+      "repoUpdatedAt": "2026-12-16T11:59:01Z",
       "rating": 9.2,
       "dimensions": {
         "usefulness": 9.4,
@@ -2356,11 +2356,11 @@
       "branch": "main",
       "path": "skills/composition-patterns",
       "source": "Vercel Labs",
-      "stars": 35976,
-      "forks": 3157,
+      "stars": 35994,
+      "forks": 3158,
       "openIssues": 218,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T19:02:41Z",
+      "repoUpdatedAt": "2026-12-16T11:59:01Z",
       "rating": 9.2,
       "dimensions": {
         "usefulness": 9.3,
@@ -2431,11 +2431,11 @@
       "branch": "main",
       "path": "skills/writing-guidelines",
       "source": "Vercel Labs",
-      "stars": 35976,
-      "forks": 3157,
+      "stars": 35994,
+      "forks": 3158,
       "openIssues": 218,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T19:02:41Z",
+      "repoUpdatedAt": "2026-12-16T11:59:01Z",
       "rating": 9.2,
       "dimensions": {
         "usefulness": 9.3,
@@ -2507,11 +2507,11 @@
       "branch": "main",
       "path": "skills/.curated/define-goal",
       "source": "OpenAI",
-      "stars": 30197,
-      "forks": 2249,
-      "openIssues": 306,
+      "stars": 30333,
+      "forks": 2258,
+      "openIssues": 309,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T20:12:12Z",
+      "repoUpdatedAt": "2026-12-16T12:27:04Z",
       "rating": 9.2,
       "dimensions": {
         "usefulness": 9.3,
@@ -2582,11 +2582,11 @@
       "branch": "main",
       "path": "skills/.curated/jupyter-notebook",
       "source": "OpenAI",
-      "stars": 30197,
-      "forks": 2249,
-      "openIssues": 306,
+      "stars": 30333,
+      "forks": 2258,
+      "openIssues": 309,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T20:12:12Z",
+      "repoUpdatedAt": "2026-12-16T12:27:04Z",
       "rating": 9.2,
       "dimensions": {
         "usefulness": 9.3,
@@ -2658,11 +2658,11 @@
       "branch": "main",
       "path": "skills/.curated/screenshot",
       "source": "OpenAI",
-      "stars": 30197,
-      "forks": 2249,
-      "openIssues": 306,
+      "stars": 30333,
+      "forks": 2258,
+      "openIssues": 309,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T20:12:12Z",
+      "repoUpdatedAt": "2026-12-16T12:27:04Z",
       "rating": 9.2,
       "dimensions": {
         "usefulness": 9.3,
@@ -2735,11 +2735,11 @@
       "branch": "main",
       "path": "skills/.curated/security-threat-model",
       "source": "OpenAI",
-      "stars": 30197,
-      "forks": 2249,
-      "openIssues": 306,
+      "stars": 30333,
+      "forks": 2258,
+      "openIssues": 309,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T20:12:12Z",
+      "repoUpdatedAt": "2026-12-16T12:27:04Z",
       "rating": 9.2,
       "dimensions": {
         "usefulness": 9.3,
@@ -2808,11 +2808,11 @@
       "branch": "main",
       "path": "skills/.curated/aspnet-core",
       "source": "OpenAI",
-      "stars": 30197,
-      "forks": 2249,
-      "openIssues": 306,
+      "stars": 30333,
+      "forks": 2258,
+      "openIssues": 309,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T20:12:12Z",
+      "repoUpdatedAt": "2026-12-16T12:27:04Z",
       "rating": 9.2,
       "dimensions": {
         "usefulness": 9.4,
@@ -2884,11 +2884,11 @@
       "branch": "main",
       "path": "skills/.curated/figma-code-connect-components",
       "source": "OpenAI",
-      "stars": 30197,
-      "forks": 2249,
-      "openIssues": 306,
+      "stars": 30333,
+      "forks": 2258,
+      "openIssues": 309,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T20:12:12Z",
+      "repoUpdatedAt": "2026-12-16T12:27:04Z",
       "rating": 9.2,
       "dimensions": {
         "usefulness": 9.4,
@@ -2959,11 +2959,11 @@
       "branch": "main",
       "path": "skills/.curated/figma-create-design-system-rules",
       "source": "OpenAI",
-      "stars": 30197,
-      "forks": 2249,
-      "openIssues": 306,
+      "stars": 30333,
+      "forks": 2258,
+      "openIssues": 309,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T20:12:12Z",
+      "repoUpdatedAt": "2026-12-16T12:27:04Z",
       "rating": 9.2,
       "dimensions": {
         "usefulness": 9.4,
@@ -3035,11 +3035,11 @@
       "branch": "main",
       "path": "skills/.curated/figma-create-new-file",
       "source": "OpenAI",
-      "stars": 30197,
-      "forks": 2249,
-      "openIssues": 306,
+      "stars": 30333,
+      "forks": 2258,
+      "openIssues": 309,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T20:12:12Z",
+      "repoUpdatedAt": "2026-12-16T12:27:04Z",
       "rating": 9.2,
       "dimensions": {
         "usefulness": 9.4,
@@ -3110,11 +3110,11 @@
       "branch": "main",
       "path": "skills/.curated/figma-generate-design",
       "source": "OpenAI",
-      "stars": 30197,
-      "forks": 2249,
-      "openIssues": 306,
+      "stars": 30333,
+      "forks": 2258,
+      "openIssues": 309,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T20:12:12Z",
+      "repoUpdatedAt": "2026-12-16T12:27:04Z",
       "rating": 9.2,
       "dimensions": {
         "usefulness": 9.4,
@@ -3186,11 +3186,11 @@
       "branch": "main",
       "path": "skills/.curated/figma-generate-library",
       "source": "OpenAI",
-      "stars": 30197,
-      "forks": 2249,
-      "openIssues": 306,
+      "stars": 30333,
+      "forks": 2258,
+      "openIssues": 309,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T20:12:12Z",
+      "repoUpdatedAt": "2026-12-16T12:27:04Z",
       "rating": 9.2,
       "dimensions": {
         "usefulness": 9.4,
@@ -3262,11 +3262,11 @@
       "branch": "main",
       "path": "skills/.curated/figma-use",
       "source": "OpenAI",
-      "stars": 30197,
-      "forks": 2249,
-      "openIssues": 306,
+      "stars": 30333,
+      "forks": 2258,
+      "openIssues": 309,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T20:12:12Z",
+      "repoUpdatedAt": "2026-12-16T12:27:04Z",
       "rating": 9.2,
       "dimensions": {
         "usefulness": 9.4,
@@ -3338,11 +3338,11 @@
       "branch": "main",
       "path": "skills/.curated/figma",
       "source": "OpenAI",
-      "stars": 30197,
-      "forks": 2249,
-      "openIssues": 306,
+      "stars": 30333,
+      "forks": 2258,
+      "openIssues": 309,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T20:12:12Z",
+      "repoUpdatedAt": "2026-12-16T12:27:04Z",
       "rating": 9.2,
       "dimensions": {
         "usefulness": 9.4,
@@ -3416,11 +3416,11 @@
       "branch": "main",
       "path": "skills/.curated/notion-knowledge-capture",
       "source": "OpenAI",
-      "stars": 30197,
-      "forks": 2249,
-      "openIssues": 306,
+      "stars": 30333,
+      "forks": 2258,
+      "openIssues": 309,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T20:12:12Z",
+      "repoUpdatedAt": "2026-12-16T12:27:04Z",
       "rating": 9.2,
       "dimensions": {
         "usefulness": 9.4,
@@ -3493,11 +3493,11 @@
       "branch": "main",
       "path": "skills/.curated/pdf",
       "source": "OpenAI",
-      "stars": 30197,
-      "forks": 2249,
-      "openIssues": 306,
+      "stars": 30333,
+      "forks": 2258,
+      "openIssues": 309,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T20:12:12Z",
+      "repoUpdatedAt": "2026-12-16T12:27:04Z",
       "rating": 9.2,
       "dimensions": {
         "usefulness": 9.4,
@@ -3568,11 +3568,11 @@
       "branch": "main",
       "path": "skills/.curated/playwright-interactive",
       "source": "OpenAI",
-      "stars": 30197,
-      "forks": 2249,
-      "openIssues": 306,
+      "stars": 30333,
+      "forks": 2258,
+      "openIssues": 309,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T20:12:12Z",
+      "repoUpdatedAt": "2026-12-16T12:27:04Z",
       "rating": 9.2,
       "dimensions": {
         "usefulness": 9.4,
@@ -3644,11 +3644,11 @@
       "branch": "main",
       "path": "skills/.curated/security-ownership-map",
       "source": "OpenAI",
-      "stars": 30197,
-      "forks": 2249,
-      "openIssues": 306,
+      "stars": 30333,
+      "forks": 2258,
+      "openIssues": 309,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T20:12:12Z",
+      "repoUpdatedAt": "2026-12-16T12:27:04Z",
       "rating": 9.2,
       "dimensions": {
         "usefulness": 9.4,
@@ -3721,11 +3721,11 @@
       "branch": "main",
       "path": "skills/.curated/winui-app",
       "source": "OpenAI",
-      "stars": 30197,
-      "forks": 2249,
-      "openIssues": 306,
+      "stars": 30333,
+      "forks": 2258,
+      "openIssues": 309,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T20:12:12Z",
+      "repoUpdatedAt": "2026-12-16T12:27:04Z",
       "rating": 9.2,
       "dimensions": {
         "usefulness": 9.4,
@@ -3798,11 +3798,11 @@
       "branch": "main",
       "path": "skills/.system/imagegen",
       "source": "OpenAI",
-      "stars": 30197,
-      "forks": 2249,
-      "openIssues": 306,
+      "stars": 30333,
+      "forks": 2258,
+      "openIssues": 309,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T20:12:12Z",
+      "repoUpdatedAt": "2026-12-16T12:27:04Z",
       "rating": 9.2,
       "dimensions": {
         "usefulness": 9.4,
@@ -3872,11 +3872,11 @@
       "branch": "main",
       "path": "skills/.system/plugin-creator",
       "source": "OpenAI",
-      "stars": 30197,
-      "forks": 2249,
-      "openIssues": 306,
+      "stars": 30333,
+      "forks": 2258,
+      "openIssues": 309,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T20:12:12Z",
+      "repoUpdatedAt": "2026-12-16T12:27:04Z",
       "rating": 9.2,
       "dimensions": {
         "usefulness": 9.4,
@@ -3947,11 +3947,11 @@
       "branch": "main",
       "path": "skills/.system/skill-creator",
       "source": "OpenAI",
-      "stars": 30197,
-      "forks": 2249,
-      "openIssues": 306,
+      "stars": 30333,
+      "forks": 2258,
+      "openIssues": 309,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T20:12:12Z",
+      "repoUpdatedAt": "2026-12-16T12:27:04Z",
       "rating": 9.2,
       "dimensions": {
         "usefulness": 9.4,
@@ -4021,11 +4021,11 @@
       "branch": "main",
       "path": "skills/.system/skill-installer",
       "source": "OpenAI",
-      "stars": 30197,
-      "forks": 2249,
-      "openIssues": 306,
+      "stars": 30333,
+      "forks": 2258,
+      "openIssues": 309,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T20:12:12Z",
+      "repoUpdatedAt": "2026-12-16T12:27:04Z",
       "rating": 9.2,
       "dimensions": {
         "usefulness": 9.4,
@@ -4099,11 +4099,11 @@
       "branch": "main",
       "path": "skills/.curated/speech",
       "source": "OpenAI",
-      "stars": 30197,
-      "forks": 2249,
-      "openIssues": 306,
+      "stars": 30333,
+      "forks": 2258,
+      "openIssues": 309,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T20:12:12Z",
+      "repoUpdatedAt": "2026-12-16T12:27:04Z",
       "rating": 9.2,
       "dimensions": {
         "usefulness": 9.3,
@@ -4175,11 +4175,11 @@
       "branch": "main",
       "path": "skills/.curated/transcribe",
       "source": "OpenAI",
-      "stars": 30197,
-      "forks": 2249,
-      "openIssues": 306,
+      "stars": 30333,
+      "forks": 2258,
+      "openIssues": 309,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T20:12:12Z",
+      "repoUpdatedAt": "2026-12-16T12:27:04Z",
       "rating": 9.2,
       "dimensions": {
         "usefulness": 9.3,
@@ -4250,11 +4250,11 @@
       "branch": "main",
       "path": "skills/receiving-code-review",
       "source": "Superpowers",
-      "stars": 338422,
-      "forks": 30202,
-      "openIssues": 242,
+      "stars": 338945,
+      "forks": 30239,
+      "openIssues": 243,
       "license": "MIT",
-      "repoUpdatedAt": "2026-12-15T20:22:28Z",
+      "repoUpdatedAt": "2026-12-16T12:29:20Z",
       "rating": 9.1,
       "dimensions": {
         "usefulness": 9.1,
@@ -4324,11 +4324,11 @@
       "branch": "main",
       "path": "skills/requesting-code-review",
       "source": "Superpowers",
-      "stars": 338422,
-      "forks": 30202,
-      "openIssues": 242,
+      "stars": 338945,
+      "forks": 30239,
+      "openIssues": 243,
       "license": "MIT",
-      "repoUpdatedAt": "2026-12-15T20:22:28Z",
+      "repoUpdatedAt": "2026-12-16T12:29:20Z",
       "rating": 9.1,
       "dimensions": {
         "usefulness": 9.1,
@@ -4399,11 +4399,11 @@
       "branch": "main",
       "path": "skills/writing-plans",
       "source": "Superpowers",
-      "stars": 338422,
-      "forks": 30202,
-      "openIssues": 242,
+      "stars": 338945,
+      "forks": 30239,
+      "openIssues": 243,
       "license": "MIT",
-      "repoUpdatedAt": "2026-12-15T20:22:28Z",
+      "repoUpdatedAt": "2026-12-16T12:29:20Z",
       "rating": 9.1,
       "dimensions": {
         "usefulness": 9.1,
@@ -4474,11 +4474,11 @@
       "branch": "main",
       "path": "skills/executing-plans",
       "source": "Superpowers",
-      "stars": 338422,
-      "forks": 30202,
-      "openIssues": 242,
+      "stars": 338945,
+      "forks": 30239,
+      "openIssues": 243,
       "license": "MIT",
-      "repoUpdatedAt": "2026-12-15T20:22:28Z",
+      "repoUpdatedAt": "2026-12-16T12:29:20Z",
       "rating": 9.1,
       "dimensions": {
         "usefulness": 9.1,
@@ -4548,11 +4548,11 @@
       "branch": "main",
       "path": "skills/mcp-builder",
       "source": "Anthropic",
-      "stars": 208378,
-      "forks": 24408,
-      "openIssues": 1631,
+      "stars": 208590,
+      "forks": 24427,
+      "openIssues": 1628,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T20:20:07Z",
+      "repoUpdatedAt": "2026-12-16T12:26:37Z",
       "rating": 9.1,
       "dimensions": {
         "usefulness": 9.3,
@@ -4626,11 +4626,11 @@
       "branch": "master",
       "path": "changelog-generator",
       "source": "Composio",
-      "stars": 81700,
-      "forks": 10321,
-      "openIssues": 1969,
+      "stars": 81733,
+      "forks": 10340,
+      "openIssues": 1970,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T20:12:06Z",
+      "repoUpdatedAt": "2026-12-16T12:27:21Z",
       "rating": 9.1,
       "dimensions": {
         "usefulness": 9.1,
@@ -4702,11 +4702,11 @@
       "branch": "master",
       "path": "meeting-insights-analyzer",
       "source": "Composio",
-      "stars": 81700,
-      "forks": 10321,
-      "openIssues": 1969,
+      "stars": 81733,
+      "forks": 10340,
+      "openIssues": 1970,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T20:12:06Z",
+      "repoUpdatedAt": "2026-12-16T12:27:21Z",
       "rating": 9.1,
       "dimensions": {
         "usefulness": 9.1,
@@ -4777,11 +4777,11 @@
       "branch": "master",
       "path": "tailored-resume-generator",
       "source": "Composio",
-      "stars": 81700,
-      "forks": 10321,
-      "openIssues": 1969,
+      "stars": 81733,
+      "forks": 10340,
+      "openIssues": 1970,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T20:12:06Z",
+      "repoUpdatedAt": "2026-12-16T12:27:21Z",
       "rating": 9.1,
       "dimensions": {
         "usefulness": 9.1,
@@ -4852,11 +4852,11 @@
       "branch": "main",
       "path": "skills/react-native-skills",
       "source": "Vercel Labs",
-      "stars": 35976,
-      "forks": 3157,
+      "stars": 35994,
+      "forks": 3158,
       "openIssues": 218,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T19:02:41Z",
+      "repoUpdatedAt": "2026-12-16T11:59:01Z",
       "rating": 9.1,
       "dimensions": {
         "usefulness": 9.3,
@@ -4927,11 +4927,11 @@
       "branch": "main",
       "path": "skills/vercel-optimize",
       "source": "Vercel Labs",
-      "stars": 35976,
-      "forks": 3157,
+      "stars": 35994,
+      "forks": 3158,
       "openIssues": 218,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T19:02:41Z",
+      "repoUpdatedAt": "2026-12-16T11:59:01Z",
       "rating": 9.1,
       "dimensions": {
         "usefulness": 9.3,
@@ -5002,11 +5002,11 @@
       "branch": "main",
       "path": "skills/deploy-to-vercel",
       "source": "Vercel Labs",
-      "stars": 35976,
-      "forks": 3157,
+      "stars": 35994,
+      "forks": 3158,
       "openIssues": 218,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T19:02:41Z",
+      "repoUpdatedAt": "2026-12-16T11:59:01Z",
       "rating": 9.1,
       "dimensions": {
         "usefulness": 9.3,
@@ -5077,11 +5077,11 @@
       "branch": "main",
       "path": "skills/react-view-transitions",
       "source": "Vercel Labs",
-      "stars": 35976,
-      "forks": 3157,
+      "stars": 35994,
+      "forks": 3158,
       "openIssues": 218,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T19:02:41Z",
+      "repoUpdatedAt": "2026-12-16T11:59:01Z",
       "rating": 9.1,
       "dimensions": {
         "usefulness": 9.3,
@@ -5151,11 +5151,11 @@
       "branch": "main",
       "path": "skills/vercel-cli-with-tokens",
       "source": "Vercel Labs",
-      "stars": 35976,
-      "forks": 3157,
+      "stars": 35994,
+      "forks": 3158,
       "openIssues": 218,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T19:02:41Z",
+      "repoUpdatedAt": "2026-12-16T11:59:01Z",
       "rating": 9.1,
       "dimensions": {
         "usefulness": 9.3,
@@ -5229,9 +5229,9 @@
       "branch": "main",
       "path": "skills/.curated/notion-research-documentation",
       "source": "OpenAI",
-      "stars": 30197,
-      "forks": 2249,
-      "repoUpdatedAt": "2026-12-15T20:12:12Z",
+      "stars": 30333,
+      "forks": 2258,
+      "repoUpdatedAt": "2026-12-16T12:27:04Z",
       "rating": 9.1,
       "dimensions": {
         "usefulness": 9.4,
@@ -5285,7 +5285,7 @@
         "en": "Organized outputs, automations, or knowledge assets"
       },
       "license": "NOASSERTION",
-      "openIssues": 306,
+      "openIssues": 309,
       "available": true
     },
     {
@@ -5305,11 +5305,11 @@
       "branch": "main",
       "path": "skills/.curated/chatgpt-apps",
       "source": "OpenAI",
-      "stars": 30197,
-      "forks": 2249,
-      "openIssues": 306,
+      "stars": 30333,
+      "forks": 2258,
+      "openIssues": 309,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T20:12:12Z",
+      "repoUpdatedAt": "2026-12-16T12:27:04Z",
       "rating": 9.1,
       "dimensions": {
         "usefulness": 9.3,
@@ -5381,11 +5381,11 @@
       "branch": "main",
       "path": "skills/.curated/cli-creator",
       "source": "OpenAI",
-      "stars": 30197,
-      "forks": 2249,
-      "openIssues": 306,
+      "stars": 30333,
+      "forks": 2258,
+      "openIssues": 309,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T20:12:12Z",
+      "repoUpdatedAt": "2026-12-16T12:27:04Z",
       "rating": 9.1,
       "dimensions": {
         "usefulness": 9.3,
@@ -5458,11 +5458,11 @@
       "branch": "main",
       "path": "skills/.curated/cloudflare-deploy",
       "source": "OpenAI",
-      "stars": 30197,
-      "forks": 2249,
-      "openIssues": 306,
+      "stars": 30333,
+      "forks": 2258,
+      "openIssues": 309,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T20:12:12Z",
+      "repoUpdatedAt": "2026-12-16T12:27:04Z",
       "rating": 9.1,
       "dimensions": {
         "usefulness": 9.3,
@@ -5533,11 +5533,11 @@
       "branch": "main",
       "path": "skills/.curated/figma-implement-design",
       "source": "OpenAI",
-      "stars": 30197,
-      "forks": 2249,
-      "openIssues": 306,
+      "stars": 30333,
+      "forks": 2258,
+      "openIssues": 309,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T20:12:12Z",
+      "repoUpdatedAt": "2026-12-16T12:27:04Z",
       "rating": 9.1,
       "dimensions": {
         "usefulness": 9.3,
@@ -5608,11 +5608,11 @@
       "branch": "main",
       "path": "skills/.curated/gh-address-comments",
       "source": "OpenAI",
-      "stars": 30197,
-      "forks": 2249,
-      "openIssues": 306,
+      "stars": 30333,
+      "forks": 2258,
+      "openIssues": 309,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T20:12:12Z",
+      "repoUpdatedAt": "2026-12-16T12:27:04Z",
       "rating": 9.1,
       "dimensions": {
         "usefulness": 9.3,
@@ -5684,11 +5684,11 @@
       "branch": "main",
       "path": "skills/.curated/gh-fix-ci",
       "source": "OpenAI",
-      "stars": 30197,
-      "forks": 2249,
-      "openIssues": 306,
+      "stars": 30333,
+      "forks": 2258,
+      "openIssues": 309,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T20:12:12Z",
+      "repoUpdatedAt": "2026-12-16T12:27:04Z",
       "rating": 9.1,
       "dimensions": {
         "usefulness": 9.3,
@@ -5762,11 +5762,11 @@
       "branch": "main",
       "path": "skills/.curated/linear",
       "source": "OpenAI",
-      "stars": 30197,
-      "forks": 2249,
-      "openIssues": 306,
+      "stars": 30333,
+      "forks": 2258,
+      "openIssues": 309,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T20:12:12Z",
+      "repoUpdatedAt": "2026-12-16T12:27:04Z",
       "rating": 9.1,
       "dimensions": {
         "usefulness": 9.3,
@@ -5837,11 +5837,11 @@
       "branch": "main",
       "path": "skills/.curated/migrate-to-codex",
       "source": "OpenAI",
-      "stars": 30197,
-      "forks": 2249,
-      "openIssues": 306,
+      "stars": 30333,
+      "forks": 2258,
+      "openIssues": 309,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T20:12:12Z",
+      "repoUpdatedAt": "2026-12-16T12:27:04Z",
       "rating": 9.1,
       "dimensions": {
         "usefulness": 9.3,
@@ -5911,11 +5911,11 @@
       "branch": "main",
       "path": "skills/.curated/netlify-deploy",
       "source": "OpenAI",
-      "stars": 30197,
-      "forks": 2249,
-      "openIssues": 306,
+      "stars": 30333,
+      "forks": 2258,
+      "openIssues": 309,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T20:12:12Z",
+      "repoUpdatedAt": "2026-12-16T12:27:04Z",
       "rating": 9.1,
       "dimensions": {
         "usefulness": 9.3,
@@ -5987,11 +5987,11 @@
       "branch": "main",
       "path": "skills/.curated/notion-meeting-intelligence",
       "source": "OpenAI",
-      "stars": 30197,
-      "forks": 2249,
-      "openIssues": 306,
+      "stars": 30333,
+      "forks": 2258,
+      "openIssues": 309,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T20:12:12Z",
+      "repoUpdatedAt": "2026-12-16T12:27:04Z",
       "rating": 9.1,
       "dimensions": {
         "usefulness": 9.3,
@@ -6062,11 +6062,11 @@
       "branch": "main",
       "path": "skills/.curated/notion-spec-to-implementation",
       "source": "OpenAI",
-      "stars": 30197,
-      "forks": 2249,
-      "openIssues": 306,
+      "stars": 30333,
+      "forks": 2258,
+      "openIssues": 309,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T20:12:12Z",
+      "repoUpdatedAt": "2026-12-16T12:27:04Z",
       "rating": 9.1,
       "dimensions": {
         "usefulness": 9.3,
@@ -6139,11 +6139,11 @@
       "branch": "main",
       "path": "skills/.curated/render-deploy",
       "source": "OpenAI",
-      "stars": 30197,
-      "forks": 2249,
-      "openIssues": 306,
+      "stars": 30333,
+      "forks": 2258,
+      "openIssues": 309,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T20:12:12Z",
+      "repoUpdatedAt": "2026-12-16T12:27:04Z",
       "rating": 9.1,
       "dimensions": {
         "usefulness": 9.3,
@@ -6215,11 +6215,11 @@
       "branch": "main",
       "path": "skills/.curated/sentry",
       "source": "OpenAI",
-      "stars": 30197,
-      "forks": 2249,
-      "openIssues": 306,
+      "stars": 30333,
+      "forks": 2258,
+      "openIssues": 309,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T20:12:12Z",
+      "repoUpdatedAt": "2026-12-16T12:27:04Z",
       "rating": 9.1,
       "dimensions": {
         "usefulness": 9.3,
@@ -6291,11 +6291,11 @@
       "branch": "main",
       "path": "skills/.curated/vercel-deploy",
       "source": "OpenAI",
-      "stars": 30197,
-      "forks": 2249,
-      "openIssues": 306,
+      "stars": 30333,
+      "forks": 2258,
+      "openIssues": 309,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T20:12:12Z",
+      "repoUpdatedAt": "2026-12-16T12:27:04Z",
       "rating": 9.1,
       "dimensions": {
         "usefulness": 9.3,
@@ -6366,9 +6366,9 @@
       "branch": "master",
       "path": "content-research-writer",
       "source": "Composio",
-      "stars": 81700,
-      "forks": 10321,
-      "repoUpdatedAt": "2026-12-15T20:12:06Z",
+      "stars": 81733,
+      "forks": 10340,
+      "repoUpdatedAt": "2026-12-16T12:27:21Z",
       "rating": 9,
       "dimensions": {
         "usefulness": 9.2,
@@ -6423,7 +6423,7 @@
         "en": "Structured content, copy, or publishable drafts"
       },
       "license": "NOASSERTION",
-      "openIssues": 1969,
+      "openIssues": 1970,
       "available": true
     },
     {
@@ -6443,9 +6443,9 @@
       "branch": "master",
       "path": "lead-research-assistant",
       "source": "Composio",
-      "stars": 81700,
-      "forks": 10321,
-      "repoUpdatedAt": "2026-12-15T20:12:06Z",
+      "stars": 81733,
+      "forks": 10340,
+      "repoUpdatedAt": "2026-12-16T12:27:21Z",
       "rating": 9,
       "dimensions": {
         "usefulness": 9.1,
@@ -6498,7 +6498,7 @@
         "en": "Lead lists, account briefs, or outreach guidance"
       },
       "license": "NOASSERTION",
-      "openIssues": 1969,
+      "openIssues": 1970,
       "available": true
     },
     {
@@ -6519,11 +6519,11 @@
       "branch": "master",
       "path": "competitive-ads-extractor",
       "source": "Composio",
-      "stars": 81700,
-      "forks": 10321,
-      "openIssues": 1969,
+      "stars": 81733,
+      "forks": 10340,
+      "openIssues": 1970,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T20:12:06Z",
+      "repoUpdatedAt": "2026-12-16T12:27:21Z",
       "rating": 9,
       "dimensions": {
         "usefulness": 9.1,
@@ -6595,11 +6595,11 @@
       "branch": "master",
       "path": "developer-growth-analysis",
       "source": "Composio",
-      "stars": 81700,
-      "forks": 10321,
-      "openIssues": 1969,
+      "stars": 81733,
+      "forks": 10340,
+      "openIssues": 1970,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T20:12:06Z",
+      "repoUpdatedAt": "2026-12-16T12:27:21Z",
       "rating": 9,
       "dimensions": {
         "usefulness": 9.1,
@@ -6671,11 +6671,11 @@
       "branch": "master",
       "path": "file-organizer",
       "source": "Composio",
-      "stars": 81700,
-      "forks": 10321,
-      "openIssues": 1969,
+      "stars": 81733,
+      "forks": 10340,
+      "openIssues": 1970,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T20:12:06Z",
+      "repoUpdatedAt": "2026-12-16T12:27:21Z",
       "rating": 9,
       "dimensions": {
         "usefulness": 9.1,
@@ -6746,11 +6746,11 @@
       "branch": "master",
       "path": "invoice-organizer",
       "source": "Composio",
-      "stars": 81700,
-      "forks": 10321,
-      "openIssues": 1969,
+      "stars": 81733,
+      "forks": 10340,
+      "openIssues": 1970,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T20:12:06Z",
+      "repoUpdatedAt": "2026-12-16T12:27:21Z",
       "rating": 9,
       "dimensions": {
         "usefulness": 9.1,
@@ -6821,11 +6821,11 @@
       "branch": "master",
       "path": "twitter-algorithm-optimizer",
       "source": "Composio",
-      "stars": 81700,
-      "forks": 10321,
-      "openIssues": 1969,
+      "stars": 81733,
+      "forks": 10340,
+      "openIssues": 1970,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T20:12:06Z",
+      "repoUpdatedAt": "2026-12-16T12:27:21Z",
       "rating": 9,
       "dimensions": {
         "usefulness": 9.1,
@@ -6896,11 +6896,11 @@
       "branch": "master",
       "path": "video-downloader",
       "source": "Composio",
-      "stars": 81700,
-      "forks": 10321,
-      "openIssues": 1969,
+      "stars": 81733,
+      "forks": 10340,
+      "openIssues": 1970,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T20:12:06Z",
+      "repoUpdatedAt": "2026-12-16T12:27:21Z",
       "rating": 8.9,
       "dimensions": {
         "usefulness": 9.1,
@@ -6971,11 +6971,11 @@
       "branch": "master",
       "path": "artifacts-builder",
       "source": "Composio",
-      "stars": 81700,
-      "forks": 10321,
-      "openIssues": 1969,
+      "stars": 81733,
+      "forks": 10340,
+      "openIssues": 1970,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T20:12:06Z",
+      "repoUpdatedAt": "2026-12-16T12:27:21Z",
       "rating": 8.8,
       "dimensions": {
         "usefulness": 8.9,
@@ -7048,11 +7048,11 @@
       "branch": "master",
       "path": "connect-apps",
       "source": "Composio",
-      "stars": 81700,
-      "forks": 10321,
-      "openIssues": 1969,
+      "stars": 81733,
+      "forks": 10340,
+      "openIssues": 1970,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T20:12:06Z",
+      "repoUpdatedAt": "2026-12-16T12:27:21Z",
       "rating": 8.8,
       "dimensions": {
         "usefulness": 8.9,
@@ -7125,11 +7125,11 @@
       "branch": "master",
       "path": "domain-name-brainstormer",
       "source": "Composio",
-      "stars": 81700,
-      "forks": 10321,
-      "openIssues": 1969,
+      "stars": 81733,
+      "forks": 10340,
+      "openIssues": 1970,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T20:12:06Z",
+      "repoUpdatedAt": "2026-12-16T12:27:21Z",
       "rating": 8.8,
       "dimensions": {
         "usefulness": 8.9,
@@ -7200,11 +7200,11 @@
       "branch": "master",
       "path": "image-enhancer",
       "source": "Composio",
-      "stars": 81700,
-      "forks": 10321,
-      "openIssues": 1969,
+      "stars": 81733,
+      "forks": 10340,
+      "openIssues": 1970,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T20:12:06Z",
+      "repoUpdatedAt": "2026-12-16T12:27:21Z",
       "rating": 8.8,
       "dimensions": {
         "usefulness": 8.9,
@@ -7274,11 +7274,11 @@
       "branch": "master",
       "path": "langsmith-fetch",
       "source": "Composio",
-      "stars": 81700,
-      "forks": 10321,
-      "openIssues": 1969,
+      "stars": 81733,
+      "forks": 10340,
+      "openIssues": 1970,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T20:12:06Z",
+      "repoUpdatedAt": "2026-12-16T12:27:21Z",
       "rating": 8.8,
       "dimensions": {
         "usefulness": 8.9,
@@ -7351,11 +7351,11 @@
       "branch": "master",
       "path": "skill-share",
       "source": "Composio",
-      "stars": 81700,
-      "forks": 10321,
-      "openIssues": 1969,
+      "stars": 81733,
+      "forks": 10340,
+      "openIssues": 1970,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T20:12:06Z",
+      "repoUpdatedAt": "2026-12-16T12:27:21Z",
       "rating": 8.8,
       "dimensions": {
         "usefulness": 8.9,
@@ -7429,11 +7429,11 @@
       "branch": "master",
       "path": "connect",
       "source": "Composio",
-      "stars": 81700,
-      "forks": 10321,
-      "openIssues": 1969,
+      "stars": 81733,
+      "forks": 10340,
+      "openIssues": 1970,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T20:12:06Z",
+      "repoUpdatedAt": "2026-12-16T12:27:21Z",
       "rating": 8.8,
       "dimensions": {
         "usefulness": 8.9,
@@ -7505,11 +7505,11 @@
       "branch": "master",
       "path": "raffle-winner-picker",
       "source": "Composio",
-      "stars": 81700,
-      "forks": 10321,
-      "openIssues": 1969,
+      "stars": 81733,
+      "forks": 10340,
+      "openIssues": 1970,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-12-15T20:12:06Z",
+      "repoUpdatedAt": "2026-12-16T12:27:21Z",
       "rating": 8.8,
       "dimensions": {
         "usefulness": 8.9,
