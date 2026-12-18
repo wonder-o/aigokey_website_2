@@ -36,6 +36,7 @@ export interface GenerationOptions {
   frameDurationMs?: number;
   geminiOutput?: "image" | "url";
   reference?: File;
+  referenceImages?: readonly File[];
   audioReference?: File;
   sourceVideoUrl?: string;
 }
@@ -436,6 +437,20 @@ function modelLeaf(id: string) {
   return { prefix: index < 0 ? "" : id.slice(0, index + 1), name: id.slice(index + 1) };
 }
 
+export function videoReferenceLimit(model: StudioModel) {
+  if (model.protocol === "seedance") return 9;
+  if (model.protocol === "muse-video") return 4;
+  if (model.protocol === "grok-video" && /video[-_.]1[._]5(?:$|[-_.])/i.test(modelLeaf(model.id).name))
+    return 7;
+  return 0;
+}
+
+async function uploadImageReferences(files: readonly File[], key: string, signal: AbortSignal) {
+  const urls: string[] = [];
+  for (const file of files) urls.push(await uploadMedia(file, "image", key, signal));
+  return urls;
+}
+
 function grokImageModel(id: string, editing: boolean) {
   const { prefix, name } = modelLeaf(id);
   return `${prefix}${editing ? "grok-imagine-image-edit" : "grok-imagine-image-2.0"}`;
@@ -493,20 +508,22 @@ export async function submitGeneration(
   }
 
   if (model.kind === "video") {
+    const references = options.referenceImages ?? (reference ? [reference] : []);
+    const limit = videoReferenceLimit(model);
+    if (references.length && !limit)
+      throw new ApiError("图生视频请在模型列表中选择支持参考图的模型。", 400);
+    if (references.length > limit)
+      throw new ApiError(`此视频模型最多支持 ${limit} 张参考图。`, 400);
     let body: Json;
     if (model.protocol === "grok-video") {
-      const leaf = modelLeaf(model.id).name;
-      const supportsImage = /video[-_.]1[._]5(?:$|[-_.])/i.test(leaf);
-      if (reference && !supportsImage)
-        throw new ApiError("图生视频请在模型列表中选择 Grok 视频 1.5。", 400);
       body = {
         model: model.id,
         prompt,
         duration: options.duration,
         ratio: options.ratio,
         size: options.resolution,
-        ...(reference
-          ? { images: [await uploadMedia(reference, "image", key, signal)] }
+        ...(references.length
+          ? { images: await uploadImageReferences(references, key, signal) }
           : {}),
       };
     } else if (model.protocol === "seedance") {
@@ -521,8 +538,8 @@ export async function submitGeneration(
         seconds: options.duration,
         resolution: "720p",
         ratio: options.ratio,
-        ...(reference
-          ? { image_urls: [await uploadMedia(reference, "image", key, signal)] }
+        ...(references.length
+          ? { image_urls: await uploadImageReferences(references, key, signal) }
           : {}),
         ...(model.id.toLowerCase().includes("coke") && options.audioReference
           ? {
@@ -550,7 +567,8 @@ export async function submitGeneration(
         seconds: String(museDuration(model, options.duration)),
         aspect_ratio: options.ratio,
         ...(options.cameraMotion ? { camera_motion: options.cameraMotion } : {}),
-        ...(reference ? { first_frame: await fileDataUrl(reference) } : {}),
+        ...(references.length === 1 ? { first_frame: await fileDataUrl(references[0]) } : {}),
+        ...(references.length > 1 ? { images: await uploadImageReferences(references, key, signal) } : {}),
         ...(sourceVideoUrl ? { video_url: sourceVideoUrl } : {}),
       };
     } else {

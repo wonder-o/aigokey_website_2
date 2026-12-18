@@ -21,6 +21,8 @@ import {
   taskId,
   taskState,
   videoContent,
+  videoReferenceLimit,
+  type GenerationOptions,
   type MediaKind,
   type StudioModel,
 } from "@/lib/studio-api";
@@ -89,6 +91,18 @@ const defaults = () => ({
   referenceUrl: "",
 });
 const savedKeyName = (kind: MediaKind) => `aigokey-studio-key-${kind}`;
+const keyKinds = ["image", "video"] as const;
+type GenerationOverrides = Partial<Pick<
+  ReturnType<typeof defaults>,
+  "prompt" | "duration" | "ratio" | "sourceVideoUrl" | "cameraMotion" | "audioReference"
+>> & Pick<GenerationOptions, "referenceImages">;
+
+export function referenceImageError(file: File) {
+  if (!["image/png", "image/jpeg", "image/webp"].includes(file.type))
+    return "请选择 PNG、JPG 或 WebP 图片。";
+  if (file.size > 20 * 1024 * 1024) return "参考图不能超过 20 MB。";
+  return "";
+}
 
 export function useStudio() {
   const mode = ref<MediaKind>("image");
@@ -114,6 +128,9 @@ export function useStudio() {
   const models = computed(() =>
     session.value.models.filter((model) => model.kind === mode.value),
   );
+  const vlogModels = computed(() =>
+    sessions.video.models.filter((candidate) => videoReferenceLimit(candidate) > 0),
+  );
   const unsupportedIds = computed(() => session.value.unsupportedIds);
   const modelCatalogTotal = computed(() => session.value.total);
   const model = computed(() =>
@@ -126,14 +143,7 @@ export function useStudio() {
   const isGrokImage = computed(() => model.value?.protocol === "grok-image");
   const supportsReference = computed(() => {
     if (!connected.value || mode.value === "image") return true;
-    if (
-      model.value?.protocol === "seedance" ||
-      model.value?.protocol === "muse-video"
-    )
-      return true;
-    if (model.value?.protocol === "grok-video")
-      return /video[-_.]1[._]5(?:$|[-_.])/i.test(model.value.id);
-    return false;
+    return !!model.value && videoReferenceLimit(model.value) > 0;
   });
   const durationOptions = computed(() => {
     if (mode.value !== "video" || !model.value) return [5, 6, 10, 15];
@@ -172,37 +182,27 @@ export function useStudio() {
   });
   const keyDialog = ref<HTMLDialogElement>();
   const clearDialog = ref<HTMLDialogElement>();
-  const keyMode = ref<MediaKind>("image");
   const keyDrafts = reactive({
     image: { input: "", show: false, remember: false, error: "" },
     video: { input: "", show: false, remember: false, error: "" },
   });
-  const keyInput = computed({
-    get: () => keyDrafts[keyMode.value].input,
-    set: (value: string) => {
-      keyDrafts[keyMode.value].input = value;
-    },
-  });
-  const showKey = computed({
-    get: () => keyDrafts[keyMode.value].show,
-    set: (value: boolean) => {
-      keyDrafts[keyMode.value].show = value;
-    },
-  });
-  const rememberKey = computed({
-    get: () => keyDrafts[keyMode.value].remember,
-    set: (value: boolean) => {
-      keyDrafts[keyMode.value].remember = value;
-    },
-  });
-  const connectionError = computed(() => keyDrafts[keyMode.value].error);
-  const keyConnected = computed(() => !!sessions[keyMode.value].key);
+  const hasKeyInput = computed(() =>
+    keyKinds.some((kind) => keyDrafts[kind].input.trim()),
+  );
   const connecting = ref(false);
+  const restoreControllers = {
+    image: new AbortController(),
+    video: new AbortController(),
+  };
   const error = ref(""),
     notice = ref(""),
     storageWarning = ref(""),
     preview = ref("");
   const history = ref<StudioRecord[]>([]);
+  const historyLoaded = ref(false);
+  const historyLoading = ref(false);
+  const historyError = ref("");
+  let historyLoad: Promise<void> | undefined;
   const selectedIds = reactive({ image: "", video: "" });
   const selected = computed(() =>
     history.value.find((item) => item.id === selectedIds[mode.value]),
@@ -241,10 +241,50 @@ export function useStudio() {
         "本地存储不可用或空间不足，请及时下载作品。当前页面仍可继续使用。";
     }
   }
-  async function openKeyDialog() {
-    keyMode.value = mode.value;
-    for (const kind of ["image", "video"] as const) {
-      Object.assign(keyDrafts[kind], {
+  function loadHistory(): Promise<void> {
+    if (historyLoaded.value) return Promise.resolve();
+    if (historyLoad) return historyLoad;
+    historyLoading.value = true;
+    historyError.value = "";
+    historyLoad = (async () => {
+      try {
+        const saved = await readHistory();
+        if (disposed) return;
+        const records = new Map(saved.map((item) => [item.id, item.state === "submitting"
+          ? { ...item, state: "uncertain" as const, error: "页面曾在提交时关闭。请先到控制台确认此次请求状态。" }
+          : item]));
+        // Keep current tasks and their reactive state when loading older records.
+        history.value.forEach((record) => records.set(record.id, record));
+        history.value = [...records.values()].sort((a, b) => b.createdAt - a.createdAt);
+        historyLoaded.value = true;
+        keyKinds.forEach(restoreHistoryTasks);
+      } catch {
+        historyError.value = "本地历史记录加载失败，请重试。";
+      } finally {
+        historyLoading.value = false;
+        historyLoad = undefined;
+      }
+    })();
+    return historyLoad;
+  }
+  function restoreHistoryTasks(kind: MediaKind) {
+    const { key, fingerprint } = sessions[kind];
+    if (!key) return;
+    for (const record of history.value) {
+      if (record.kind !== kind || record.fingerprint !== fingerprint) continue;
+      if (record.taskId && ["processing", "uncertain"].includes(record.state)) {
+        void resume(record);
+      } else if (record.state === "completed" && record.kind === "video") {
+        record.media.forEach((item, index) => {
+          if (!item.blob) void ensureVideoPlayable(record, index);
+        });
+      }
+    }
+  }
+  async function openKeyDialog(kind: MediaKind = mode.value) {
+    if (keyDialog.value?.open) return;
+    for (const keyKind of keyKinds) {
+      Object.assign(keyDrafts[keyKind], {
         input: "",
         show: false,
         remember: false,
@@ -253,16 +293,7 @@ export function useStudio() {
     }
     await nextTick();
     keyDialog.value?.showModal();
-  }
-  async function selectKeyTab(kind: MediaKind, focus = false) {
-    if (connecting.value) return;
-    keyMode.value = kind;
-    if (focus) {
-      await nextTick();
-      keyDialog.value
-        ?.querySelector<HTMLButtonElement>(`#${kind}-key-tab`)
-        ?.focus();
-    }
+    keyDialog.value?.querySelector<HTMLInputElement>(`#${kind}-api-key`)?.focus();
   }
   function closeKeyDialog() {
     if (!connecting.value) keyDialog.value?.close();
@@ -298,44 +329,44 @@ export function useStudio() {
     } catch {
       storageWarning.value = "浏览器禁止保存密钥，本次连接仍可使用。";
     }
-    for (const record of history.value) {
-      if (record.kind !== kind || record.fingerprint !== fingerprint) continue;
-      if (record.taskId && ["processing", "uncertain"].includes(record.state)) {
-        void resume(record);
-      } else if (record.state === "completed" && record.kind === "video") {
-        record.media.forEach((item, index) => {
-          if (!item.blob) void ensureVideoPlayable(record, index);
-        });
-      }
-    }
+    restoreHistoryTasks(kind);
   }
-  async function connect() {
-    if (connecting.value) return;
-    const kind = keyMode.value;
-    const draft = keyDrafts[kind];
-    const key = draft.input.trim();
-    if (!key || /\s/.test(key)) {
-      draft.error = "请输入完整的 API Key，不要包含空格。";
-      return;
-    }
+  async function connectKeys() {
+    if (connecting.value || !hasKeyInput.value) return;
     connecting.value = true;
-    draft.error = "";
     connectController = new AbortController();
+    const { signal } = connectController;
     try {
-      await connectKey(key, kind, draft.remember, connectController.signal);
-      if (!connectController.signal.aborted && !disposed) mode.value = kind;
-      draft.input = "";
-      draft.show = false;
-    } catch (cause) {
-      if (!disposed)
-        draft.error =
-          cause instanceof Error ? cause.message : "连接失败，请重试。";
+      await Promise.all(keyKinds.map(async (kind) => {
+        const draft = keyDrafts[kind];
+        const key = draft.input.trim();
+        if (!key) return;
+        if (/\s/.test(key)) {
+          draft.error = "请输入完整的 API Key，不要包含空格。";
+          return;
+        }
+        draft.error = "";
+        restoreControllers[kind].abort();
+        try {
+          await connectKey(key, kind, draft.remember, signal);
+          if (!signal.aborted) {
+            draft.input = "";
+            draft.show = false;
+          }
+        } catch (cause) {
+          if (!signal.aborted)
+            draft.error =
+              cause instanceof Error ? cause.message : "连接失败，请重试。";
+        }
+      }));
     } finally {
+      connectController = undefined;
       connecting.value = false;
     }
   }
-  function disconnect() {
-    const kind = keyMode.value;
+  function disconnect(kind: MediaKind) {
+    if (connecting.value) return;
+    restoreControllers[kind].abort();
     for (const record of history.value)
       if (record.kind === kind) polls.get(record.id)?.abort();
     sessions[kind] = {
@@ -369,15 +400,8 @@ export function useStudio() {
   }
   function setReference(file?: File) {
     if (!file) return;
-    error.value = "";
-    if (!["image/png", "image/jpeg", "image/webp"].includes(file.type)) {
-      error.value = "请选择 PNG、JPG 或 WebP 图片。";
-      return;
-    }
-    if (file.size > 20 * 1024 * 1024) {
-      error.value = "参考图不能超过 20 MB。";
-      return;
-    }
+    error.value = referenceImageError(file);
+    if (error.value) return;
     removeReference();
     form.value.reference = file;
     form.value.referenceUrl = URL.createObjectURL(file);
@@ -574,20 +598,20 @@ export function useStudio() {
     polls.get(record.id)?.abort();
   }
 
-  async function generate() {
+  async function generate(overrides?: GenerationOverrides) {
     if (submitting.value) return;
     if (!connected.value) {
-      await openKeyDialog();
+      await openKeyDialog(mode.value);
       return;
     }
     if (!model.value) return;
-    if (!form.value.prompt.trim()) {
+    const values = { ...toRaw(form.value), ...overrides };
+    if (!values.prompt.trim()) {
       error.value = "先写一句提示词，或从右侧选择一个灵感。";
       return;
     }
     const kind = mode.value,
       credential = { ...session.value };
-    const values = { ...toRaw(form.value) };
     const chosenModel = { ...toRaw(model.value) };
     error.value = "";
     notice.value = "";
@@ -741,7 +765,7 @@ export function useStudio() {
     window.setTimeout(() => URL.revokeObjectURL(url), 10000);
   }
   async function clearWorks() {
-    if (submitting.value || polling.size) return;
+    if (submitting.value || polling.size || historyLoading.value) return;
     try {
       await clearHistory();
       history.value = [];
@@ -831,29 +855,17 @@ export function useStudio() {
     },
   );
   onMounted(async () => {
-    try {
-      history.value = (await readHistory())
-        .sort((a, b) => b.createdAt - a.createdAt)
-        .map((item) =>
-          item.state === "submitting"
-            ? {
-                ...item,
-                state: "uncertain",
-                error: "页面曾在提交时关闭。请先到控制台确认此次请求状态。",
-              }
-            : item,
-        );
-    } catch {
-      storageWarning.value = "本地历史记录暂不可用，请及时下载生成结果。";
-    }
-    for (const kind of ["image", "video"] as const) {
+    await Promise.all(keyKinds.map(async (kind) => {
+      const { signal } = restoreControllers[kind];
+      if (signal.aborted) return;
       try {
         const key = localStorage.getItem(savedKeyName(kind));
-        if (key) await connectKey(key, kind, true);
+        if (key) await connectKey(key, kind, true, signal);
       } catch {
-        notice.value = "已保存的 Key 未能连接，请点击右上角重新连接。";
+        if (!signal.aborted)
+          notice.value = "已保存的 Key 未能连接，请打开 API Key 设置重新连接。";
       }
-    }
+    }));
   });
   onBeforeUnmount(() => {
     disposed = true;
@@ -861,9 +873,11 @@ export function useStudio() {
     connectController?.abort();
     polls.forEach((controller) => controller.abort());
     objectUrls.forEach((url) => URL.revokeObjectURL(url));
-    for (const kind of ["image", "video"] as const)
+    for (const kind of keyKinds) {
+      restoreControllers[kind].abort();
       if (forms[kind].referenceUrl)
         URL.revokeObjectURL(forms[kind].referenceUrl);
+    }
   });
 
   return {
@@ -873,6 +887,7 @@ export function useStudio() {
     form,
     session,
     models,
+    vlogModels,
     unsupportedIds,
     modelCatalogTotal,
     model,
@@ -888,18 +903,18 @@ export function useStudio() {
     examples,
     keyDialog,
     clearDialog,
-    keyMode,
-    keyConnected,
-    keyInput,
-    showKey,
-    rememberKey,
+    keyDrafts,
+    hasKeyInput,
     connecting,
-    connectionError,
     error,
     notice,
     storageWarning,
     preview,
     history,
+    historyLoaded,
+    historyLoading,
+    historyError,
+    loadHistory,
     selected,
     historyFilter,
     filteredHistory,
@@ -912,8 +927,7 @@ export function useStudio() {
     isPdf,
     openKeyDialog,
     closeKeyDialog,
-    selectKeyTab,
-    connect,
+    connectKeys,
     disconnect,
     setExample,
     removeReference,
