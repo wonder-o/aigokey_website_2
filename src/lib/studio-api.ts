@@ -1,6 +1,11 @@
 export const API_BASE = "https://llm.aigokey.com/v1";
 export const CONSOLE_ORIGIN = new URL(API_BASE).origin;
-const API_PROXY = CONSOLE_ORIGIN;
+function apiProxy() {
+  return typeof window !== "undefined" &&
+    ["localhost", "127.0.0.1"].includes(window.location.hostname)
+    ? "/studio-api"
+    : CONSOLE_ORIGIN;
+}
 export type MediaKind = "image" | "video";
 export type Protocol =
   | "image"
@@ -114,7 +119,7 @@ async function request(
 ) {
   let response: Response;
   try {
-    response = await fetch(`${API_PROXY}${path}`, {
+    response = await fetch(`${apiProxy()}${path}`, {
       ...init,
       cache: "no-store",
       credentials: "omit",

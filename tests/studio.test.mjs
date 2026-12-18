@@ -107,6 +107,22 @@ test("model-list permission errors identify the attempted endpoint", async (t) =
     return true;
   });
 });
+test("local Studio routes model discovery through its same-origin relay", async (t) => {
+  const originalWindow = Object.getOwnPropertyDescriptor(globalThis, "window");
+  Object.defineProperty(globalThis, "window", {
+    configurable: true,
+    value: { location: { hostname: "127.0.0.1" } },
+  });
+  t.after(() => {
+    if (originalWindow) Object.defineProperty(globalThis, "window", originalWindow);
+    else delete globalThis.window;
+  });
+  t.mock.method(globalThis, "fetch", async (url) => {
+    assert.equal(url, "/studio-api/v1/models");
+    return json({ data: [] });
+  });
+  await api.loadModels(key);
+});
 test("URLs reject active content and embedded credentials", () => {
   for (const url of [
     "javascript:alert(1)",

@@ -24,7 +24,7 @@ npm run studio
 
 ## 网关与部署
 
-Base URL 固定为 `https://llm.aigokey.com/v1`，用户只需在页面中填写 Key。浏览器直接请求固定网关域名，图片、视频及 Gemini 兼容调用统一使用 `Authorization: Bearer <Key>`；不带官网 Cookie，不使用 `x-goog-api-key`。Sub2API 仅允许 `https://www.aigokey.com`、`https://www.aigokey.cn`、`https://www.aigokey.cc` 三个精确 Origin，禁止通配来源。该模式不需要额外 Node 代理。生成请求不自动重试、不自动回退为另一个 POST。
+Base URL 固定为 `https://llm.aigokey.com/v1`，用户只需在页面中填写 Key。官网部署时浏览器直接请求固定网关域名；本地 `localhost` / `127.0.0.1` 运行时通过同源 `/studio-api` 转发，避免本地 Origin 被网关跨域策略拦截。图片、视频及 Gemini 兼容调用统一使用 `Authorization: Bearer <Key>`；不带官网 Cookie，不使用 `x-goog-api-key`。Sub2API 仅允许 `https://www.aigokey.com`、`https://www.aigokey.cn`、`https://www.aigokey.cc` 三个精确 Origin，禁止通配来源。生成请求不自动重试、不自动回退为另一个 POST。
 
 ## 支持的接口
 
