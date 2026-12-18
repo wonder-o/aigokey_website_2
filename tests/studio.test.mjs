@@ -330,7 +330,7 @@ test("video models send multiple reference images in the original order", async 
       uploads.push(name);
       return json({ url: `https://example.com/${name}` });
     }
-    assert.equal(url, "/studio-api/v1/videos");
+    assert.equal(url, "https://llm.aigokey.com/v1/videos");
     payload = JSON.parse(init.body);
     return json({ id: "video-task", status: "queued" });
   });
