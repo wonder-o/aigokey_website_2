@@ -19,7 +19,7 @@
             </button>
           </nav>
         </div>
-        <div class="sidebar-meta"><span class="status-dot"></span><span>AIGOKEY API</span><small>图片 · 视频协议</small></div>
+        <div class="sidebar-meta"><span class="status-dot"></span><span>AIGOKEY API</span><small>图片 · 视频 · 对话协议</small></div>
       </aside>
 
       <main class="reference-main" id="main-content">
@@ -31,6 +31,8 @@
         <div class="endpoint-banner"><span class="method">POST</span><code>{{ activeModel.endpoint }}</code><button type="button" title="复制接口地址" aria-label="复制接口地址" @click="copy(activeModel.endpoint, 'endpoint')"><Check v-if="copied === 'endpoint'" :size="16" /><Copy v-else :size="16" /></button></div>
         <div class="notice"><Info :size="16" /><p><strong>本站接入：</strong>使用 AIGOKEY 控制台创建的 API Key，通过 <code>{{ activeModel.authHeader }}</code> 鉴权。示例中的接口域名已切换为 <code>llm.aigokey.com</code>。</p></div>
 
+        <div v-if="activeModel.markdown" class="reference-markdown" v-html="activeModel.markdown" />
+        <template v-else>
         <section v-for="section in activeModel.sections" :id="section.id" :key="section.id" class="reference-section">
           <h2>{{ section.title }}</h2>
           <p v-if="section.description" class="section-description">{{ section.description }}</p>
@@ -52,13 +54,14 @@
           </div>
           <p v-if="section.note" class="section-note"><Info :size="15" /><span>{{ section.note }}</span></p>
         </section>
+        </template>
         <footer class="doc-footer">API 地址已切换至 <code>https://llm.aigokey.com</code> <span>·</span> 模型权限与实际返回以 AIGOKEY 控制台和接口为准。</footer>
       </main>
 
       <aside class="page-toc" aria-label="本页内容">
         <p>本页内容</p>
-        <a v-for="section in activeModel.sections" :key="section.id" :href="`#${section.id}`">{{ section.title }}</a>
-        <div class="toc-meta"><span>视频 API</span><small>协议参考</small></div>
+        <a v-for="section in activeModel.sections" :key="section.id" :class="{ nested: section.level === 3 }" :href="`#${section.id}`">{{ section.title }}</a>
+        <div class="toc-meta"><span>{{ activeModel.category }} API</span><small>协议参考</small></div>
       </aside>
     </div>
     <p class="copy-toast" role="status" aria-live="polite">{{ copyStatus }}</p>
@@ -69,10 +72,11 @@
 import { computed, ref } from 'vue'
 import { useHead } from '@unhead/vue'
 import { ArrowUpRight, BookOpen, Check, ChevronRight, Copy, Info, Search } from '@lucide/vue'
+import { apiDocs } from '@/data/api-docs'
 
 type Example = { title: string; code: string; note?: string }
 type Parameter = { name: string; type: string; description: string }
-type Section = { id: string; title: string; description?: string; parameters?: Parameter[]; models?: Array<{ name: string; description: string; duration: string }>; examples?: Example[]; note?: string }
+type Section = { id: string; title: string; level?: 2 | 3; description?: string; parameters?: Parameter[]; models?: Array<{ name: string; description: string; duration: string }>; examples?: Example[]; note?: string }
 
 const sharedQuery = `TASK_ID='替换为创建返回的任务ID'
 curl --fail-with-body -sS --connect-timeout 15 --max-time 90 \\
@@ -83,7 +87,7 @@ const sharedDownload = `curl --fail-with-body -L -sS --connect-timeout 15 --max-
   -H "Authorization: Bearer ${'${AIGOKEY_API_KEY}'}" \\
   -o video.mp4`
 
-type ApiModel = { key: string; category: string; label: string; title: string; intro: string; endpoint: string; authHeader: string; sections: Section[] }
+type ApiModel = { key: string; category: string; label: string; title: string; intro: string; endpoint: string; authHeader: string; sections: Section[]; markdown?: string }
 
 const models: ApiModel[] = [
   {
@@ -636,11 +640,13 @@ const models: ApiModel[] = [
       { id: 'muse-download', title: '下载与预览', examples: [{ title: '下载 MP4', code: sharedDownload }], note: '仅在 completed 后下载。video_url / url 若为 /v1/ 开头的相对路径，使用 AIGOKEY 域名补全并携带 Bearer Key。' },
     ],
   },
+  ...apiDocs,
 ]
 
 const modelGroups = computed(() => [
   { label: '图片与接口', models: models.filter((model) => model.category === '图片模型') },
   { label: '视频与接口', models: models.filter((model) => model.category === '视频模型') },
+  { label: '对话与接口', models: models.filter((model) => model.category === '对话模型') },
 ])
 const selected = ref('gpt-image')
 const activeModel = computed(() => models.find((model) => model.key === selected.value) || models[0])
@@ -668,11 +674,11 @@ async function copy(value: string, key: string) {
 }
 
 useHead({
-  title: 'AIGOKEY API 文档：Grok、Seedance、Muse 视频生成',
+  title: 'AIGOKEY API 文档：图片与视频生成接口',
   meta: [
-    { name: 'description', content: 'AIGOKEY 视频生成 API 文档，包含 Grok、Seedance 2.0/2.5、Muse 的接口地址、鉴权、请求示例与任务查询。' },
-    { property: 'og:title', content: 'AIGOKEY API 文档：视频生成接口' },
-    { property: 'og:description', content: 'Grok、Seedance、Muse 视频生成 API 接入说明。' },
+    { name: 'description', content: 'AIGOKEY 图片、视频与对话 API 文档，包含 Chat Completions、Grok、Seedance、Muse、WAN、HappyWan、Kling、MAGI-2 与 MiniMax 的接口地址、鉴权、请求示例与任务查询。' },
+    { property: 'og:title', content: 'AIGOKEY API 文档：图片与视频生成接口' },
+    { property: 'og:description', content: '图片、视频与对话 API 接入说明，覆盖 Chat Completions、WAN、HappyWan、Kling、MAGI-2、MiniMax、Seedance、Grok 与 Muse。' },
   ],
 })
 </script>
@@ -700,6 +706,25 @@ h1 { margin: 0; color: #253b2f; font-size: 32px; line-height: 1.24; font-weight:
 .endpoint-banner { display: grid; grid-template-columns: auto minmax(0, 1fr) 32px; align-items: center; gap: 13px; min-height: 54px; padding: 8px 13px; border: 1px solid #dce9d8; border-radius: 6px; background: #f0f6ed; }.endpoint-banner .method { color: #456a4d; font: 800 10px/1 Consolas, monospace; letter-spacing: .06em; }.endpoint-banner code { color: #394b3f; font: 600 12px/1.5 Consolas, monospace; overflow-wrap: anywhere; }.endpoint-banner button,.example-title button { display: grid; width: 29px; height: 29px; place-items: center; border: 1px solid #e1e7dd; border-radius: 4px; color: #6d7c70; background: #fff; cursor: pointer; }.endpoint-banner button:hover,.example-title button:hover { border-color: #9bb49a; color: #365f47; }
 .notice { display: flex; gap: 10px; align-items: flex-start; margin: 16px 0 40px; padding: 13px 15px; border: 1px solid #e4ebdd; border-radius: 6px; color: #647167; background: #f7f9f4; }.notice > svg { flex: 0 0 16px; margin-top: 2px; color: #708c65; }.notice p { margin: 0; font-size: 11px; line-height: 1.8; }.notice strong { color: #536a52; }.notice code { color: #50684e; }
 .reference-section { scroll-margin-top: 84px; padding: 0 0 35px; margin: 0 0 34px; border-bottom: 1px solid var(--border); }.reference-section h2 { margin: 0 0 17px; color: #35483a; font-size: 19px; line-height: 1.4; font-weight: 760; }.section-description { margin: -5px 0 17px; color: #718077; font-size: 12px; line-height: 1.75; }
+.reference-markdown { color: #5f6d63; font-size: 12px; line-height: 1.8; }
+.reference-markdown :deep(h2), .reference-markdown :deep(h3) { scroll-margin-top: 84px; color: #35483a; line-height: 1.45; font-weight: 760; }
+.reference-markdown :deep(h2) { margin: 0 0 17px; padding-top: 2px; font-size: 19px; }
+.reference-markdown :deep(h3) { margin: 24px 0 10px; font-size: 14px; }
+.reference-markdown :deep(p) { margin: 10px 0; }
+.reference-markdown :deep(ul), .reference-markdown :deep(ol) { margin: 10px 0; padding-left: 22px; }
+.reference-markdown :deep(li) { margin: 4px 0; }
+.reference-markdown :deep(code) { padding: 2px 4px; border-radius: 3px; color: #526c51; background: #f0f5ed; font: 650 11px/1.5 Consolas, monospace; overflow-wrap: anywhere; }
+.reference-markdown :deep(pre) { margin: 14px 0 20px; padding: 14px 15px; overflow-x: auto; border: 1px solid #e2e8e0; border-radius: 6px; color: #394840; background: #fbfcfa; font: 11px/1.75 Consolas, "Cascadia Code", monospace; tab-size: 2; }
+.reference-markdown :deep(pre code) { padding: 0; color: inherit; background: transparent; font: inherit; white-space: pre; }
+.reference-markdown :deep(blockquote) { margin: 14px 0; padding: 8px 14px; border-left: 3px solid #a5bd9f; color: #748077; background: #f7faf5; }
+.reference-markdown :deep(table) { display: block; margin: 14px 0 20px; overflow-x: auto; border: 1px solid #e3e8e1; border-radius: 6px; border-spacing: 0; }
+.reference-markdown :deep(th), .reference-markdown :deep(td) { min-width: 110px; padding: 9px 11px; border-bottom: 1px solid #e8ece6; border-right: 1px solid #e8ece6; text-align: left; vertical-align: top; line-height: 1.65; }
+.reference-markdown :deep(th) { color: #77847a; background: #f2f6ef; font-size: 10px; font-weight: 750; }
+.reference-markdown :deep(td) { color: #69766d; font-size: 11px; }
+.reference-markdown :deep(tr:last-child td) { border-bottom: 0; }
+.reference-markdown :deep(th:last-child), .reference-markdown :deep(td:last-child) { border-right: 0; }
+.reference-markdown :deep(a) { color: #42694a; text-decoration: underline; text-underline-offset: 2px; }
+.page-toc a.nested { padding-left: 10px; color: #9aa49c; font-size: 9px; }
 .parameter-table { border: 1px solid #e3e8e1; border-radius: 6px; overflow: hidden; }.parameter-row { display: grid; grid-template-columns: minmax(105px, .85fr) minmax(122px, .9fr) minmax(0, 2.5fr); gap: 14px; padding: 11px 13px; border-top: 1px solid #e8ece6; color: #69766d; font-size: 11px; line-height: 1.65; }.parameter-row:first-child { border-top: 0; }.parameter-head { color: #77847a; background: #f2f6ef; font-size: 10px; font-weight: 750; }.parameter-row code { color: #526c51; font: 650 11px/1.65 Consolas, monospace; overflow-wrap: anywhere; }
 .variant-list { border: 1px solid #e3e8e1; border-radius: 6px; overflow: hidden; }.variant-row { display: grid; grid-template-columns: minmax(150px, .9fr) minmax(0, 2fr) minmax(85px, .55fr); gap: 14px; align-items: start; padding: 12px 14px; border-top: 1px solid #e8ece6; color: #69766d; font-size: 11px; line-height: 1.65; }.variant-row:first-child { border-top: 0; }.variant-row code { width: fit-content; padding: 1px 4px; border-radius: 3px; color: #47654a; background: #f0f5ec; font: 650 10px/1.6 Consolas, monospace; }.variant-row strong { color: #68786a; font-size: 10px; font-weight: 650; }
 .example-block { margin-top: 16px; border: 1px solid #e2e8e0; border-radius: 6px; overflow: hidden; background: #fafbf9; }.example-title { display: flex; align-items: center; justify-content: space-between; min-height: 42px; padding: 5px 10px 5px 14px; border-bottom: 1px solid #e5eae3; }.example-title h3 { margin: 0; color: #667469; font-size: 10px; line-height: 1.5; font-weight: 740; }.example-title button { width: 27px; height: 27px; }.example-block pre { margin: 0; padding: 14px 15px; overflow-x: auto; color: #394840; background: #fbfcfa; font: 11px/1.75 Consolas, "Cascadia Code", monospace; tab-size: 2; }.example-block pre code { white-space: pre; }.example-note { margin: 0; padding: 10px 14px; border-top: 1px solid #e8ece6; color: #768177; font-size: 10px; line-height: 1.7; }.section-note { display: flex; gap: 8px; align-items: flex-start; margin: 14px 0 0; color: #738075; font-size: 10px; line-height: 1.75; }.section-note svg { flex: 0 0 15px; margin-top: 1px; color: #849a79; }

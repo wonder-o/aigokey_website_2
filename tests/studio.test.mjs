@@ -107,6 +107,22 @@ test("model-list permission errors identify the attempted endpoint", async (t) =
     return true;
   });
 });
+test("local Studio routes model discovery through its same-origin relay", async (t) => {
+  const originalWindow = Object.getOwnPropertyDescriptor(globalThis, "window");
+  Object.defineProperty(globalThis, "window", {
+    configurable: true,
+    value: { location: { hostname: "127.0.0.1" } },
+  });
+  t.after(() => {
+    if (originalWindow) Object.defineProperty(globalThis, "window", originalWindow);
+    else delete globalThis.window;
+  });
+  t.mock.method(globalThis, "fetch", async (url) => {
+    assert.equal(url, "/studio-api/v1/models");
+    return json({ data: [] });
+  });
+  await api.loadModels(key);
+});
 test("URLs reject active content and embedded credentials", () => {
   for (const url of [
     "javascript:alert(1)",
@@ -315,6 +331,49 @@ test("Muse sends its model-specific string duration, camera motion, and continua
     new AbortController().signal,
     () => {},
   );
+});
+test("video models send multiple reference images in the original order", async (t) => {
+  const names = ["front.png", "back.png"];
+  const referenceImages = names.map((name) =>
+    new File(["image"], name, { type: "image/png" }),
+  );
+  const uploads = [];
+  let payload;
+  t.mock.method(globalThis, "fetch", async (url, init) => {
+    if (String(url).endsWith("/v1/media/uploads")) {
+      assert.equal(init.body.get("kind"), "image");
+      const { name } = init.body.get("file");
+      uploads.push(name);
+      return json({ url: `https://example.com/${name}` });
+    }
+    assert.equal(url, "https://llm.aigokey.com/v1/videos");
+    payload = JSON.parse(init.body);
+    return json({ id: "video-task", status: "queued" });
+  });
+  for (const [id, field] of [
+    ["seedance2.0 coke", "image_urls"],
+    ["grok-imagine-video-1.5", "images"],
+    ["muse-video", "images"],
+  ]) {
+    uploads.length = 0;
+    await api.submitGeneration(
+      { ...baseOptions, model: api.describeModel(id), referenceImages },
+      key,
+      new AbortController().signal,
+      () => {},
+    );
+    assert.deepEqual(uploads, names);
+    assert.deepEqual(payload[field], names.map((name) => `https://example.com/${name}`));
+    assert.equal(payload.first_frame, undefined);
+  }
+  uploads.length = 0;
+  await assert.rejects(api.submitGeneration(
+    { ...baseOptions, model: api.describeModel("muse-video"), referenceImages: Array(5).fill(referenceImages[0]) },
+    key,
+    new AbortController().signal,
+    () => {},
+  ), /最多支持 4 张参考图/);
+  assert.deepEqual(uploads, []);
 });
 test("video protocols use their own verified payload and query paths", async (t) => {
   const calls = [];

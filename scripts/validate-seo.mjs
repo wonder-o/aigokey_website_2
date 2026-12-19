@@ -28,6 +28,17 @@ const errors = []
 const titlesByValue = new Map()
 const descriptionsByValue = new Map()
 
+function validateInternalLinks(html, label) {
+  for (const match of html.matchAll(/\bhref=["']([^"']+)["']/gi)) {
+    const href = match[1]
+    if (!href.startsWith('/') || href.startsWith('//') || href.startsWith('/assets/')) continue
+
+    const path = href.split(/[?#]/, 1)[0]
+    if (path === '/' || path.endsWith('/') || /\.[^/]+$/.test(path)) continue
+    errors.push(`${label}: internal link must use a trailing slash: ${href}`)
+  }
+}
+
 function trackDuplicate(map, value, label) {
   const labels = map.get(value) || []
   labels.push(label)
@@ -46,6 +57,8 @@ for (const file of htmlFiles) {
   const descriptionTags = metaTags.filter((tag) => attribute(tag, 'name').toLowerCase() === 'description')
   const description = descriptionTags[0] ? attribute(descriptionTags[0], 'content').trim() : ''
   const keywordTags = metaTags.filter((tag) => attribute(tag, 'name').toLowerCase() === 'keywords')
+
+  validateInternalLinks(html, label)
 
   if (!title) errors.push(`${label}: missing <title>`)
   if (keywordTags.length) errors.push(`${label}: remove unsupported meta keywords`)

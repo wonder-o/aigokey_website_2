@@ -87,6 +87,7 @@ AIGOKEY 覆盖开发、产品、运营、设计、电商、自媒体、外贸、
 - 构建结束会自动执行 `npm run validate:seo`，检查每个可索引页面的 canonical、robots、sitemap 是否一致；规范域名可通过 `VITE_SITE_ORIGIN` 覆盖，但生产构建应保持 `.com`。
 - 站内页面统一使用带尾斜杠的 URL。历史 `.html` 地址如有外链或索引记录，应在 CDN 层配置到对应目录 URL 的永久重定向。
 - `www.aigokey.cn`、裸域和其他历史域名必须在 DNS/CDN 层 301 到 `https://www.aigokey.com` 的同一路径；canonical 只能帮助 Google 选择主版本，不能替代服务器重定向。
+- GitHub Pages 会把无尾斜杠的目录地址（例如 `/codex-help`）301 到 `/codex-help/`；这类旧地址在 Search Console 中显示为“网页会自动重定向”是预期结果。新增页面和站内链接应始终使用带尾斜杠的规范地址，并在 `.com` 资源上提交 sitemap。
 
 ## 📄 许可
 
