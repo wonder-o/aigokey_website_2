@@ -39,6 +39,8 @@ jobs:
 
       - name: Build project
         run: npm run build
+        env:
+          VITE_SITE_ORIGIN: https://www.aigokey.com
 
       - name: Verify canonical Pages host
         run: test "$(cat public/CNAME)" = "www.aigokey.com"

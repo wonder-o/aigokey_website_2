@@ -195,9 +195,9 @@
           </button>
           <Transition name="image-panel">
             <div v-show="aboutMenuOpen" id="about-menu" class="image-popover about-popover" role="menu">
-              <router-link class="download-option image-option about-option--blog" to="/incentive-plans/" role="menuitem" @click="aboutMenuOpen = false">
-                <span class="download-option-icon"><BookOpen :size="19" aria-hidden="true" /></span>
-                <span class="download-option-copy"><strong>{{ t.navButtons.studentSupport }}</strong></span>
+              <router-link class="download-option image-option about-option--vlog" to="/studio/" role="menuitem" @click="aboutMenuOpen = false">
+                <span class="download-option-icon"><Clapperboard :size="19" aria-hidden="true" /></span>
+                <span class="download-option-copy"><strong>{{ t.navButtons.vlogStudio }}</strong></span>
                 <span class="download-option-arrow"><ArrowUpRight :size="15" aria-hidden="true" /></span>
               </router-link>
             </div>
@@ -248,10 +248,10 @@ const modelItems = [
   { slug: 'seedance', label: 'Seedance', logo: '/assets/brand-logos/bytedance.svg' },
 ]
 
-const isImageSectionActive = computed(() => route.path === '/image-prompts' || route.path.startsWith('/image-creation') || route.path.startsWith('/image-generation-config') || route.path.startsWith('/agk-video'))
+const isImageSectionActive = computed(() => route.path.startsWith('/studio') || route.path === '/image-prompts' || route.path.startsWith('/image-creation') || route.path.startsWith('/image-generation-config') || route.path.startsWith('/agk-video'))
 const isDocsSectionActive = computed(() => route.path.startsWith('/codex-help') || route.path.startsWith('/deepseek-harness') || route.path.startsWith('/pi-config') || route.path.startsWith('/workbuddy-config') || route.path.startsWith('/claude-code-config') || route.path.startsWith('/trae-config') || route.path.startsWith('/workflows') || route.path.startsWith('/skills'))
 const isEnterpriseSectionActive = computed(() => route.path.startsWith('/enterprise-service') || route.path.startsWith('/volcengine-partner'))
-const isAboutSectionActive = computed(() => route.path.startsWith('/incentive-plans'))
+const isAboutSectionActive = computed(() => route.path.startsWith('/incentive-plans') || route.path.startsWith('/studio'))
 const isModelSectionActive = computed(() => route.path.startsWith('/models/'))
 
 function closeImageMenu(event: FocusEvent) {
@@ -331,6 +331,7 @@ function closeModelMenu(event: FocusEvent) {
 .primary-nav a:hover, .primary-nav a.router-link-active, .nav-download-trigger:hover, .download-menu:focus-within .nav-download-trigger, .nav-image-trigger:hover, .nav-image-trigger.is-active, .image-menu:focus-within .nav-image-trigger { color: #142a3c; }.primary-nav a:hover::after, .primary-nav a.router-link-active::after, .nav-download-trigger:hover::after, .download-menu:focus-within .nav-download-trigger::after, .nav-image-trigger:hover::after, .nav-image-trigger.is-active::after, .image-menu:focus-within .nav-image-trigger::after { transform: scaleX(1); }
 .image-menu { position: relative; display: flex; align-items: stretch; }.nav-image-trigger { gap: 4px; padding: 0; border: 0; background: transparent; cursor: pointer; }.nav-image-trigger svg { transition: transform .24s ease; }.image-menu:hover .nav-image-trigger svg, .image-menu:focus-within .nav-image-trigger svg { transform: rotate(180deg); }
 .image-popover { position: absolute; top: calc(100% + 10px); left: 50%; z-index: 90; display: grid; width: 248px; gap: 5px; padding: 8px; border: 1px solid rgba(71,132,196,.28); border-radius: 8px; background: linear-gradient(145deg, #ffffff 0%, #f1f8fe 100%); box-shadow: 0 24px 52px rgba(32,77,119,.22), 0 2px 8px rgba(32,77,119,.08); transform: translateX(-50%); }.image-popover::before { position: absolute; top: -6px; left: calc(50% - 6px); width: 11px; height: 11px; border-top: 1px solid rgba(71,132,196,.28); border-left: 1px solid rgba(71,132,196,.28); background: #ffffff; content: ''; transform: rotate(45deg); }.image-option--creation::before, .workflow-option--workflows::before { background: #1b84d7; }.image-option--skill::before, .workflow-option--skills::before { background: #16866e; }.image-option--skill .download-option-icon, .workflow-option--skills .download-option-icon { border-color: rgba(22,134,110,.22); background: #e8f7f2; color: #14745f; }.image-option--prompts::before { background: #8e63d9; }.image-option--prompts .download-option-icon { border-color: rgba(142,99,217,.22); background: #f3edff; color: #7650c3; }.enterprise-option--fde::before { background: #8e63d9; }.enterprise-option--fde .download-option-icon { border-color: rgba(142,99,217,.22); background: #f3edff; color: #7650c3; }.enterprise-option--volcengine::before { background: #ef6b31; }.enterprise-option--volcengine .download-option-icon { border-color: rgba(239,107,49,.22); background: #fff1e9; color: #d65a22; }
+.about-option--vlog::before { background: #db6248; }.about-option--vlog .download-option-icon { border-color: rgba(219,98,72,.22); background: #fff0eb; color: #bd4f31; }
 .docs-option--workbuddy::before { background: #17aa88; }
 .image-option--video::before { background: #db6248; }
 .image-option--video .download-option-icon { border-color: rgba(219,98,72,.22); background: #fff0eb; color: #bd4f31; }
