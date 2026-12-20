@@ -92,10 +92,9 @@ const defaults = () => ({
 });
 const savedKeyName = (kind: MediaKind) => `aigokey-studio-key-${kind}`;
 const keyKinds = ["image", "video"] as const;
-type GenerationOverrides = Partial<Pick<
-  ReturnType<typeof defaults>,
-  "prompt" | "duration" | "ratio" | "sourceVideoUrl" | "cameraMotion" | "audioReference"
->> & Pick<GenerationOptions, "referenceImages">;
+type GenerationOverrides = Partial<Omit<ReturnType<typeof defaults>, "model" | "referenceUrl">>
+  & Pick<GenerationOptions, "referenceImages"> & Pick<StudioRecord, "vlog" | "fashion">
+  & { kind?: MediaKind; modelId?: string; recordId?: string };
 
 export function referenceImageError(file: File) {
   if (!["image/png", "image/jpeg", "image/webp"].includes(file.type))
@@ -600,25 +599,29 @@ export function useStudio() {
 
   async function generate(overrides?: GenerationOverrides) {
     if (submitting.value) return;
-    if (!connected.value) {
-      await openKeyDialog(mode.value);
+    const kind = overrides?.kind ?? mode.value;
+    const credential = { ...sessions[kind] };
+    if (!credential.key) {
+      await openKeyDialog(kind);
       return;
     }
-    if (!model.value) return;
-    const values = { ...toRaw(form.value), ...overrides };
+    const candidate = credential.models.find(item => item.kind === kind && item.id === (overrides?.modelId ?? forms[kind].model));
+    if (!candidate) {
+      error.value = "当前 Key 无法使用所选模型，请检查模型设置。";
+      return;
+    }
+    const values = { ...toRaw(forms[kind]), ...overrides };
     if (!values.prompt.trim()) {
       error.value = "先写一句提示词，或从右侧选择一个灵感。";
       return;
     }
-    const kind = mode.value,
-      credential = { ...session.value };
-    const chosenModel = { ...toRaw(model.value) };
+    const chosenModel = { ...toRaw(candidate) };
     error.value = "";
     notice.value = "";
     preview.value = "";
     submitting.value = kind;
     const record: StudioRecord = {
-      id: crypto.randomUUID(),
+      id: overrides?.recordId ?? crypto.randomUUID(),
       kind,
       model: chosenModel.id,
       protocol: chosenModel.protocol,
@@ -627,6 +630,8 @@ export function useStudio() {
       state: "submitting",
       fingerprint: credential.fingerprint,
       media: [],
+      ...(values.vlog ? { vlog: { ...values.vlog } } : {}),
+      ...(values.fashion ? { fashion: { ...values.fashion } } : {}),
       settings: {
         size: values.size,
         quality: values.quality,
@@ -698,6 +703,7 @@ export function useStudio() {
       submitting.value = null;
       preview.value = "";
     }
+    return live;
   }
 
   function selectRecord(record: StudioRecord) {
@@ -760,7 +766,10 @@ export function useStudio() {
                 : "png";
     const anchor = document.createElement("a");
     anchor.href = url;
-    anchor.download = `aigokey-${record.id.slice(0, 8)}-${index + 1}.${ext}`;
+    const productName = record.fashion?.productName.replace(/[<>:"/\\|?*\x00-\x1f]/g, "-").slice(0, 60) || "服装视觉";
+    anchor.download = record.fashion
+      ? `${productName}-${record.fashion.target}-${record.id.slice(0, 8)}-${index + 1}.${ext}`
+      : `aigokey-${record.id.slice(0, 8)}-${index + 1}.${ext}`;
     anchor.click();
     window.setTimeout(() => URL.revokeObjectURL(url), 10000);
   }

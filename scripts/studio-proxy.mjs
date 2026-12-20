@@ -1,6 +1,38 @@
 import { Readable } from "node:stream";
+import { pathToFileURL } from "node:url";
+import { resolve } from "node:path";
+import { handleFashionAi } from "./studio-fashion-ai.mjs";
+import { handleVlogAi } from "./studio-vlog-ai.mjs";
 
 export const STUDIO_UPSTREAM = "https://llm.aigokey.com/v1";
+let loadedLlmConfig;
+
+async function loadStudioLlmConfig() {
+  if (loadedLlmConfig === null) return undefined;
+  if (loadedLlmConfig) return loadedLlmConfig;
+  const path = resolve(process.cwd(), "studio.llm.config.mjs");
+  let configured;
+  try { configured = (await import(pathToFileURL(path).href)).default; }
+  catch (cause) {
+    if (cause?.code !== "ERR_MODULE_NOT_FOUND" || cause.message.includes("node_modules")) throw cause;
+  }
+  const pick = (setting, variable, fallback = "") =>
+    typeof process.env[variable] === "string" && process.env[variable].trim()
+      ? process.env[variable].trim()
+      : typeof configured?.[setting] === "string" ? configured[setting].trim() : fallback;
+  const base = pick("baseUrl", "STUDIO_LLM_BASE_URL", STUDIO_UPSTREAM).replace(/\/+$/, "");
+  let url;
+  try { url = new URL(base); }
+  catch { throw new Error("服装 AI 服务地址格式不正确。"); }
+  if (url.protocol !== "https:" && !["localhost", "127.0.0.1"].includes(url.hostname))
+    throw new Error("服装 AI 服务地址必须使用 HTTPS。");
+  const apiKey = pick("apiKey", "STUDIO_LLM_API_KEY");
+  const modelId = pick("modelId", "STUDIO_LLM_MODEL_ID");
+  if (!apiKey || !modelId) { loadedLlmConfig = null; return undefined; }
+  loadedLlmConfig = Object.freeze({ endpoint: `${base}/chat/completions`, apiKey, modelId });
+  return loadedLlmConfig;
+}
+
 const allowed = {
   GET: [
     /^\/v1\/models$/,
@@ -30,6 +62,8 @@ export async function studioProxy(
 ) {
   if (!req.url?.startsWith("/studio-api/")) return next();
   const path = req.url.slice("/studio-api".length);
+  if (await handleVlogAi(req, res, path, loadStudioLlmConfig)) return;
+  if (await handleFashionAi(req, res, path, loadStudioLlmConfig)) return;
   const fail = (status, message) => {
     if (res.headersSent) return res.destroy();
     res.writeHead(status, {

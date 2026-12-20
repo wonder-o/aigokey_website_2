@@ -6,4 +6,5 @@ tsconfig.tsbuildinfo
 output/
 .playwright-cli/
 vite.*.log
+studio.llm.config.mjs
 public/assets/*.webp

@@ -12,8 +12,15 @@
             <p class="mb-5 text-[13px] font-black tracking-[0.18em] text-[#ffb49a]">{{ page.hero.eyebrow }}</p>
             <h1 class="text-[clamp(44px,6vw,82px)] font-black leading-[0.98]">{{ page.hero.titleBefore }}<br /><span class="text-[#ff8065]">{{ page.hero.titleHighlight }}</span></h1>
             <p class="mt-7 max-w-[560px] text-[18px] leading-[1.8] text-white/76 max-[760px]:text-[16px]">{{ page.hero.copy }}</p>
-            <div class="mt-8 flex flex-wrap gap-3">
-              <a class="btn border-[#ff8065] bg-[#ff8065] text-[#25120f] shadow-[0_14px_34px_rgba(255,128,101,0.25)]" href="#setup">{{ page.hero.action }}</a>
+            <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <a class="btn border-[#ff8065] bg-[#ff8065] text-[#25120f] shadow-[0_14px_34px_rgba(255,128,101,0.25)]" href="#setup">
+                {{ page.hero.action }}
+                <ArrowDown :size="17" aria-hidden="true" />
+              </a>
+              <a class="inline-flex items-center gap-2 py-2 text-[14px] font-bold text-white/85 transition-colors hover:text-white hover:underline hover:underline-offset-4" :href="imageSkillRepository" target="_blank" rel="noopener noreferrer">
+                {{ page.hero.source }}
+                <ArrowUpRight :size="16" aria-hidden="true" />
+              </a>
             </div>
           </div>
         </div>
@@ -127,6 +134,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
+import { ArrowDown, ArrowUpRight } from '@lucide/vue'
 import { useHead } from '@unhead/vue'
 import SiteFooter from '@/components/SiteFooter.vue'
 import SiteHeader from '@/components/SiteHeader.vue'
@@ -143,7 +151,7 @@ const imageCopy = {
   'zh-CN': {
     meta: { title: 'AGK图像生成', description: '使用 AIGOKEY 套餐和 agk2img-skill，在 ChatGPT Codex App 中完成插画、漫画、广告图与电商图等图像创作。', keywords: 'AIGOKEY, 图像创作, AI 绘图, 插画, 漫画, 广告图, 电商图, ChatGPT Codex App, agk2img-skill' },
     navLabel: '主导航',
-    hero: { imageAlt: '插画、漫画、广告和电商产品的图像创作拼贴', eyebrow: 'AIGOKEY IMAGE CREATION', titleBefore: '把想象，变成', titleHighlight: '可以交付的画面', copy: '使用 AIGOKEY 套餐中的图像能力，在 ChatGPT Codex App 里完成插画、漫画、彩漫、广告图、电商图与更多视觉创作。', action: '配置图像能力' },
+    hero: { imageAlt: '插画、漫画、广告和电商产品的图像创作拼贴', eyebrow: 'AIGOKEY IMAGE CREATION', titleBefore: '把想象，变成', titleHighlight: '可以交付的画面', copy: '使用 AIGOKEY 套餐中的图像能力，在 ChatGPT Codex App 里完成插画、漫画、彩漫、广告图、电商图与更多视觉创作。', action: '配置生图skill', source: '查看GitHub' },
     strip: { copy: '一个配置，让创作工作流留在你熟悉的 ChatGPT Codex App 内。', action: '查看配置步骤' },
     creation: { eyebrow: 'CREATIVE DIRECTIONS', title: '从一个灵感，展开不同的视觉表达', copy: '让模型承担画面探索和首稿生成，把你的时间留给选题、判断、修改与交付。' },
     creationTypes: [
@@ -168,7 +176,7 @@ const imageCopy = {
   'zh-TW': {
     meta: { title: 'AGK圖像生成', description: '使用 AIGOKEY 方案與 agk2img-skill，在 ChatGPT Codex App 中完成插畫、漫畫、廣告圖與電商圖等圖像創作。', keywords: 'AIGOKEY, 圖像創作, AI 繪圖, 插畫, 漫畫, 廣告圖, 電商圖, ChatGPT Codex App, agk2img-skill' },
     navLabel: '主導覽',
-    hero: { imageAlt: '插畫、漫畫、廣告和電商產品的圖像創作拼貼', eyebrow: 'AIGOKEY IMAGE CREATION', titleBefore: '把想像，變成', titleHighlight: '可以交付的畫面', copy: '使用 AIGOKEY 方案中的圖像能力，在 ChatGPT Codex App 裡完成插畫、漫畫、彩漫、廣告圖、電商圖與更多視覺創作。', action: '設定圖像能力' },
+    hero: { imageAlt: '插畫、漫畫、廣告和電商產品的圖像創作拼貼', eyebrow: 'AIGOKEY IMAGE CREATION', titleBefore: '把想像，變成', titleHighlight: '可以交付的畫面', copy: '使用 AIGOKEY 方案中的圖像能力，在 ChatGPT Codex App 裡完成插畫、漫畫、彩漫、廣告圖、電商圖與更多視覺創作。', action: '設定生圖 skill', source: '查看 GitHub' },
     strip: { copy: '一次設定，讓創作工作流程留在你熟悉的 ChatGPT Codex App 內。', action: '查看設定步驟' },
     creation: { eyebrow: 'CREATIVE DIRECTIONS', title: '從一個靈感，展開不同的視覺表達', copy: '讓模型承擔畫面探索和首稿生成，把你的時間留給選題、判斷、修改與交付。' },
     creationTypes: [
@@ -193,7 +201,7 @@ const imageCopy = {
   en: {
     meta: { title: 'AGK Image Generation', description: 'Use AIGOKEY plans and agk2img-skill to create illustrations, comics, ads, ecommerce images, and more in the ChatGPT Codex App.', keywords: 'AIGOKEY, image creation, AI image generation, illustration, comics, advertising images, ecommerce images, ChatGPT Codex App, agk2img-skill' },
     navLabel: 'Main navigation',
-    hero: { imageAlt: 'A creative collage of illustration, comics, advertising, and ecommerce products', eyebrow: 'AIGOKEY IMAGE CREATION', titleBefore: 'Turn imagination into', titleHighlight: 'visual work you can deliver', copy: 'Use the image capabilities in your AIGOKEY plan to create illustrations, comics, color comics, ad creatives, ecommerce images, and more in the ChatGPT Codex App.', action: 'Set up image creation' },
+    hero: { imageAlt: 'A creative collage of illustration, comics, advertising, and ecommerce products', eyebrow: 'AIGOKEY IMAGE CREATION', titleBefore: 'Turn imagination into', titleHighlight: 'visual work you can deliver', copy: 'Use the image capabilities in your AIGOKEY plan to create illustrations, comics, color comics, ad creatives, ecommerce images, and more in the ChatGPT Codex App.', action: 'Configure image generation skill', source: 'View GitHub' },
     strip: { copy: 'One setup keeps your creative workflow inside the ChatGPT Codex App you already know.', action: 'View setup steps' },
     creation: { eyebrow: 'CREATIVE DIRECTIONS', title: 'Expand one idea into many visual expressions', copy: 'Let the model explore visual directions and generate first drafts, while you focus on selection, judgment, refinement, and delivery.' },
     creationTypes: [
@@ -228,6 +236,7 @@ useHead({
 })
 
 const { loginUrl } = useHostUrl()
+const imageSkillRepository = 'https://github.com/wonder-o/agk2img-skill'
 
 const creationTypes = computed(() => page.value.creationTypes)
 const setupSteps = computed(() => page.value.setup.steps)
