@@ -8,6 +8,8 @@ export interface FashionProduct {
   modelPhoto?: File;
   analysis?: FashionAnalysis;
   plans: FashionPlan[];
+  selectedPlanId?: string;
+  selectedShotIds?: string[];
 }
 
 let database: Promise<IDBDatabase> | undefined;
@@ -40,6 +42,35 @@ export const deleteFashionProduct = (id: string) => transaction("products", "rea
 export const readFashionJobs = () => transaction("jobs", "readonly", store => store.getAll()) as Promise<FashionJob[]>;
 export const saveFashionJob = (job: FashionJob) => transaction("jobs", "readwrite", store => store.put(job));
 export const deleteFashionJob = (id: string) => transaction("jobs", "readwrite", store => store.delete(id));
+
+export async function saveFashionJobs(jobs: FashionJob[]) {
+  const db = await openDatabase();
+  return new Promise<void>((resolve, reject) => {
+    const tx = db.transaction("jobs", "readwrite");
+    const store = tx.objectStore("jobs");
+    for (const job of jobs) store.add(job);
+    tx.oncomplete = () => resolve();
+    tx.onabort = () => reject(tx.error);
+  });
+}
+
+export async function claimFashionReview(id: string) {
+  const db = await openDatabase();
+  return new Promise<boolean>((resolve, reject) => {
+    const tx = db.transaction("jobs", "readwrite");
+    const store = tx.objectStore("jobs");
+    const request = store.get(id);
+    let claimed = false;
+    request.onsuccess = () => {
+      const job: FashionJob | undefined = request.result;
+      if (!job?.autoReview) return;
+      store.put({ ...job, autoReview: false });
+      claimed = true;
+    };
+    tx.oncomplete = () => resolve(claimed);
+    tx.onabort = () => reject(tx.error);
+  });
+}
 
 // Claim the job in a single transaction so two open tabs cannot both submit it.
 export async function claimFashionJob(id: string) {

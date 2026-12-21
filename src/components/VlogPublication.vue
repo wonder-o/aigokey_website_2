@@ -2,9 +2,9 @@
 import { computed, onMounted, reactive, ref, watch } from "vue";
 import { Check, Copy, Download } from "@lucide/vue";
 import { buildVlogPublication, vlogPlatforms, type VlogBrief, type VlogPlatform } from "@/lib/studio-vlog";
-import type { VlogAiPlan } from "@/lib/studio-vlog-ai";
+import type { VlogDirectorPlan } from "@/lib/studio-vlog-ai";
 
-const props = defineProps<{ brief: VlogBrief; draftId: string; aiPublication?: VlogAiPlan }>();
+const props = defineProps<{ brief: VlogBrief; draftId: string; aiPublication?: VlogDirectorPlan }>();
 const platform = ref<VlogPlatform>("小红书");
 const drafts = reactive(Object.fromEntries(
   vlogPlatforms.map(item => [item, buildVlogPublication(props.brief, item)]),
@@ -16,7 +16,7 @@ const captionInput = ref<HTMLTextAreaElement>();
 const storageKey = `studio.vlog.publication.${props.draftId}`;
 watch(() => props.aiPublication, plan => {
   if (!plan) return;
-  drafts[platform.value] = { ...plan.publication };
+  if (plan.plan.video?.publication) drafts[platform.value] = { ...plan.plan.video.publication };
   feedback.value = "AI 发布文案已填入，可以继续修改。";
 });
 let loaded = false;

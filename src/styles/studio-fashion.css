@@ -49,6 +49,13 @@
 .fashion-business-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .fashion-shop-options { margin-top: 0; }
 .fashion-plan-options { margin-bottom: 14px; }
+.fashion-mode { margin-bottom: 14px; }
+.fashion-direction { margin: 10px 0; display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 5px 8px; color: #626570; font-size: 12px; }
+.fashion-direction dt { font-weight: 600; }
+.fashion-direction dd { margin: 0; overflow-wrap: anywhere; }
+.fashion-video-beats { margin: 0; padding-left: 20px; color: #626570; font-size: 12px; }
+.fashion-video-beats li + li { margin-top: 5px; }
+.fashion-review-option { display: flex; align-items: center; gap: 7px; margin: 8px 0; color: #626570; font-size: 12px; }
 .fashion-plan-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
 .studio-page .fashion-plan-tabs button { padding: 6px 8px; border: 1px solid #e4e5eb; border-radius: 6px; background: #fff; color: #737681; font-size: 11px; }
 .studio-page .fashion-plan-tabs button.active { border-color: #f0b9a7; background: #fff6ef; color: #b75337; }

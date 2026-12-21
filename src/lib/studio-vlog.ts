@@ -1,3 +1,5 @@
+import type { FashionVideoPlan } from "./studio-fashion";
+
 export const vlogFocusOptions = [
   { id: "outfit", label: "上身效果", direction: "优先展示整体轮廓、衣长和侧面剪裁，以自然的小幅动作呈现上身效果。" },
   { id: "detail", label: "面料细节", direction: "优先展示参考图中可见的面料纹理、领口和做工细节，再回到服装整体。" },
@@ -12,6 +14,27 @@ export interface VlogBrief {
   customPrompt: string;
 }
 
+export interface FashionVlogDraft {
+  productName: string;
+  facts: string;
+  context: string;
+  originals: { file: File; role: string }[];
+  references: { file: File; role: string }[];
+  modelPhoto?: File;
+  video?: FashionVideoPlan;
+}
+
+export interface VlogShopContext {
+  audience: string;
+  positioning: string;
+  brandStyle: string;
+}
+
+export function buildFashionVlogDirection(video?: FashionVideoPlan) {
+  if (!video) return "";
+  return video.shots.map(({ title, direction }, index) => `镜头 ${index + 1} · ${title}：${direction}`).join("\n");
+}
+
 export function buildVlogPrompt(brief: VlogBrief, options: {
   templatePrompt?: string;
   photoRoles: string[];
@@ -20,9 +43,12 @@ export function buildVlogPrompt(brief: VlogBrief, options: {
   ratio: string;
 }) {
   const focus = vlogFocusOptions.find(item => item.id === brief.focus) ?? vlogFocusOptions[0];
-  const references = options.photoRoles.map((role, index) =>
-    `第 ${index + 1 + Number(options.hasModel)} 张参考图用于还原服装（${role}）。`,
-  );
+  const references = options.photoRoles.map((role, index) => {
+    const label = `第 ${index + 1 + Number(options.hasModel)} 张参考图`;
+    return role.startsWith("生成·")
+      ? `${label}用于参考${role.slice(3)}的构图、人物和动作；服装款式以商品原图为准。`
+      : `${label}用于还原服装（${role}）。`;
+  });
   if (options.hasModel) references.unshift("第 1 张参考图为模特照片，人物出镜时参考其外观。");
   const subject = [brief.productName && `主推服装：${brief.productName}`, brief.sellingPoint && `用户提供的卖点：${brief.sellingPoint}`]
     .filter(Boolean).join("。");

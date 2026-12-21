@@ -706,6 +706,10 @@ export function useStudio() {
     return live;
   }
 
+  function clearSelectedRecord(kind: MediaKind) {
+    selectedIds[kind] = "";
+  }
+
   function selectRecord(record: StudioRecord) {
     mode.value = record.kind;
     selectedIds[record.kind] = record.id;
@@ -947,6 +951,7 @@ export function useStudio() {
     resume,
     pause,
     selectRecord,
+    clearSelectedRecord,
     ensureVideoPlayable,
     mediaKey,
     reuse,

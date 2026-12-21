@@ -3,14 +3,15 @@ import { referenceImageError, type useStudio } from "./useStudio";
 import { cacheMedia } from "@/lib/studio-api";
 import { saveRecord, type StudioRecord } from "@/lib/studio-history";
 import {
-  buildFashionPrompt, fashionTargets, type FashionAnalysis, type FashionBrief,
+  buildFashionPrompt, fashionPackagePurposes, fashionTargets, type FashionAnalysis, type FashionBrief,
   type FashionJob, type FashionPlan, type FashionShot,
 } from "@/lib/studio-fashion";
 import {
-  claimFashionJob, deleteFashionJob, deleteFashionProduct, readFashionJobs, readFashionProducts,
-  saveFashionJob, saveFashionProduct, type FashionProduct,
+  claimFashionJob, claimFashionReview, deleteFashionJob, deleteFashionProduct, readFashionJobs, readFashionProducts,
+  saveFashionJob, saveFashionJobs, saveFashionProduct, type FashionProduct,
 } from "@/lib/studio-fashion-storage";
 import { fashionAiStatus, fashionAnalysisImage, requestFashionAi } from "@/lib/studio-fashion-ai";
+import type { FashionVlogDraft } from "@/lib/studio-vlog";
 
 type Studio = ReturnType<typeof useStudio>;
 type Photo = { file: File; role: string; url: string };
@@ -18,6 +19,7 @@ const photoRoles = ["平铺主图", "挂拍图", "正面", "背面", "细节", "
 const defaults = (): FashionBrief => ({
   productName: "", target: "模特展示", modelStyle: "自然棚拍", modelAppearance: "", modelMarket: "", scene: "简洁棚拍", colors: "", customPrompt: "",
   audience: "", channel: "商品详情页", positioning: "", brandStyle: "", productFacts: "", lockedFeatures: [],
+  packagePurpose: "video", packageRequest: "",
 });
 const clone = <T>(value: T): T => structuredClone(toRaw(value));
 const message = (cause: unknown) => cause instanceof Error ? cause.message : "操作未完成，请重试。";
@@ -43,6 +45,8 @@ export function useFashionStudio(studio: Studio) {
   const preparing = ref(false);
   const paused = ref(true);
   const planMode = ref<"manual" | "ai">("manual");
+  const studioMode = ref<"director" | "manual">("director");
+  const autoReview = ref(true);
   const editTarget = ref<{ record: StudioRecord; index: number }>();
   const editInstruction = ref("");
   const comparison = ref<{ record: StudioRecord; index: number }>();
@@ -58,6 +62,13 @@ export function useFashionStudio(studio: Studio) {
   const busy = computed(() => !!studio.submitting.value || running.value || preparing.value || !!aiBusy.value || loading.value);
   const selectedPlan = computed(() => plans.value.find(plan => plan.id === selectedPlanId.value));
   const chosenShots = computed(() => selectedPlan.value?.shots.filter(shot => selectedShotIds.value.includes(shot.id)) ?? []);
+  const directorStale = computed(() => {
+    const plan = selectedPlan.value;
+    return !!plan?.direction && (plan.packagePurpose !== brief.value.packagePurpose ||
+      plan.packageRequest !== brief.value.packageRequest?.trim());
+  });
+  const directorReady = computed(() => planMode.value === "ai" && !!selectedPlan.value?.direction &&
+    !directorStale.value && !!chosenShots.value.length);
   const featureKeys = computed(() => analysis.value?.attributes.map(attribute => `${attribute.name}：${attribute.value}`) ?? []);
   const selectedFeatureCount = computed(() => featureKeys.value.filter(feature => brief.value.lockedFeatures?.includes(feature)).length);
   const allFeaturesSelected = computed(() => featureKeys.value.length > 0 && selectedFeatureCount.value === featureKeys.value.length);
@@ -113,6 +124,7 @@ export function useFashionStudio(studio: Studio) {
     plans.value = [];
     selectedPlanId.value = "";
     selectedShotIds.value = [];
+    planMode.value = "manual";
     brief.value.lockedFeatures = [];
   }
   function releasePhotos() {
@@ -162,10 +174,11 @@ export function useFashionStudio(studio: Studio) {
   }
   function restoreBrief(saved: Partial<FashionBrief>) {
     const next = defaults();
-    for (const key of ["productName", "modelStyle", "modelAppearance", "modelMarket", "scene", "colors", "customPrompt", "audience", "channel", "positioning", "brandStyle", "productFacts", "productId"] as const) {
+    for (const key of ["productName", "modelStyle", "modelAppearance", "modelMarket", "scene", "colors", "customPrompt", "audience", "channel", "positioning", "brandStyle", "productFacts", "productId", "packageRequest"] as const) {
       if (typeof saved[key] === "string") next[key] = saved[key]!.slice(0, key === "customPrompt" ? 4000 : 2000);
     }
     if (fashionTargets.includes(saved.target!)) next.target = saved.target!;
+    if (fashionPackagePurposes.some(item => item.id === saved.packagePurpose)) next.packagePurpose = saved.packagePurpose;
     next.lockedFeatures = Array.isArray(saved.lockedFeatures) ? saved.lockedFeatures.filter(item => typeof item === "string").slice(0, 20) : [];
     brief.value = next;
   }
@@ -178,6 +191,8 @@ export function useFashionStudio(studio: Studio) {
       modelPhoto: modelPhoto.value?.file,
       analysis: analysis.value ? clone(analysis.value) : undefined,
       plans: clone(plans.value),
+      selectedPlanId: planMode.value === "ai" ? selectedPlanId.value : undefined,
+      selectedShotIds: planMode.value === "ai" ? [...selectedShotIds.value] : undefined,
     };
     await saveFashionProduct(product);
     products.value = [product, ...products.value.filter(item => item.id !== product.id)];
@@ -201,6 +216,12 @@ export function useFashionStudio(studio: Studio) {
     selectedPlanId.value = "";
     selectedShotIds.value = [];
     planMode.value = "manual";
+    const savedPlan = plans.value.find(item => item.id === product.selectedPlanId);
+    studioMode.value = savedPlan?.direction || !plans.value.length ? "director" : "manual";
+    if (savedPlan) {
+      choosePlan(savedPlan);
+      if (product.selectedShotIds) selectedShotIds.value = savedPlan.shots.filter(shot => product.selectedShotIds!.includes(shot.id)).map(shot => shot.id);
+    }
     editTarget.value = undefined;
     comparison.value = undefined;
     error.value = "";
@@ -215,6 +236,7 @@ export function useFashionStudio(studio: Studio) {
     analysis.value = undefined; plans.value = [];
     selectedPlanId.value = ""; selectedShotIds.value = [];
     planMode.value = "manual"; editTarget.value = undefined; comparison.value = undefined;
+    studioMode.value = "director";
     error.value = ""; feedback.value = "";
   }
   async function removeProduct(id: string) {
@@ -258,6 +280,7 @@ export function useFashionStudio(studio: Studio) {
       brief: record?.fashion ? clone(record.fashion) : clone(brief.value),
       photos: await Promise.all(originals.map(async photo => ({ role: photo.role, dataUrl: await thumbnail(toRaw(photo.file)) }))),
       analysis: analysis.value ? clone(analysis.value) : undefined,
+      hasModel: !!modelPhoto.value,
       resultImage: undefined as string | undefined,
     };
     if (record && index !== undefined) {
@@ -269,7 +292,7 @@ export function useFashionStudio(studio: Studio) {
     return input;
   }
   async function withAi(label: string, action: (signal: AbortSignal) => Promise<void>) {
-    if (busy.value || !await requireConnection()) return;
+    if (busy.value || !await requireConnection() || busy.value) return;
     if (aiAvailable.value === false) { error.value = "服装 AI 服务尚未启用，请检查服务端模型配置。"; return; }
     error.value = "";
     const controller = new AbortController();
@@ -313,11 +336,42 @@ export function useFashionStudio(studio: Studio) {
       if (brief.value.target === "多色图") defaultShots(brief.value);
       const result = await requestFashionAi("plan", await aiInput(), studio.sessions.image.key, signal);
       if (signal.aborted) return;
-      plans.value = result.plans;
+      plans.value = [...result.plans, ...plans.value.filter(item => item.direction)];
       choosePlan(result.plans[0]!);
       await saveProduct();
       feedback.value = "已生成图片方案，可编辑每张图的要求并选择需要制作的图片。";
     });
+  }
+  async function direct() {
+    return withAi("策划素材包", async signal => {
+      const result = await requestFashionAi("director", await aiInput(), studio.sessions.image.key, signal);
+      if (signal.aborted) return;
+      if (!analysis.value) {
+        analysis.value = result.analysis;
+        for (const { photoIndex, role } of result.analysis.photoRoles) {
+          const photo = photos.value[photoIndex - 1];
+          if (photo) photo.role = role;
+        }
+      }
+      const plan = result.plans[0]!;
+      plan.id = crypto.randomUUID();
+      plan.packagePurpose = brief.value.packagePurpose;
+      plan.packageRequest = brief.value.packageRequest?.trim();
+      plans.value = [plan, ...plans.value.filter(item => !item.direction)];
+      choosePlan(plan);
+      await saveProduct();
+      feedback.value = "素材包已规划，请核对实物特征并勾选要制作的图片。";
+    });
+  }
+  function switchStudioMode(mode: typeof studioMode.value) {
+    studioMode.value = mode;
+    if (selectedPlan.value && !!selectedPlan.value.direction === (mode === "director")) {
+      planMode.value = "ai";
+      return;
+    }
+    const savedPlan = plans.value.find(item => !!item.direction === (mode === "director"));
+    if (savedPlan) choosePlan(savedPlan);
+    else planMode.value = "manual";
   }
   function choosePlan(plan: FashionPlan) {
     selectedPlanId.value = plan.id;
@@ -337,40 +391,42 @@ export function useFashionStudio(studio: Studio) {
       ratio: "2:3", referenceIndexes: Array.from({ length: count }, (_, photoIndex) => photoIndex + 1), color,
     }));
   }
-  async function enqueue(product: FashionProduct, shots: FashionShot[], planValue?: FashionPlan) {
+  function buildJobs(product: FashionProduct, shots: FashionShot[], planValue?: FashionPlan, checkResults = false) {
     const modelId = studio.form.value.model;
     if (!imageModels.value.some(model => model.id === modelId)) throw new Error("请选择可用的图片模型。");
     const work = shots.length ? shots : [undefined];
+    const runId = planValue?.direction ? crypto.randomUUID() : undefined;
     const newJobs: FashionJob[] = work.map(shot => {
       const taskBrief = clone(product.brief);
       taskBrief.productId = product.id;
       taskBrief.analysis = product.analysis ? clone(product.analysis) : undefined;
       taskBrief.plan = planValue ? clone(planValue) : undefined;
       taskBrief.shot = shot ? clone(shot) : undefined;
+      taskBrief.packageRunId = runId;
       if (shot) taskBrief.target = shot.target;
       const refs = shot?.referenceIndexes.length ? shot.referenceIndexes.map(index => product.photos[index - 1]).filter(Boolean) : product.photos;
       if (!refs.length) throw new Error("图片方案引用的商品照片已变更，请重新规划。");
       const includeModel = !!product.modelPhoto && ["模特展示", "场景图"].includes(taskBrief.target);
       return { id: crypto.randomUUID(), productId: product.id, productName: product.brief.productName || "未命名商品",
-        brief: taskBrief, state: "queued", references: [...(includeModel ? [product.modelPhoto!] : []), ...refs.map(photo => toRaw(photo!.file))],
+        brief: taskBrief, state: "queued", autoReview: checkResults, references: [...(includeModel ? [product.modelPhoto!] : []), ...refs.map(photo => toRaw(photo!.file))],
         photoRoles: refs.map(photo => photo!.role), hasModel: includeModel,
         originals: product.photos.map(photo => ({ file: toRaw(photo.file), role: photo.role })),
         settings: { modelId, size: studio.form.value.size, quality: studio.form.value.quality, ratio: shot?.ratio ?? studio.form.value.ratio } };
     });
-    for (const job of newJobs) {
-      await saveFashionJob(job);
-      jobs.value.push(job);
-    }
+    return newJobs;
   }
   async function generate() {
     if (busy.value || !await requireConnection() || busy.value) return;
     preparing.value = true;
     error.value = "";
     try {
+      if (studioMode.value === "director" && !directorReady.value) throw new Error("请先策划素材包并选择要制作的图片。");
       const shots = planMode.value === "ai" ? chosenShots.value : defaultShots(brief.value);
       if (planMode.value === "ai" && !shots.length) throw new Error("请至少选择一张需要制作的图片。");
       const product = await saveProduct();
-      await enqueue(product, shots, planMode.value === "ai" ? selectedPlan.value : undefined);
+      const batch = buildJobs(product, shots, planMode.value === "ai" ? selectedPlan.value : undefined, studioMode.value === "director" && autoReview.value);
+      await saveFashionJobs(batch);
+      jobs.value.push(...batch);
       if (shots.length > 1) showVersions.value = true;
     } catch (cause) { error.value = message(cause); }
     finally { preparing.value = false; }
@@ -433,10 +489,20 @@ export function useFashionStudio(studio: Studio) {
     try {
       const selected = products.value.filter(product => selectedProductIds.value.includes(product.id));
       if (!selected.length) throw new Error("请先选择需要批量制作的商品。");
-      for (const product of selected) {
-        const savedPlan = product.plans[0];
-        await enqueue(product, savedPlan?.shots ?? defaultShots(product.brief, product.photos.length), savedPlan);
-      }
+      const batch = selected.flatMap(product => {
+        const savedPlan = product.plans.find(item => item.id === product.selectedPlanId) ?? product.plans.find(item => !item.direction);
+        if (savedPlan?.direction && (savedPlan.packagePurpose !== product.brief.packagePurpose ||
+          savedPlan.packageRequest !== product.brief.packageRequest?.trim())) {
+          throw new Error(`「${product.brief.productName || "未命名商品"}」的制作需求有变，请重新策划素材包。`);
+        }
+        const shots = savedPlan && product.selectedShotIds && product.selectedPlanId === savedPlan.id
+          ? savedPlan.shots.filter(shot => product.selectedShotIds!.includes(shot.id))
+          : savedPlan?.shots ?? defaultShots(product.brief, product.photos.length);
+        if (savedPlan && !shots.length) throw new Error(`请先为「${product.brief.productName || "未命名商品"}」选择要制作的图片。`);
+        return buildJobs(product, shots, savedPlan, !!savedPlan?.direction && autoReview.value);
+      });
+      await saveFashionJobs(batch);
+      jobs.value.push(...batch);
       feedback.value = `已加入 ${selected.length} 款商品的图片任务。`;
     } catch (cause) { error.value = message(cause); }
     finally { preparing.value = false; }
@@ -448,17 +514,88 @@ export function useFashionStudio(studio: Studio) {
   }
   async function review(record: StudioRecord, index: number) {
     return withAi("检查款式", async signal => {
-      const result = await requestFashionAi("review", await aiInput(record, index), studio.sessions.image.key, signal);
-      if (signal.aborted) return;
-      record.fashionReviews ??= {};
-      record.fashionReviews[index] = result;
-      await persistResult(record);
+      await checkImage(record, index, signal);
     });
   }
+  async function checkImage(record: StudioRecord, index: number, signal: AbortSignal) {
+    const input = await aiInput(record, index);
+    if (signal.aborted) return;
+    const result = await requestFashionAi("review", input, studio.sessions.image.key, signal);
+    if (signal.aborted) return;
+    record.fashionReviews ??= {};
+    record.fashionReviews[index] = result;
+    await persistResult(record);
+  }
+  watch(() => {
+    if (busy.value || aiAvailable.value !== true || !isConnected.value) return;
+    return jobs.value.find(job => job.autoReview && job.state === "completed");
+  }, job => {
+    if (!job) return;
+    const record = studio.history.value.find(item => item.id === job.recordId);
+    if (!record?.media.length) return;
+    void withAi("自动检查款式", async signal => {
+      const claimed = await claimFashionReview(job.id);
+      job.autoReview = false;
+      if (claimed && !signal.aborted && !record.fashionReviews?.[0]) await checkImage(record, 0, signal);
+    });
+  });
   async function toggleAccepted(record: StudioRecord, index: number) {
     const accepted = record.fashionAccepted ?? [];
     record.fashionAccepted = accepted.includes(index) ? accepted.filter(value => value !== index) : [...accepted, index];
     await persistResult(record);
+  }
+  async function prepareVlog(record: StudioRecord, index: number): Promise<FashionVlogDraft | undefined> {
+    if (busy.value || !record.fashion || record.state !== "completed") return;
+    preparing.value = true;
+    error.value = "";
+    try {
+      const source = record.fashion;
+      const originals = originalPhotos(record).map(({ file, role }) => ({ file: toRaw(file), role }));
+      if (!originals.length) throw new Error("请先载入这款商品的实物照片。");
+      const plan = source.plan;
+      const openingFirst = (candidate: StudioRecord) => candidate.fashion?.shot?.videoAsset === "开场参考" ? 0 : 1;
+      const candidates = plan?.video && source.packageRunId
+        ? productRecords.value.filter(item => item.id !== record.id && item.state === "completed" &&
+          item.fashion?.packageRunId === source.packageRunId && item.fashion?.shot?.videoAsset && item.fashionAccepted?.length)
+          .sort((a, b) => openingFirst(a) - openingFirst(b))
+        : [];
+      const selected = [{ record, index }];
+      const shotIds = new Set([source.shot?.id]);
+      for (const candidate of candidates) {
+        const id = candidate.fashion?.shot?.id;
+        if (shotIds.has(id)) continue;
+        shotIds.add(id);
+        selected.push({ record: candidate, index: candidate.fashionAccepted![0]! });
+      }
+      selected.sort((a, b) => openingFirst(a.record) - openingFirst(b.record));
+      const references = await Promise.all(selected.map(async ({ record: item, index: mediaIndex }) => {
+        const media = item.media[mediaIndex];
+        const blob = media?.blob ?? (media ? await cacheMedia(media.url) : undefined);
+        if (!blob || !["image/png", "image/jpeg", "image/webp"].includes(blob.type)) {
+          throw new Error("有图片无法载入，请确认成果图可打开后再发送。");
+        }
+        const file = new File([toRaw(blob)], `fashion-${item.id}.${blob.type.split("/")[1]}`, { type: blob.type });
+        const issue = referenceImageError(file);
+        if (issue) throw new Error(issue);
+        return { file, role: `生成·${item.fashion?.shot?.videoAsset || "构图参考"}` };
+      }));
+      if (disposed) return;
+      const job = jobs.value.find(item => item.recordId === record.id);
+      const savedModel = products.value.find(product => product.id === source.productId)?.modelPhoto;
+      const modelReference = job ? (job.hasModel ? job.references[0] : undefined) : savedModel;
+      return {
+        productName: source.productName,
+        facts: [source.productFacts, ...(source.lockedFeatures ?? [])].filter(Boolean).join("。"),
+        context: [
+          source.modelMarket && `目标市场：${source.modelMarket}`,
+          source.audience && `主要客群：${source.audience}`,
+          plan?.direction?.photography,
+          plan?.direction?.styling,
+        ].filter(Boolean).join("\n"),
+        originals, references, modelPhoto: modelReference && toRaw(modelReference), video: plan?.video && clone(plan.video),
+      };
+    } catch (cause) { error.value = message(cause); }
+    finally { preparing.value = false; }
   }
   function beginEdit(record: StudioRecord, index: number) {
     editTarget.value = { record, index };
@@ -564,13 +701,13 @@ export function useFashionStudio(studio: Studio) {
   onBeforeUnmount(() => { disposed = true; paused.value = true; cancelAi(); statusController.abort(); releasePhotos(); });
 
   return { brief, photos, modelPhoto, analysis, plans, selectedPlanId, selectedShotIds, selectedPlan, chosenShots,
-    selectedFeatureCount, allFeaturesSelected, someFeaturesSelected,
+    selectedFeatureCount, allFeaturesSelected, someFeaturesSelected, studioMode, autoReview, directorReady, directorStale,
     products, selectedProductIds, jobs, aiAvailable, aiBusy, feedback, error, storageError, loading, running, paused,
     planMode, editTarget, editInstruction, comparison, showVersions, busy, isConnected, imageModels,
     currentRecord, visibleRecords, productRecords, previousVersion, comparisonOriginals, generatedPrompt, queuedCount, photoRoles,
-    pickPhotos, addPhotos, removePhoto, pickModel, removeModel, analyze, plan, choosePlan, toggleShot,
+    pickPhotos, addPhotos, removePhoto, pickModel, removeModel, analyze, plan, direct, choosePlan, toggleShot, switchStudioMode,
     lockFeature, toggleAllFeatures, updateAttribute, saveProductClick, loadProduct, newProduct, removeProduct, savePreferences,
     generate, runQueue, pauseQueue, removeJob, batchGenerate, review, toggleAccepted, beginEdit, refine, cancelAi,
-    openRecord, downloadManifest,
+    openRecord, downloadManifest, prepareVlog,
   };
 }

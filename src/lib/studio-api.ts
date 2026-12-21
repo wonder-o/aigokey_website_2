@@ -161,6 +161,10 @@ async function request(
   return response;
 }
 
+export function studioApiRequest(path: string, key: string, init: RequestInit = {}) {
+  return request(path, key, init);
+}
+
 async function jsonRequest(
   path: string,
   key: string,

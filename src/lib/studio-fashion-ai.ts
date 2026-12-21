@@ -5,12 +5,14 @@ export interface FashionAiInput {
   brief: FashionBrief;
   photos: FashionAiPhoto[];
   analysis?: FashionAnalysis;
+  hasModel?: boolean;
   resultImage?: string;
   instruction?: string;
 }
 interface Results {
   analyze: FashionAnalysis;
   plan: { plans: FashionPlan[] };
+  director: { analysis: FashionAnalysis; plans: FashionPlan[]; modelId?: string };
   review: FashionReview;
   refine: { prompt: string };
 }

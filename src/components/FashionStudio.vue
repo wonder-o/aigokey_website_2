@@ -2,9 +2,13 @@
 import { ArrowRight, Check, Download, Image, LoaderCircle, Pause, Plus, RotateCcw, Sparkles, Upload, X } from "@lucide/vue";
 import type { useStudio } from "@/composables/useStudio";
 import { useFashionStudio } from "@/composables/useFashionStudio";
-import { fashionTargets, fashionModelStyles, fashionScenes, fashionModelAppearances, fashionModelMarkets } from "@/lib/studio-fashion";
+import { fashionTargets, fashionModelStyles, fashionScenes, fashionModelAppearances, fashionModelMarkets, fashionPackagePurposes } from "@/lib/studio-fashion";
+import type { FashionVlogDraft } from "@/lib/studio-vlog";
+import type { StudioRecord } from "@/lib/studio-history";
+import { computed } from "vue";
 
 const props = defineProps<{ studio: ReturnType<typeof useStudio> }>();
+const emit = defineEmits<{ "send-to-vlog": [draft: FashionVlogDraft] }>();
 const {
   brief, photos, modelPhoto, analysis, plans, selectedPlanId, selectedShotIds, selectedPlan, chosenShots,
   products, selectedProductIds, jobs, aiAvailable, aiBusy, feedback, error, storageError, loading, running,
@@ -12,12 +16,18 @@ const {
   currentRecord, visibleRecords, productRecords, previousVersion, comparisonOriginals, generatedPrompt, queuedCount, photoRoles,
   pickPhotos, addPhotos, removePhoto, pickModel, removeModel, analyze, plan, choosePlan, toggleShot,
   lockFeature, toggleAllFeatures, selectedFeatureCount, allFeaturesSelected, someFeaturesSelected,
+  studioMode, switchStudioMode, direct, directorReady, directorStale, autoReview, prepareVlog,
   updateAttribute, saveProductClick, loadProduct, newProduct, removeProduct, savePreferences,
   generate, runQueue, pauseQueue, removeJob, batchGenerate, review, toggleAccepted, beginEdit, refine, cancelAi,
   openRecord, downloadManifest,
 } = useFashionStudio(props.studio);
 const { form, isGpt, isGemini, ratioOptions, submitting, polling, mediaSource, stateLabel, download, resume, pause } = props.studio;
+const availablePlans = computed(() => plans.value.filter(item => !!item.direction === (studioMode.value === "director")));
 const jobLabels = { queued: "待制作", running: "制作中", completed: "已完成", failed: "失败", uncertain: "待确认" };
+async function sendToVlog(record: StudioRecord, index: number) {
+  const draft = await prepareVlog(record, index);
+  if (draft) emit("send-to-vlog", draft);
+}
 defineExpose({ openRecord });
 </script>
 
@@ -38,7 +48,7 @@ defineExpose({ openRecord });
           </li>
         </ul>
         <button type="button" class="studio-secondary" :disabled="busy || !selectedProductIds.length" @click="batchGenerate">批量制作所选 {{ selectedProductIds.length }} 款</button>
-        <p class="fashion-hint">使用各商品已保存的首套方案，未保存方案的商品使用原设置。</p>
+        <p class="fashion-hint">按各商品已保存的方案和勾选项制作。未策划素材包的商品可沿用原设置。</p>
       </details>
       <label class="studio-field"><span>款式名称</span><input v-model="brief.productName" maxlength="60" placeholder="例如：米白针织开衫 / 款号 2301" :disabled="busy" /></label>
       <div class="studio-field fashion-upload-field" @dragover.prevent @drop.prevent="addPhotos($event.dataTransfer?.files)">
@@ -96,7 +106,17 @@ defineExpose({ openRecord });
     </section>
 
     <section class="fashion-card fashion-settings-card" aria-labelledby="fashion-settings-title">
-      <div class="fashion-card-heading"><div><h2 id="fashion-settings-title">制作视觉</h2><p>结合商品、客群和用途规划图片。</p></div></div>
+      <div class="fashion-card-heading"><div><h2 id="fashion-settings-title">制作视觉</h2></div></div>
+      <div class="fashion-choices fashion-mode" role="group" aria-label="制作方式">
+        <button type="button" :class="{ active: studioMode === 'director' }" :aria-pressed="studioMode === 'director'" :disabled="busy" @click="switchStudioMode('director')">AI 视觉总监</button>
+        <button type="button" :class="{ active: studioMode === 'manual' }" :aria-pressed="studioMode === 'manual'" :disabled="busy" @click="switchStudioMode('manual')">手动制作</button>
+      </div>
+      <template v-if="studioMode === 'director'">
+        <label class="studio-field"><span>制作目的</span><select v-model="brief.packagePurpose" :disabled="busy"><option v-for="purpose in fashionPackagePurposes" :key="purpose.id" :value="purpose.id">{{ purpose.label }}</option></select></label>
+        <label class="studio-field fashion-prompt"><span>用一句话说明需求 <span class="studio-field-hint">可选</span></span>
+          <textarea v-model="brief.packageRequest" maxlength="1500" :disabled="busy" placeholder="例如：为中东市场做抖音新品视频素材，竖屏 10 秒，重点展示裙摆和领口。" />
+        </label>
+      </template>
       <div class="fashion-business-fields">
         <label class="studio-field"><span>主要客群</span><input v-model="brief.audience" :disabled="busy" maxlength="300" placeholder="例如：25–35 岁通勤女装客群" /></label>
         <label class="studio-field"><span>渠道与用途</span><input v-model="brief.channel" list="fashion-channels" :disabled="busy" maxlength="300" placeholder="商品详情页 / 抖音商品卡 / 微信看款" /></label>
@@ -106,12 +126,13 @@ defineExpose({ openRecord });
         <summary>扩展渠道与用途</summary>
         <label class="studio-field"><span>商品定位</span><input v-model="brief.positioning" :disabled="busy" maxlength="300" placeholder="日常基础款、轻商务、设计款" /></label>
         <label class="studio-field"><span>店铺视觉偏好</span><input v-model="brief.brandStyle" :disabled="busy" maxlength="300" placeholder="例如：自然光、浅灰背景、松弛姿态" /></label>
-        <template v-if="brief.target === '模特展示' || brief.target === '场景图'">
+        <template v-if="studioMode === 'director' || brief.target === '模特展示' || brief.target === '场景图'">
           <label class="studio-field"><span>模特形象</span><select v-model="brief.modelAppearance" :disabled="busy"><option value="">自动匹配目标市场</option><option v-for="appearance in fashionModelAppearances" :key="appearance" :value="appearance">{{ appearance }}</option></select><small class="fashion-hint">可指定模特面孔，也可以让 AI 根据面向市场自动匹配。</small></label>
           <label class="studio-field"><span>面向市场</span><select v-model="brief.modelMarket" :disabled="busy"><option value="">暂不指定</option><option v-for="market in fashionModelMarkets" :key="market" :value="market">{{ market }}</option></select><small class="fashion-hint">AI 会结合市场调整模特气质、妆发与造型表达。</small></label>
         </template>
         <button type="button" class="studio-secondary" :disabled="busy" @click="savePreferences">保存为店铺默认设置</button>
       </details>
+      <template v-if="studioMode === 'manual'">
       <div class="studio-field">
         <span>视觉目标</span>
         <div class="fashion-choices" role="group" aria-label="视觉目标"><button v-for="target in fashionTargets" :key="target" type="button" :class="{ active: brief.target === target }" :aria-pressed="brief.target === target" :disabled="busy" @click="brief.target = target">{{ target }}</button></div>
@@ -120,14 +141,37 @@ defineExpose({ openRecord });
       <label v-if="brief.target === '模特展示'" class="studio-field"><span>模特风格</span><select v-model="brief.modelStyle" :disabled="busy"><option v-for="style in fashionModelStyles" :key="style">{{ style }}</option></select></label>
       <label v-if="brief.target === '场景图'" class="studio-field"><span>展示场景</span><select v-model="brief.scene" :disabled="busy"><option v-for="scene in fashionScenes" :key="scene">{{ scene }}</option></select></label>
       <label class="studio-field fashion-prompt"><span>补充要求</span><textarea v-model="brief.customPrompt" maxlength="4000" :disabled="busy" placeholder="例如：需要正面、背面和纽扣细节三张图，适合通勤穿搭。" /></label>
-      <button type="button" class="fashion-ai-button" :disabled="busy || !photos.length || aiAvailable === false" @click="plan"><LoaderCircle v-if="aiBusy === '规划图片'" :size="15" class="studio-spin" /><Sparkles v-else :size="15" />{{ plans.length ? '重新规划图片' : 'AI 推荐图片方案' }}</button>
-      <p v-if="aiAvailable === false" class="fashion-hint">AI 服务尚未启用，请通过已配置模型的 Studio 服务访问。</p>
-      <div v-if="plans.length" class="fashion-plan-options">
-        <div class="fashion-plan-tabs" role="group" aria-label="选择图片方案"><button v-for="item in plans" :key="item.id" type="button" :class="{ active: selectedPlanId === item.id && planMode === 'ai' }" :aria-pressed="selectedPlanId === item.id && planMode === 'ai'" :disabled="busy" @click="choosePlan(item)">{{ item.title }}</button><button type="button" :aria-pressed="planMode === 'manual'" :disabled="busy" @click="planMode = 'manual'">使用手动设置</button></div>
-        <template v-if="selectedPlan && planMode === 'ai'">
+      <button type="button" class="fashion-ai-button" :disabled="busy || !photos.length || aiAvailable === false" @click="plan"><LoaderCircle v-if="aiBusy === '规划图片'" :size="15" class="studio-spin" /><Sparkles v-else :size="15" />{{ availablePlans.length ? '重新规划图片' : 'AI 推荐图片方案' }}</button>
+      </template>
+      <button v-else type="button" class="fashion-ai-button" :disabled="busy || !photos.length || aiAvailable === false" @click="direct">
+        <LoaderCircle v-if="aiBusy === '策划素材包'" :size="15" class="studio-spin" /><Sparkles v-else :size="15" />{{ availablePlans.length ? '重新策划素材包' : 'AI 策划素材包' }}
+      </button>
+      <p v-if="aiAvailable === false" class="fashion-hint">当前服务未开通 AI 策划，可切换到手动制作。</p>
+      <div v-if="availablePlans.length" class="fashion-plan-options">
+        <div v-if="studioMode === 'manual'" class="fashion-plan-tabs" role="group" aria-label="选择图片方案"><button v-for="item in availablePlans" :key="item.id" type="button" :class="{ active: selectedPlanId === item.id && planMode === 'ai' }" :aria-pressed="selectedPlanId === item.id && planMode === 'ai'" :disabled="busy" @click="choosePlan(item)">{{ item.title }}</button><button type="button" :aria-pressed="planMode === 'manual'" :disabled="busy" @click="planMode = 'manual'">使用手动设置</button></div>
+        <template v-if="selectedPlan && availablePlans.includes(selectedPlan) && planMode === 'ai'">
+          <p v-if="directorStale" class="fashion-hint">制作目的或需求有变，请重新策划素材包。</p>
+          <h3 v-if="selectedPlan.direction">{{ selectedPlan.title }}</h3>
           <p class="fashion-plan-reason">{{ selectedPlan.reason }}</p>
+          <dl v-if="selectedPlan.direction" class="fashion-direction">
+            <template v-if="selectedPlan.direction.sellingPoints.length">
+              <dt>展示重点</dt><dd>{{ selectedPlan.direction.sellingPoints.join('；') }}</dd>
+            </template>
+            <dt>模特</dt><dd>{{ selectedPlan.direction.model }}</dd>
+            <dt>搭配</dt><dd>{{ selectedPlan.direction.styling }}</dd>
+            <dt>拍法</dt><dd>{{ selectedPlan.direction.photography }}</dd>
+          </dl>
+          <ul v-if="selectedPlan.direction?.missing.length" class="fashion-issues">
+            <li v-for="(issue, index) in selectedPlan.direction.missing" :key="index">{{ issue }}</li>
+          </ul>
+          <details v-if="selectedPlan.video" class="fashion-advanced">
+            <summary>视频镜头 <span>{{ selectedPlan.video.ratio }} · {{ selectedPlan.video.duration }} 秒</span></summary>
+            <ol class="fashion-video-beats">
+              <li v-for="(beat, index) in selectedPlan.video.shots" :key="index"><strong>{{ beat.title }}</strong> {{ beat.direction }}</li>
+            </ol>
+          </details>
           <div v-for="shot in selectedPlan.shots" :key="shot.id" class="fashion-shot">
-            <label class="fashion-shot-title"><input type="checkbox" :checked="selectedShotIds.includes(shot.id)" :disabled="busy" @change="toggleShot(shot.id, ($event.target as HTMLInputElement).checked)" /><strong>{{ shot.title }}</strong><span>{{ shot.ratio }}{{ shot.color ? ` · ${shot.color}` : '' }}</span></label>
+            <label class="fashion-shot-title"><input type="checkbox" :checked="selectedShotIds.includes(shot.id)" :disabled="busy" @change="toggleShot(shot.id, ($event.target as HTMLInputElement).checked)" /><strong>{{ shot.title }}</strong><span>{{ shot.videoAsset ? `${shot.videoAsset} · ` : '' }}{{ shot.ratio }}{{ shot.color ? ` · ${shot.color}` : '' }}</span></label>
             <p>{{ shot.description }}</p>
             <details><summary>调整这张图</summary><label class="studio-field"><span>拍摄要求</span><textarea v-model="shot.prompt" maxlength="3000" :disabled="busy" /></label><label class="studio-field"><span>画面比例</span><select v-model="shot.ratio" :disabled="busy"><option>1:1</option><option>2:3</option><option>3:2</option><option>9:16</option><option>16:9</option></select></label></details>
           </div>
@@ -144,7 +188,10 @@ defineExpose({ openRecord });
       <div v-if="error || studio.error.value" class="studio-error" role="alert"><span>{{ error || studio.error.value }}</span><button type="button" aria-label="关闭错误" @click="error = ''; studio.error.value = ''"><X :size="14" /></button></div>
       <p v-if="storageError" class="studio-error" role="alert">{{ storageError }}</p>
       <div v-if="aiBusy" class="fashion-ai-status" role="status"><LoaderCircle :size="14" class="studio-spin" />正在{{ aiBusy }}…<button type="button" @click="cancelAi">取消</button></div>
-      <button type="button" class="studio-generate fashion-generate" :disabled="busy || (isConnected && !imageModels.length)" @click="generate"><LoaderCircle v-if="running || submitting" :size="17" class="studio-spin" /><Sparkles v-else :size="17" />{{ !isConnected ? '连接图片 API Key' : planMode === 'ai' ? `制作所选 ${chosenShots.length} 张图片` : '生成服装视觉' }}<ArrowRight :size="16" /></button>
+      <label v-if="studioMode === 'director' && directorReady && aiAvailable !== false" class="fashion-review-option">
+        <input v-model="autoReview" type="checkbox" :disabled="busy" />生成后自动检查款式
+      </label>
+      <button type="button" class="studio-generate fashion-generate" :disabled="busy || (isConnected && (!imageModels.length || (studioMode === 'director' && !directorReady)))" @click="generate"><LoaderCircle v-if="running || submitting" :size="17" class="studio-spin" /><Sparkles v-else :size="17" />{{ !isConnected ? '连接图片 API Key' : studioMode === 'director' && (!selectedPlan?.direction || directorStale) ? '先策划素材包' : planMode === 'ai' ? `制作所选 ${chosenShots.length} 张图片` : '生成服装视觉' }}<ArrowRight :size="16" /></button>
       <p class="fashion-billing">逐张提交图片任务，费用以实际账单为准。</p>
       <details class="fashion-plan"><summary>查看图片制作要求</summary><p class="fashion-prompt-preview">{{ generatedPrompt }}</p></details>
       <p v-if="feedback" class="fashion-feedback" role="status">{{ feedback }}</p>
@@ -165,6 +212,9 @@ defineExpose({ openRecord });
             <a :href="mediaSource(item)" target="_blank" rel="noopener noreferrer" aria-label="打开服装视觉原图"><img :src="mediaSource(item)" :alt="`${record.fashion?.productName || '服装'} ${record.fashion?.shot?.title || record.fashion?.target}`" /></a>
             <div class="fashion-result-tools"><button type="button" @click="download(record, index)"><Download :size="13" />下载</button><button type="button" :disabled="busy || aiAvailable === false" @click="review(record, index)">检查款式</button><button type="button" :disabled="busy" @click="beginEdit(record, index)">修改这张</button></div>
             <div class="fashion-result-tools"><button type="button" :aria-pressed="record.fashionAccepted?.includes(index) || false" :class="{ accepted: record.fashionAccepted?.includes(index) }" @click="toggleAccepted(record, index)"><Check :size="13" />{{ record.fashionAccepted?.includes(index) ? '已采用' : '标记采用' }}</button><button type="button" @click="comparison = { record, index }">对比原图</button></div>
+            <div v-if="record.fashionAccepted?.includes(index)" class="fashion-result-tools">
+              <button type="button" :disabled="busy" @click="sendToVlog(record, index)">发送至服装 vlog <ArrowRight :size="13" /></button>
+            </div>
             <div v-if="record.fashionReviews?.[index]" class="fashion-review"><strong>{{ record.fashionReviews[index]!.summary }}</strong><ul v-if="record.fashionReviews[index]!.issues.length"><li v-for="issue in record.fashionReviews[index]!.issues" :key="issue.feature"><b>{{ issue.feature }}</b> {{ issue.detail }}</li></ul><small>AI 检查供参考，采用前请核对实物。</small></div>
           </article>
         </div>

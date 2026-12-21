@@ -2,7 +2,6 @@ import { Readable } from "node:stream";
 import { pathToFileURL } from "node:url";
 import { resolve } from "node:path";
 import { handleFashionAi } from "./studio-fashion-ai.mjs";
-import { handleVlogAi } from "./studio-vlog-ai.mjs";
 
 export const STUDIO_UPSTREAM = "https://llm.aigokey.com/v1";
 let loadedLlmConfig;
@@ -62,7 +61,6 @@ export async function studioProxy(
 ) {
   if (!req.url?.startsWith("/studio-api/")) return next();
   const path = req.url.slice("/studio-api".length);
-  if (await handleVlogAi(req, res, path, loadStudioLlmConfig)) return;
   if (await handleFashionAi(req, res, path, loadStudioLlmConfig)) return;
   const fail = (status, message) => {
     if (res.headersSent) return res.destroy();

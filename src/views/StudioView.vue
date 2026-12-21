@@ -24,12 +24,13 @@ import {
   Pause,
 } from "@lucide/vue";
 import { referenceImageError, useStudio } from "@/composables/useStudio";
+import { fashionAnalysisImage } from "@/lib/studio-fashion-ai";
 import VlogTemplateGallery from "@/components/VlogTemplateGallery.vue";
 import VlogPublication from "@/components/VlogPublication.vue";
 import VlogAiAssistant from "@/components/VlogAiAssistant.vue";
 import { vlogTemplates, type VlogTemplate } from "@/data/studio-vlog-templates";
-import { buildVlogPrompt, vlogFocusOptions, type VlogBrief } from "@/lib/studio-vlog";
-import type { VlogAiPlan } from "@/lib/studio-vlog-ai";
+import { buildFashionVlogDirection, buildVlogPrompt, vlogFocusOptions, type VlogBrief, type VlogPlatform, type VlogShopContext } from "@/lib/studio-vlog";
+import { requestVlogDirector, verifyVlogAiKey, type VlogAiModel, type VlogDirectorPlan } from "@/lib/studio-vlog-ai";
 import FashionStudio from "@/components/FashionStudio.vue";
 import type { StudioRecord } from "@/lib/studio-history";
 import { videoReferenceLimit } from "@/lib/studio-api";
@@ -165,13 +166,103 @@ const vlogGeneratedPrompt = computed(() => buildVlogPrompt(vlogBrief.value, {
 }));
 const vlogAiError = ref("");
 const vlogAiApplied = ref(false);
-const vlogAiPublication = ref<VlogAiPlan>();
+const vlogAiPublication = ref<VlogDirectorPlan>();
+const vlogAiPlanDraft = ref<VlogDirectorPlan>();
+const vlogAiAppliedPlan = ref<VlogDirectorPlan>();
+const vlogShopAudience = ref("");
+const vlogShopPositioning = ref("");
+const vlogShopStyle = ref("");
+const vlogAiAnalysis = ref<string[]>([]);
+const vlogAiDirectorBusy = ref(false);
+const vlogAiDirectorError = ref("");
+const vlogAiMissing = ref<string[]>([]);
+const vlogAiTemplateId = ref("");
+const vlogAiPlatform = ref<VlogPlatform>("小红书");
 const vlogDraftReady = ref(false);
 const vlogDraftFeedback = ref("");
 const vlogCoverFeedback = ref("");
 const vlogCoverBusy = ref(false);
 const vlogVideoReady = ref(false);
 const vlogDraftKey = "studio.vlog.draft.v1";
+const vlogLlmStorageKey = "aigokey-studio-key-llm";
+const vlogLlmKey = ref("");
+const vlogLlmKeyInput = ref("");
+const vlogLlmRemember = ref(false);
+const vlogLlmShowKey = ref(false);
+const vlogLlmKeyBusy = ref(false);
+const vlogLlmKeyError = ref("");
+const vlogLlmModels = ref<VlogAiModel[]>([]);
+const vlogLlmModelId = ref("");
+const vlogAiReferenceIndexes = ref<number[]>([]);
+const vlogAiPlanSignature = ref("");
+const vlogLlmKeyController = ref<AbortController>();
+const vlogShopPreferencesKey = "studio.fashion.preferences.v1";
+function currentVlogPlanSignature() {
+  return JSON.stringify({
+    brief: vlogBrief.value,
+    roles: vlogPhotos.value.map(photo => photo.role),
+    duration: vlogDuration.value,
+    ratio: vlogRatio.value,
+    hasModel: !!vlogModelPhoto.value,
+    audience: vlogShopAudience.value,
+    positioning: vlogShopPositioning.value,
+    brandStyle: vlogShopStyle.value,
+  });
+}
+const vlogAiPlanCurrent = computed(() => !!vlogAiPlanSignature.value && vlogAiPlanSignature.value === currentVlogPlanSignature());
+function saveVlogShopPreferences() {
+  try {
+    localStorage.setItem(vlogShopPreferencesKey, JSON.stringify({
+      audience: vlogShopAudience.value,
+      positioning: vlogShopPositioning.value,
+      brandStyle: vlogShopStyle.value,
+    }));
+    vlogDraftFeedback.value = "店铺偏好已保存，后续 AI 策划会自动参考。";
+  } catch { vlogDraftFeedback.value = "店铺偏好未能保存，请检查浏览器存储权限。"; }
+}
+async function connectVlogLlmKey(key = vlogLlmKeyInput.value.trim()) {
+  if (vlogLlmKeyBusy.value) return;
+  if (!key) { vlogLlmKeyError.value = "请输入大语言模型 API Key。"; return; }
+  if (/\s/.test(key)) { vlogLlmKeyError.value = "请输入完整的 API Key，不要包含空格。"; return; }
+  vlogLlmKeyBusy.value = true;
+  vlogLlmKeyError.value = "";
+  vlogLlmKeyController.value?.abort();
+  const controller = new AbortController();
+  vlogLlmKeyController.value = controller;
+  try {
+    const availableModels = await verifyVlogAiKey(key, controller.signal);
+    vlogLlmModels.value = availableModels;
+    vlogLlmModelId.value = availableModels.find(item => item.id === "gpt-6.2-sol")?.id ?? availableModels[0].id;
+    vlogLlmKey.value = key;
+    vlogLlmKeyInput.value = "";
+    vlogLlmShowKey.value = false;
+    try {
+      if (vlogLlmRemember.value) localStorage.setItem(vlogLlmStorageKey, key);
+      else localStorage.removeItem(vlogLlmStorageKey);
+    } catch { storageWarning.value = "浏览器无法保存 API Key，本次仍可连接使用。"; }
+    notice.value = "大语言模型 Key 已连接，服装识别和策划会直接从网页调用。";
+  } catch (cause) {
+    if (!controller.signal.aborted) vlogLlmKeyError.value = cause instanceof Error ? cause.message : "大语言模型 Key 连接失败，请重试。";
+  } finally {
+    if (vlogLlmKeyController.value === controller) vlogLlmKeyController.value = undefined;
+    vlogLlmKeyBusy.value = false;
+  }
+}
+function disconnectVlogLlmKey() {
+  if (vlogLlmKeyBusy.value) return;
+  vlogLlmKeyController.value?.abort();
+  vlogLlmKey.value = "";
+  vlogLlmKeyInput.value = "";
+  vlogLlmKeyError.value = "";
+  vlogLlmModels.value = [];
+  vlogLlmModelId.value = "";
+  vlogAiPlanDraft.value = undefined;
+  vlogAiPublication.value = undefined;
+  vlogAiAppliedPlan.value = undefined;
+  vlogAiPlanSignature.value = "";
+  vlogAiReferenceIndexes.value = [];
+  try { localStorage.removeItem(vlogLlmStorageKey); } catch { /* Key can disconnect in memory. */ }
+}
 onMounted(() => {
   try {
     const saved = JSON.parse(localStorage.getItem(vlogDraftKey) ?? "null");
@@ -190,6 +281,18 @@ onMounted(() => {
     }
   } catch { /* The form also works without local storage. */ }
   vlogDraftReady.value = true;
+  try {
+    const prefs = JSON.parse(localStorage.getItem(vlogShopPreferencesKey) ?? "null");
+    vlogShopAudience.value = typeof prefs?.audience === "string" ? prefs.audience.slice(0, 180) : "";
+    vlogShopPositioning.value = typeof prefs?.positioning === "string" ? prefs.positioning.slice(0, 180) : "";
+    vlogShopStyle.value = typeof prefs?.brandStyle === "string" ? prefs.brandStyle.slice(0, 180) : "";
+    const key = localStorage.getItem(vlogLlmStorageKey);
+    if (key) {
+      vlogLlmRemember.value = true;
+      vlogLlmKeyInput.value = key;
+      void connectVlogLlmKey(key);
+    }
+  } catch { /* Browser preferences and the 大语言模型 key are optional. */ }
 });
 watch([vlogBrief, vlogDuration, vlogRatio], ([brief]) => {
   if (!vlogDraftReady.value) return;
@@ -200,13 +303,59 @@ watch([vlogBrief, vlogDuration, vlogRatio], ([brief]) => {
     vlogDraftFeedback.value = "浏览器未能保存草稿，离开前请保留已填写的信息。";
   }
 }, { flush: "post" });
-function applyVlogAiPrompt(prompt: string) {
-  vlogPrompt.value = prompt;
-  vlogAiApplied.value = true;
-  vlogAiError.value = "AI 镜头提示词已采用，可在更多设置中修改。";
+async function runVlogDirector(platform: VlogPlatform) {
+  if (vlogAiDirectorBusy.value || submitting.value) return;
+  if (!vlogLlmKey.value) { await openKeyDialog("video"); return; }
+  if (!vlogPhotos.value.length) { vlogAiDirectorError.value = "请先上传一张服装照片。"; return; }
+  vlogAiDirectorBusy.value = true;
+  vlogAiDirectorError.value = "";
+  const controller = new AbortController();
+  vlogLlmKeyController.value = controller;
+  try {
+    const photos = await Promise.all(vlogPhotos.value.map(async photo => ({
+      role: photo.role,
+      dataUrl: await fashionAnalysisImage(photo.file),
+    })));
+    const plan = await requestVlogDirector({
+      brief: vlogBrief.value,
+      shop: { audience: vlogShopAudience.value, positioning: vlogShopPositioning.value, brandStyle: vlogShopStyle.value },
+      photos, hasModel: !!vlogModelPhoto.value, duration: vlogDuration.value, ratio: vlogRatio.value, platform,
+      templates: vlogTemplates.map(template => ({ id: template.id, title: template.title, description: template.description, duration: template.duration, ratio: template.ratio, styles: template.styles })),
+    }, vlogLlmKey.value, vlogLlmModelId.value, controller.signal);
+    if (!controller.signal.aborted) {
+      vlogAiPlanDraft.value = plan;
+      vlogLlmModelId.value = plan.modelId;
+      vlogAiAnalysis.value = plan.analysis.attributes.slice(0, 5).map(item => item.name + "：" + item.value);
+      vlogAiMissing.value = [...new Set([...plan.analysis.issues, ...(plan.plan.direction?.missing ?? [])])].slice(0, 4);
+      vlogAiTemplateId.value = plan.plan.templateId ?? "";
+    }
+  } catch (cause) {
+    if (!controller.signal.aborted) vlogAiDirectorError.value = cause instanceof Error ? cause.message : "大语言模型暂时无法策划，请稍后重试。";
+  } finally {
+    if (vlogLlmKeyController.value === controller) vlogLlmKeyController.value = undefined;
+    vlogAiDirectorBusy.value = false;
+  }
 }
-function applyVlogAiPublication(plan: VlogAiPlan) {
+async function applyVlogAiPlan(plan: VlogDirectorPlan) {
+  selectedVlogTemplate.value = vlogTemplates.find(item => item.id === plan.plan.templateId);
+  const duration = plan.plan.video?.duration ?? vlogDuration.value;
+  vlogDuration.value = closestVlogDuration(duration);
+  const ratio = plan.plan.video?.ratio ?? "9:16";
+  vlogRatio.value = ratioOptions.value.includes(ratio) ? ratio : "9:16";
+  vlogPrompt.value = [buildFashionVlogDirection(plan.plan.video), plan.plan.direction?.photography, plan.plan.direction?.styling]
+    .filter(Boolean).join("\n\n");
+  for (const role of plan.analysis.photoRoles) {
+    const photo = vlogPhotos.value[role.photoIndex - 1];
+    if (photo) photo.role = role.role;
+  }
+  vlogAiReferenceIndexes.value = [...plan.videoReferenceIndexes];
+  vlogAiAppliedPlan.value = plan;
   vlogAiPublication.value = plan;
+  vlogAiPlatform.value = plan.platform;
+  await nextTick();
+  vlogAiPlanSignature.value = currentVlogPlanSignature();
+  vlogAiApplied.value = true;
+  vlogAiError.value = "AI 服装识别和镜头方案已应用，可以生成视频。";
 }
 const vlogPlayer = ref<HTMLVideoElement>();
 const vlogSources = computed(() =>
@@ -789,16 +938,15 @@ async function openHistory() {
             </details>
             <p v-if="connected && !vlogModels.length" class="vlog-feedback" role="status">当前视频 Key 暂无可用的图生视频模型，请连接具有相应模型权限的 Key。</p>
             <VlogAiAssistant
-              :brief="vlogBrief"
-              :photo-roles="vlogPhotos.map(photo => photo.role)"
-              :has-model="!!vlogModelPhoto"
-              :duration="vlogDuration"
-              :ratio="vlogRatio"
-              :template-prompt="selectedVlogTemplate?.prompt"
-              :api-key="sessions.video.key"
+              :has-llm-key="!!vlogLlmKey"
+              :model-id="vlogLlmModelId"
+              :plan="vlogAiPlanDraft"
+              :busy="vlogAiDirectorBusy"
+              :error="vlogAiDirectorError"
               :submitting="!!submitting"
-              @apply-prompt="applyVlogAiPrompt"
-              @apply-publication="applyVlogAiPublication"
+              @connect="openKeyDialog('video')"
+              @run="runVlogDirector"
+              @apply="applyVlogAiPlan"
             />
             <div v-if="error" class="studio-error" role="alert"><CircleAlert :size="15" /><span>{{ error }}</span></div>
             <button
@@ -1578,8 +1726,19 @@ async function openHistory() {
             </div>
           </div>
         </div>
+        <section class="studio-llm-key" aria-labelledby="studio-llm-key-title">
+          <div class="studio-field">
+            <span><label id="studio-llm-key-title" for="studio-llm-api-key">大语言模型 API Key</label><span v-if="vlogLlmKey" class="studio-key-success" role="status"><Check :size="14" aria-hidden="true" />已连接</span></span>
+            <span class="studio-key-input"><input id="studio-llm-api-key" v-model="vlogLlmKeyInput" :type="vlogLlmShowKey ? 'text' : 'password'" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="粘贴大语言模型 API Key" :disabled="vlogLlmKeyBusy" :aria-invalid="!!vlogLlmKeyError" @input="vlogLlmKeyError = ''" @keydown.enter.prevent="connectVlogLlmKey(vlogLlmKeyInput)" /><button type="button" :aria-label="vlogLlmShowKey ? '隐藏大语言模型密钥' : '显示大语言模型密钥'" :disabled="vlogLlmKeyBusy" @click="vlogLlmShowKey = !vlogLlmShowKey"><EyeOff v-if="vlogLlmShowKey" :size="16" /><Eye v-else :size="16" /></button></span>
+            <p class="vlog-ai-key-help">用于服装照片识别与视频策划。视频生成仍使用视频 API Key。Key 由浏览器直接发送到 大语言模型。</p>
+          </div>
+          <div class="studio-key-options"><label class="studio-checkbox"><input v-model="vlogLlmRemember" type="checkbox" :disabled="vlogLlmKeyBusy" /><span>记住 大语言模型 Key</span></label><button v-if="vlogLlmKey" type="button" class="studio-disconnect" :disabled="vlogLlmKeyBusy" @click="disconnectVlogLlmKey">断开 大语言模型 Key</button></div>
+          <label v-if="vlogLlmModels.length > 1" class="studio-field vlog-llm-model"><span>AI 模型</span><select v-model="vlogLlmModelId" :disabled="vlogLlmKeyBusy"><option v-for="item in vlogLlmModels" :key="item.id" :value="item.id">{{ item.label }}</option></select></label>
+          <button v-if="!vlogLlmKey || vlogLlmKeyInput" type="button" class="studio-secondary vlog-llm-connect" :disabled="vlogLlmKeyBusy || !vlogLlmKeyInput.trim()" @click="connectVlogLlmKey(vlogLlmKeyInput)"><LoaderCircle v-if="vlogLlmKeyBusy" class="studio-spin" :size="15" aria-hidden="true" />{{ vlogLlmKeyBusy ? '正在验证 大语言模型 Key…' : '连接 大语言模型 Key' }}</button>
+          <p v-if="vlogLlmKeyError" class="studio-error" role="alert"><CircleAlert :size="14" aria-hidden="true" />{{ vlogLlmKeyError }}</p>
+        </section>
         <p class="studio-key-privacy">
-          勾选「记住」会将该 Key 保存在此浏览器。断开连接时会移除已保存的 Key。
+          图片、视频与 大语言模型 Key 分别管理。勾选“记住”后，Key 会保存在此浏览器。
         </p>
         <button type="submit" class="studio-generate" :disabled="connecting || !hasKeyInput">
           <LoaderCircle v-if="connecting" :size="17" class="studio-spin" />
@@ -1608,4 +1767,4 @@ async function openHistory() {
   </div>
 </template>
 
-<style src="../styles/studio.css"></style>
+<style src="../styles/studio.css"></style>`r`n

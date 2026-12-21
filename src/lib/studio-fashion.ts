@@ -3,6 +3,22 @@ export const fashionModelStyles = ["自然棚拍", "城市街拍", "极简电商
 export const fashionScenes = ["简洁棚拍", "城市街角", "咖啡店", "自然户外"] as const;
 export const fashionModelAppearances = ["亚洲人", "中东人", "欧洲人", "非洲人", "拉丁美洲人"] as const;
 export const fashionModelMarkets = ["中国大陆市场", "东亚与东南亚市场", "中东市场", "欧洲市场", "北美市场", "拉丁美洲市场", "全球市场"] as const;
+export const fashionPackagePurposes = [
+  { id: "video", label: "短视频素材" },
+  { id: "listing", label: "电商上新" },
+  { id: "test", label: "快速测款" },
+  { id: "wholesale", label: "批发看款" },
+  { id: "social", label: "社媒穿搭" },
+] as const;
+export type FashionPackagePurpose = typeof fashionPackagePurposes[number]["id"];
+export type FashionVideoAsset = "开场参考" | "动作参考" | "细节参考" | "封面";
+
+export interface FashionVideoPlan {
+  duration: number;
+  ratio: "9:16" | "16:9" | "1:1";
+  shots: { title: string; direction: string }[];
+  publication?: { title: string; caption: string; cover: string };
+}
 
 export interface FashionAnalysis {
   summary: string;
@@ -20,13 +36,20 @@ export interface FashionShot {
   ratio: "1:1" | "2:3" | "3:2" | "9:16" | "16:9";
   referenceIndexes: number[];
   color?: string;
+  videoAsset?: FashionVideoAsset;
 }
 
 export interface FashionPlan {
   id: string;
   title: string;
   reason: string;
+  templateId?: string;
   shots: FashionShot[];
+  direction?: { sellingPoints: string[]; model: string; styling: string; photography: string; missing: string[] };
+  video?: FashionVideoPlan;
+  packagePurpose?: FashionPackagePurpose;
+  packageRequest?: string;
+  availableVideoTemplates?: string[];
 }
 
 export interface FashionReview {
@@ -55,6 +78,7 @@ export interface FashionJob {
   hasModel: boolean;
   state: "queued" | "running" | "completed" | "failed" | "uncertain";
   recordId?: string;
+  autoReview?: boolean;
   error?: string;
 }
 
@@ -68,6 +92,10 @@ export interface FashionBrief {
   colors: string;
   customPrompt: string;
   productId?: string;
+  packagePurpose?: FashionPackagePurpose;
+  packageRequest?: string;
+  availableVideoTemplates?: string[];
+  packageRunId?: string;
   audience?: string;
   channel?: string;
   positioning?: string;

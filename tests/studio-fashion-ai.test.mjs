@@ -25,6 +25,32 @@ test("fashion AI configuration never returns server credentials", async () => {
   assert.deepEqual(response.body, { available: true });
 });
 
+test("fashion director carries the buyer's brief and validates the video package before returning jobs", async t => {
+  const plan = {
+    title: "针织衫视频包", reason: "展示版型和领口",
+    direction: { model: "成年模特", styling: "简约搭配", photography: "自然光", missing: ["无背面图，采用正面拍法"] },
+    shots: [{ title: "正面全身", target: "模特展示", prompt: "保留实物圆领", ratio: "9:16", referenceIndexes: [1, 9], videoAsset: "开场参考" }],
+    video: { duration: 10, ratio: "9:16", shots: [{ title: "开场", direction: "正面全身" }, { title: "细节", direction: "镜头推进到领口" }] },
+  };
+  let upstream;
+  t.mock.method(globalThis, "fetch", async (url, init) => {
+    if (url.endsWith("/models")) return new Response("{}", { status: 200 });
+    upstream = JSON.parse(init.body);
+    return Response.json({ choices: [{ message: { content: JSON.stringify({ analysis, plans: [plan] }) } }] });
+  });
+  const response = await invoke("/_fashion-ai/director", {
+    photos: [photo], brief: { packagePurpose: "video", packageRequest: "为抖音展示针织衫领口" },
+  }, { authorization: "Bearer director-test-key" });
+  assert.equal(response.status, 200);
+  assert.equal(JSON.parse(upstream.messages[1].content[0].text).brief.packageRequest, "为抖音展示针织衫领口");
+  assert.deepEqual(response.body.plans[0].shots[0].referenceIndexes, [1]);
+  assert.equal(response.body.plans[0].shots[0].videoAsset, "开场参考");
+  assert.equal(response.body.plans[0].video.duration, 10);
+  assert.throws(() => parseFashionAiResult("director", JSON.stringify({
+    analysis, plans: [{ ...plan, shots: [{ ...plan.shots[0], videoAsset: "封面" }] }],
+  }), 1, { packagePurpose: "video" }));
+});
+
 test("fashion AI checks origin and user authorization before spending platform credits", async t => {
   const fetch = t.mock.method(globalThis, "fetch", async () => { throw new Error("must not call"); });
   assert.equal((await invoke("/_fashion-ai/analyze", { photos: [photo] }, { origin: "https://other.example" })).status, 403);
