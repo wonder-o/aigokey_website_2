@@ -24,6 +24,28 @@ npm run studio
 
 ## 网关与部署
 
+### Studio 功能大语言模型配置
+
+项目根目录的 `studio.llm.config.mjs` 用于配置 Studio 功能调用的大语言模型。首次检出项目时，将 `studio.llm.config.example.mjs` 复制为该文件。
+
+| 字段 | 用途 | 环境变量 |
+| --- | --- | --- |
+| `baseUrl` | OpenAI 兼容服务的 Base URL，默认 `https://llm.aigokey.com/v1` | `STUDIO_LLM_BASE_URL` |
+| `apiKey` | 该服务的大语言模型 API Key | `STUDIO_LLM_API_KEY` |
+| `modelId` | 当前 Key 可用的大语言模型 ID | `STUDIO_LLM_MODEL_ID` |
+
+可以直接填写文件中的字符串，也可以设置上述环境变量。环境变量优先，Base URL 填写到版本路径，例如 `/v1`。API Key 和模型 ID 需要填写为服务实际提供的值。
+
+服装视觉通过同源的 `/studio-api/_fashion-ai/` 接口识别商品、规划图片、检查成图和整理修改要求。模型须支持 Chat Completions 的多图输入和 JSON 输出。实际配置只由服务端读取，不打包到前端。用户连接的图片 Key 用于验证 AI 访问资格和提交图片生成，分析请求由服务端配置的模型执行。分析上传的是缩小后的副本，商品原图用于图片生成。
+
+服装 Vlog 的制作区提供“AI 整理方案”。用户选择发布平台后，服务端会使用同一份模型配置，根据款式名称、已确认卖点、展示重点、照片用途、视频比例和时长生成镜头方案、视频提示词与发布文案。用户先预览方案，再分别采用镜头提示词或发布文案。AI 请求使用视频 Key 做访问验证，服务端配置的模型 Key 不会返回给浏览器。模型失败时页面继续使用默认镜头方案。
+
+本地可用 `npm run dev`，生产环境可用 `npm run studio`。GitHub Pages 只托管静态文件。若官网继续使用 Pages，需在前置代理将同源的 `/studio-api/_fashion-ai/*` 路由到 Studio 服务，并保留原始 Host 和 HTTPS 来源。静态环境仍可使用手动制作。上线时应在代理层为此路径配置全局流量上限。
+
+商品照片、已保存的方案和待制作任务存于当前浏览器。任务按顺序提交，暂停仅停止后续新提交。刷新后可继续待制作任务，状态待确认的任务应先在控制台核实。清空创作历史与移除商品档案分别操作。
+
+### 图片与视频网关
+
 Base URL 固定为 `https://llm.aigokey.com/v1`，用户只需在页面中填写 Key。官网部署时浏览器直接请求固定网关域名；本地 `localhost` / `127.0.0.1` 运行时通过同源 `/studio-api` 转发，避免本地 Origin 被网关跨域策略拦截。图片、视频及 Gemini 兼容调用统一使用 `Authorization: Bearer <Key>`；不带官网 Cookie，不使用 `x-goog-api-key`。Sub2API 仅允许 `https://www.aigokey.com`、`https://www.aigokey.cn`、`https://www.aigokey.cc` 三个精确 Origin，禁止通配来源。生成请求不自动重试、不自动回退为另一个 POST。
 
 ## 支持的接口
