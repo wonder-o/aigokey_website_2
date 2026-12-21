@@ -2,31 +2,30 @@ export const subscriptionZh = {
   close: '关闭',
   meta: {
     title: '模型与套餐 - AIGOKEY AI Token 套餐',
-    description: 'AIGOKEY 日卡、周卡和月卡套餐。月订阅不设每日限额，周期总额度灵活使用；自由额度支持 GPT、Claude、image2.6 与 Gemini 生图模型。',
+    description: 'AIGOKEY 日卡与月卡套餐。月订阅不设每日限额，周期总额度灵活使用；自由额度支持 GPT、Claude、image2.6 与 Gemini 生图模型。',
     keywords: 'AIGOKEY套餐,AI Token套餐,Codex套餐,GPT套餐,日卡,月卡,企业定制额度',
   },
   hero: {
     eyebrow: 'MODELS & PLANS',
     title: '按使用周期选择，月额度灵活安排',
-    text: '日卡适合当天集中处理；周卡和月卡均不设每日限额，周期总额度可在周期内按需使用。自由额度支持更多 GPT、Claude 与生图模型。',
+    text: '日卡适合当天集中处理。月卡总额度可在 30 天内按需使用，不设每日限额。自由额度支持更多 GPT、Claude 与生图模型。',
     primary: '开始选择套餐',
     secondary: '企业额度定制',
     metrics: [
-      { value: '周卡 + 月卡', label: '周期总额度灵活使用' },
+      { value: '月卡', label: '周期总额度灵活使用' },
       { value: '更多模型', label: 'GPT · Claude · image2.6 · Gemini' },
       { value: '企业定制', label: '按人数、并发和业务用量规划' },
     ],
     boardLabel: '标准套餐范围',
     boardRows: [
       { period: '日卡', count: '4 档', price: '¥5-¥80', quota: '$30-$500 / 天' },
-      { period: '周卡', count: '4 档', price: '¥48-¥455', quota: '$350-$3500 / 周期' },
       { period: '月卡', count: '3 档', price: '¥195-¥780', quota: '$1500-$6000 / 周期' },
     ],
   },
   selector: {
     eyebrow: 'PLAN SELECTOR',
     title: '先选使用周期，再比较额度',
-    text: '切换日卡、周卡和月卡，查看对应周期总额度。周卡和月卡均可在订阅周期内灵活使用，不设每日限额。',
+    text: '切换日卡和月卡，比较额度和价格。日卡额度在当天使用，月卡总额度可在 30 天内灵活使用。',
     tabLabel: '选择套餐周期',
     quota: '套餐额度',
     total: '周期总额度',
@@ -40,7 +39,7 @@ export const subscriptionZh = {
     text: '先判断需要用多久，再选择套餐额度。月订阅可按任务节奏灵活使用周期总额度。',
     items: [
       { label: '当天急用', title: '选择日卡', text: '适合集中体验、临时交付，或当天完成一批代码、内容和图片任务。', answer: '1 天 · 4 档额度' },
-      { label: '长期使用', title: '选择月卡', text: '适合把 Codex、GPT 和 Image 稳定放进个人或团队日常工作流。', answer: '30 天 · 5 档额度' },
+      { label: '长期使用', title: '选择月卡', text: '适合把 Codex、GPT 和 Image 稳定放进个人或团队日常工作流。', answer: '30 天 · 3 档额度' },
     ],
   },
   enterprise: {
@@ -70,7 +69,7 @@ export const subscriptionZh = {
     eyebrow: 'SUBSCRIPTION FAQ',
     title: '开通前，把套餐边界看清楚',
     items: [
-      { q: '周卡和月卡额度怎么使用？', a: '周卡和月卡均取消了每日限额，套餐总额度可在各自订阅周期内灵活使用。日卡仍按日额度使用。' },
+      { q: '日卡和月卡额度怎么使用？', a: '日卡额度在当天使用。月卡总额度可在 30 天订阅期内按需使用，不设每日限额。' },
       { q: '自由额度支持哪些模型？', a: '支持 OpenAI GPT Pro、Claude-kiro / Claude-ccmax、image2.6 生图与超分模型，以及 Gemini 官方 Nano Banana 2 / Pro 生图模型。各模型扣费标准以账户内展示为准。' },
       { q: '日卡和月卡应该怎么选？', a: '当天急用或集中体验选日卡；希望把 AI 稳定放入日常工作流选月卡。再根据每天任务密度选择具体额度。' },
       { q: '企业可以定制额度套餐吗？', a: '可以。标准档位无法覆盖时，可以按使用人数、部门场景、峰值并发、业务用量和预算周期规划企业专属额度，并支持统一采购与开票。' },
@@ -83,32 +82,31 @@ export const subscriptionZh = {
 export const subscriptionEn = {
   close: 'Close',
   meta: {
-    title: 'Models & Plans - 9 AIGOKEY AI Token Plans',
-    description: 'AIGOKEY day, week, and monthly plans. Monthly quota has no daily cap and can be used flexibly during the period, with GPT, Claude, image2.6, and Gemini image models supported.',
+    title: 'Models & Plans - AIGOKEY AI Token Plans',
+    description: 'AIGOKEY day passes and monthly plans. Monthly quota has no daily cap and can be used flexibly during the period, with GPT, Claude, image2.6, and Gemini image models supported.',
     keywords: 'AIGOKEY plans, AI Token plans, Codex plans, GPT plans, day pass, monthly plan, enterprise AI quota',
   },
   hero: {
     eyebrow: 'MODELS & PLANS',
     title: 'Choose a plan period and use monthly quota flexibly',
-    text: 'Day passes cover focused work today, while week and monthly plans fit longer workflows. Both week and monthly subscriptions have no daily cap: use the total quota flexibly during each period.',
+    text: 'Day passes cover a day of focused work. Monthly plans let you use your total quota at your own pace over 30 days with no daily cap.',
     primary: 'Choose a plan',
     secondary: 'Tailor enterprise quota',
     metrics: [
-      { value: 'Week + monthly', label: 'Flexible total quota during the period' },
+      { value: 'Monthly', label: 'Flexible total quota during the period' },
       { value: 'More models', label: 'GPT · Claude · image2.6 · Gemini' },
       { value: 'Enterprise', label: 'Tailored by users, concurrency, and usage' },
     ],
     boardLabel: 'STANDARD PLAN RANGE',
     boardRows: [
       { period: 'Day Pass', count: '4 tiers', price: '¥5-¥80', quota: '$30-$500 / day' },
-      { period: 'Week Pass', count: '4 tiers', price: '¥48-¥455', quota: '$350-$3500 / period' },
       { period: 'Monthly', count: '3 tiers', price: '¥195-¥780', quota: '$1500-$6000 / period' },
     ],
   },
   selector: {
     eyebrow: 'PLAN SELECTOR',
     title: 'Choose the period, then compare quota',
-    text: 'Switch between day, week, and monthly plans to see each tier. Week and monthly plans show total quota with no daily cap during their subscription periods.',
+    text: 'Switch between day passes and monthly plans to compare quotas and prices. Use day pass quota during its one-day period or monthly quota over 30 days.',
     tabLabel: 'Choose a plan period',
     quota: 'Plan quota',
     total: 'Period total',
@@ -122,7 +120,7 @@ export const subscriptionEn = {
     text: 'Decide how long you need AI, then choose a plan quota. Monthly subscribers can use the period total at their own pace.',
     items: [
       { label: 'Need it today', title: 'Choose a Day Pass', text: 'For focused trials, urgent delivery, or a batch of code, content, and image tasks today.', answer: '1 day · 4 quota tiers' },
-      { label: 'Long-term use', title: 'Choose Monthly', text: 'For keeping Codex, GPT, and Image in a stable personal or team workflow.', answer: '30 days · 5 quota tiers' },
+      { label: 'Long-term use', title: 'Choose Monthly', text: 'For keeping Codex, GPT, and Image in a stable personal or team workflow.', answer: '30 days · 3 quota tiers' },
     ],
   },
   enterprise: {
@@ -152,9 +150,9 @@ export const subscriptionEn = {
     eyebrow: 'SUBSCRIPTION FAQ',
     title: 'Understand the plan boundaries before activation',
     items: [
-      { q: 'How do week and monthly quotas work?', a: 'Week and monthly subscriptions have no daily cap. Use the total plan quota flexibly throughout each subscription period. Day passes continue to use their daily quota.' },
+      { q: 'How do day pass and monthly quotas work?', a: 'Use day pass quota during its one-day period. Use monthly quota at your own pace over 30 days, with no daily cap.' },
       { q: 'Which models are covered by free credit?', a: 'At a 1:5 recharge ratio, free credit covers OpenAI GPT Pro / enterprise routes, Claude-kiro / Claude-ccmax, image2.6 generation and upscaling, and Gemini official Nano Banana 2 / Pro image models.' },
-      { q: 'How should I choose between day, week, and monthly plans?', a: 'Choose a day pass for focused same-day work. Choose a week or monthly plan for longer workflows where you can use the period total at your own pace.' },
+      { q: 'Should I choose a day pass or a monthly plan?', a: 'Choose a day pass for a day of focused work or a monthly plan for ongoing use.' },
       { q: 'Can an enterprise tailor its quota plan?', a: 'Yes. When standard tiers do not fit, plan around user count, department workflows, peak concurrency, business usage, and budget cycle, with centralized purchasing and invoice support.' },
       { q: 'Can I upgrade, downgrade, or change the period?', a: 'Available options depend on the current subscription, remaining period, and target tier. Contact support with the account and desired plan to confirm the change.' },
       { q: 'Are invoices available?', a: 'Yes. AIGOKEY supports invoices for the actual subscription amount. Confirm the invoice title, tax ID, and delivery method with support during activation or renewal.' },

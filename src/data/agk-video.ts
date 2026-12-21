@@ -1,5 +1,15 @@
 export const agkVideoRepository = 'https://github.com/wonder-o/agk2video'
 
+export const supportedVideoModelGroups = [
+  { name: 'Seedance', models: ['doubao-seedance-2-0', 'doubao-seedance-2-0-fast', 'doubao-seedance-2-0-mini', 'doubao-seedance-2-5', 'doubao-seedance-2-5-flash'] },
+  { name: 'MAGI', models: ['magi-2'] },
+  { name: 'WAN', models: ['wan3.0-video', 'wan3.0-video-prime'] },
+  { name: 'Kling', models: ['kling-4.0'] },
+  { name: 'HappyWan', models: ['happywan', 'happywan-prime'] },
+  { name: 'MiniMax', models: ['MiniMax-H3', 'MiniMax-H3-Max'] },
+  { name: 'Muse', models: ['muse-video', 'muse-video-20s', 'muse-video-30s', 'muse-video-40s', 'muse-video-50s', 'muse-video-60s'] },
+] as const
+
 export const videoModels = [
   { id: 'doubao-seedance-2.0-mini', name: 'Seedance 2.0 Mini' },
   { id: 'doubao-seedance-2.0', name: 'Seedance 2.0' },
@@ -8,6 +18,7 @@ export const videoModels = [
 ] as const
 
 export const videoZh = {
+  supportedModels: { title: '支持模型' },
   meta: { title: 'AGK视频生成 Skill 配置', description: '配置 agk2video，在 Codex 中使用 AIGOKEY 视频 API 完成文生视频、图生视频、视频编辑与续写。查看安装步骤、API Key 配置、Seedance 模型切换和任务管理指令。' },
   hero: { title: '让想象，', highlight: '从这一帧开始。', copy: '用 agk2video，把文字、图片与参考素材变成视频。在熟悉的 Codex 对话里，完成生成、等待与保存。', action: '配置视频 Skill', source: '查看 GitHub', tags: ['文生视频', '图生视频', '视频编辑与续写'], caption: '分镜示意 · 纸飞机穿过夕阳下的云层', frames: ['起始画面', '镜头推进', '延续动作'], strip: '一次配置，在本机的不同项目中持续创作。', stripAction: '查看使用指令' },
   setup: {
@@ -46,6 +57,7 @@ export const videoZh = {
 }
 
 export const videoEn: typeof videoZh = {
+  supportedModels: { title: 'Supported models' },
   meta: { title: 'AGK Video Generation Skill Setup', description: 'Set up agk2video to generate, edit, and extend videos with the AIGOKEY API in Codex. Install the skill, configure your API key, choose a Seedance model, and manage video tasks.' },
   hero: { title: 'An idea.', highlight: 'Then, a moving frame.', copy: 'Turn words, images, and references into video with agk2video. Generate, wait, and save, all from your conversation in Codex.', action: 'Set up the video skill', source: 'View on GitHub', tags: ['Text to video', 'Image to video', 'Edit & extend'], caption: 'Storyboard illustration · A paper plane through sunset clouds', frames: ['Opening frame', 'Camera follows', 'Action continues'], strip: 'Set up once. Keep creating across projects on your computer.', stripAction: 'Explore requests' },
   setup: {

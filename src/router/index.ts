@@ -3,6 +3,12 @@ import { incentivePlans } from '@/data/incentive-plans'
 
 export const routes = [
   {
+    path: '/studio/fashion/',
+    name: 'studio-fashion',
+    component: () => import('@/views/StudioView.vue'),
+    meta: { noindex: true },
+  },
+  {
     path: '/studio/',
     name: 'studio',
     component: () => import('@/views/StudioView.vue'),
@@ -17,6 +23,11 @@ export const routes = [
     path: '/subscription/',
     name: 'subscription',
     component: () => import('@/views/SubscriptionView.vue'),
+  },
+  {
+    path: '/models/',
+    name: 'model-marketplace',
+    component: () => import('@/views/ModelMarketplaceView.vue'),
   },
   {
     path: '/models/gpt/',
@@ -71,6 +82,11 @@ export const routes = [
     component: () => import('@/views/ConfigGuidesView.vue'),
   },
   {
+    path: '/skill-guides/',
+    name: 'skill-guides',
+    component: () => import('@/views/SkillGuidesView.vue'),
+  },
+  {
     path: '/deepseek-harness/',
     name: 'deepseek-harness',
     component: () => import('@/views/DeepSeekHarnessView.vue'),
@@ -106,6 +122,13 @@ export const routes = [
     path: '/config-guides/embed/',
     name: 'config-guides-embed',
     component: () => import('@/views/ConfigGuidesView.vue'),
+    props: { embedded: true },
+    meta: { noindex: true },
+  },
+  {
+    path: '/skill-guides/embed/',
+    name: 'skill-guides-embed',
+    component: () => import('@/views/SkillGuidesView.vue'),
     props: { embedded: true },
     meta: { noindex: true },
   },

@@ -48,6 +48,15 @@
             <p class="eyebrow">SETUP IN CODEX</p>
             <h2>{{ page.setup.title }}</h2>
             <p class="section-copy">{{ page.setup.copy }}</p>
+            <section class="supported-models" aria-labelledby="supported-models-title">
+              <h3 id="supported-models-title" class="supported-models-title">{{ page.supportedModels.title }}</h3>
+              <div class="supported-model-groups">
+                <div v-for="group in supportedVideoModelGroups" :key="group.name" class="supported-model-group">
+                  <h4>{{ group.name }}</h4>
+                  <code v-for="model in group.models" :key="model" class="supported-model-id">{{ model }}</code>
+                </div>
+              </div>
+            </section>
             <p class="requirements">{{ page.setup.requires }} <router-link to="/codex-help/">{{ page.setup.guide }}<ArrowUpRight :size="14" aria-hidden="true" /></router-link></p>
             <dl class="config-facts">
               <div><dt>{{ page.setup.endpoint }}</dt><dd><code>https://llm.aigokey.cn/api/v3</code></dd></div>
@@ -123,7 +132,7 @@ import SiteHeader from '@/components/SiteHeader.vue'
 import SiteFooter from '@/components/SiteFooter.vue'
 import { toTraditionalText, useI18n } from '@/composables/useI18n'
 import { useHostUrl } from '@/composables/useHostUrl'
-import { agkVideoRepository, videoEn, videoModels, videoZh } from '@/data/agk-video'
+import { agkVideoRepository, supportedVideoModelGroups, videoEn, videoModels, videoZh } from '@/data/agk-video'
 
 withDefaults(defineProps<{
   embedded?: boolean
@@ -220,9 +229,15 @@ useHead(() => ({
 .intro-strip { border-bottom: 1px solid #dce5ec; }
 .intro-strip > div { display: flex; align-items: center; justify-content: space-between; gap: 25px; padding-block: 22px; font-size: 14px; font-weight: 650; }
 .intro-strip a, .inline-link { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; color: var(--video-accent); font-weight: 750; text-decoration: underline; text-underline-offset: 4px; }
+.supported-models { margin-top: 24px; padding: 16px; border: 1px solid #b8d1ef; background: #fff; box-shadow: 0 8px 22px #2468f214; }
+.video-page .supported-models-title { margin-bottom: 12px; color: #486078; font-size: 14px; }
+.supported-model-groups { display: grid; gap: 12px; min-width: 0; }
+.supported-model-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; padding-left: 12px; border-left: 2px solid #5a9ee8; }
+.supported-model-group h4 { min-width: 58px; margin: 0; color: #1455a0; font-size: 12px; font-weight: 850; letter-spacing: .06em; }
+.supported-model-id { max-width: 100%; padding: 4px 10px; border-radius: 6px; background: #f3f7fb; color: #486078; font-size: 13px; font-weight: 700; line-height: 1.6; }
 #setup, #commands { scroll-margin-top: 100px; }
 .setup-section { background-color: #eef6ff; background-image: linear-gradient(#2468f208 1px, transparent 1px), linear-gradient(90deg, #2468f208 1px, transparent 1px); background-size: 56px 56px; }
-.setup-grid { display: grid; grid-template-columns: minmax(0, .87fr) minmax(0, 1.13fr); gap: 36px 80px; }
+.setup-grid { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: 36px 48px; }
 .video-page .requirements { margin-top: 25px; color: var(--video-muted); font-size: 13px; line-height: 1.85; }
 .requirements a { display: inline-flex; align-items: center; gap: 3px; color: #245ca1; text-decoration: underline; text-underline-offset: 3px; }
 .config-facts { margin: 30px 0 0; border: 1px solid #c9dcec; border-radius: 6px; background: #ffffffbd; }

@@ -24,9 +24,17 @@ import {
   Pause,
 } from "@lucide/vue";
 import { referenceImageError, useStudio } from "@/composables/useStudio";
+import VlogTemplateGallery from "@/components/VlogTemplateGallery.vue";
+import VlogPublication from "@/components/VlogPublication.vue";
+import VlogAiAssistant from "@/components/VlogAiAssistant.vue";
 import { vlogTemplates, type VlogTemplate } from "@/data/studio-vlog-templates";
+import { buildVlogPrompt, vlogFocusOptions, type VlogBrief } from "@/lib/studio-vlog";
+import type { VlogAiPlan } from "@/lib/studio-vlog-ai";
+import FashionStudio from "@/components/FashionStudio.vue";
+import type { StudioRecord } from "@/lib/studio-history";
 import { videoReferenceLimit } from "@/lib/studio-api";
-import { computed, nextTick, onBeforeUnmount, ref, watch } from "vue";
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
+import { useRoute, useRouter } from "vue-router";
 
 useHead({
   title: "AIGOKEY Studio · 生图与生视频",
@@ -38,6 +46,8 @@ useHead({
     },
   ],
 });
+const studio = useStudio();
+const fashionStudio = ref<InstanceType<typeof FashionStudio>>();
 const {
   API_BASE,
   CONSOLE_ORIGIN,
@@ -102,32 +112,112 @@ const {
   clearWorks,
   stateLabel,
   formatDate,
-} = useStudio();
-const activePanel = ref<"vlog" | "image" | "video" | "history">("vlog");
-mode.value = "video";
+} = studio;
+const route = useRoute();
+const router = useRouter();
+type StudioPanel = "vlog" | "fashion" | "image" | "video" | "history";
+const activePanel = ref<StudioPanel>(route.path.startsWith("/studio/fashion") ? "fashion" : "vlog");
+watch(() => [route.path, route.query.panel], () => {
+  activePanel.value = route.path.startsWith("/studio/fashion") ? "fashion"
+    : ["image", "video", "history"].includes(String(route.query.panel)) ? route.query.panel as StudioPanel : "vlog";
+  mode.value = activePanel.value === "vlog" || activePanel.value === "video" ? "video" : "image";
+  if (activePanel.value === "history" && typeof window !== "undefined") void loadHistory();
+}, { immediate: true });
+function navigatePanel(panel: StudioPanel) {
+  activePanel.value = panel;
+  if (panel !== "history") mode.value = panel === "vlog" || panel === "video" ? "video" : "image";
+  void router.push(panel === "fashion" ? "/studio/fashion/" : panel === "vlog" ? "/studio/" : { path: "/studio/", query: { panel } });
+}
+useHead(() => ({ title: activePanel.value === "fashion" ? "服装视觉 · AIGOKEY Studio" : "AIGOKEY Studio · 生图与生视频" }));
 const historyHeading = ref<HTMLHeadingElement>();
 const supportDialog = ref<HTMLDialogElement>();
 const selectedVlogTemplate = ref<VlogTemplate>();
+const vlogProductName = ref("");
+const vlogSellingPoint = ref("");
+const vlogFocus = ref<VlogBrief["focus"]>("outfit");
 const vlogPrompt = ref("");
 const vlogDuration = ref(6);
 const vlogRatio = ref("9:16");
 const vlogSettingsHeading = ref<HTMLHeadingElement>();
 const unavailableVlogVideos = ref(new Set<string>());
-const vlogVideoRatios = ref<Record<string, string>>({});
 const vlogModelPhoto = ref<{ file: File; url: string }>();
 const vlogModelPhotoError = ref("");
-const vlogPhotos = ref<{ file: File; url: string }[]>([]);
+const vlogPhotoRoles = ["整体", "正面", "背面", "细节", "搭配", "补充"];
+const vlogPhotos = ref<{ file: File; url: string; role: string }[]>([]);
 const vlogPhotoError = ref("");
 const vlogPhotoLimit = computed(() => model.value ? videoReferenceLimit(model.value) || 9 : 9);
 const vlogReferenceCount = computed(() => vlogPhotos.value.length + (vlogModelPhoto.value ? 1 : 0));
 const vlogPhotosExceedLimit = computed(() => vlogReferenceCount.value > vlogPhotoLimit.value);
-const vlogRecord = computed(() => selected.value?.kind === "video" ? selected.value : undefined);
+const vlogRecord = computed(() => selected.value?.kind === "video" && selected.value.vlog ? selected.value : undefined);
+const vlogBrief = computed<VlogBrief>(() => ({
+  productName: vlogProductName.value.trim(),
+  sellingPoint: vlogSellingPoint.value.trim(),
+  focus: vlogFocus.value,
+  templateId: selectedVlogTemplate.value?.id,
+  customPrompt: vlogPrompt.value,
+}));
+const vlogGeneratedPrompt = computed(() => buildVlogPrompt(vlogBrief.value, {
+  templatePrompt: selectedVlogTemplate.value?.prompt,
+  photoRoles: vlogPhotos.value.map(photo => photo.role),
+  hasModel: !!vlogModelPhoto.value,
+  duration: vlogDuration.value,
+  ratio: vlogRatio.value,
+}));
+const vlogAiError = ref("");
+const vlogAiApplied = ref(false);
+const vlogAiPublication = ref<VlogAiPlan>();
+const vlogDraftReady = ref(false);
+const vlogDraftFeedback = ref("");
+const vlogCoverFeedback = ref("");
+const vlogCoverBusy = ref(false);
+const vlogVideoReady = ref(false);
+const vlogDraftKey = "studio.vlog.draft.v1";
+onMounted(() => {
+  try {
+    const saved = JSON.parse(localStorage.getItem(vlogDraftKey) ?? "null");
+    if (saved && typeof saved === "object") {
+      vlogProductName.value = typeof saved.productName === "string" ? saved.productName.slice(0, 60) : "";
+      vlogSellingPoint.value = typeof saved.sellingPoint === "string" ? saved.sellingPoint.slice(0, 180) : "";
+      vlogPrompt.value = typeof saved.customPrompt === "string" ? saved.customPrompt.slice(0, 8000) : "";
+      if (typeof saved.duration === "number" && Number.isFinite(saved.duration))
+        vlogDuration.value = closestVlogDuration(saved.duration);
+      if (ratioOptions.value.includes(saved.ratio)) vlogRatio.value = saved.ratio;
+      if (vlogFocusOptions.some(item => item.id === saved.focus)) vlogFocus.value = saved.focus;
+      selectedVlogTemplate.value = vlogTemplates.find(item => item.id === saved.templateId);
+      if (selectedVlogTemplate.value && typeof saved.duration !== "number")
+        vlogDuration.value = closestVlogDuration(selectedVlogTemplate.value.duration);
+      vlogDraftFeedback.value = "已恢复上次填写的信息，照片请重新上传。";
+    }
+  } catch { /* The form also works without local storage. */ }
+  vlogDraftReady.value = true;
+});
+watch([vlogBrief, vlogDuration, vlogRatio], ([brief]) => {
+  if (!vlogDraftReady.value) return;
+  try {
+    localStorage.setItem(vlogDraftKey, JSON.stringify({ ...brief, duration: vlogDuration.value, ratio: vlogRatio.value }));
+    vlogDraftFeedback.value = "文字和模板已自动保存在此浏览器。";
+  } catch {
+    vlogDraftFeedback.value = "浏览器未能保存草稿，离开前请保留已填写的信息。";
+  }
+}, { flush: "post" });
+function applyVlogAiPrompt(prompt: string) {
+  vlogPrompt.value = prompt;
+  vlogAiApplied.value = true;
+  vlogAiError.value = "AI 镜头提示词已采用，可在更多设置中修改。";
+}
+function applyVlogAiPublication(plan: VlogAiPlan) {
+  vlogAiPublication.value = plan;
+}
 const vlogPlayer = ref<HTMLVideoElement>();
 const vlogSources = computed(() =>
   (vlogRecord.value?.media ?? [])
     .map((item, index) => ({ url: mediaSource(item), index, cached: !!item.blob }))
     .sort((first, second) => Number(second.cached) - Number(first.cached)),
 );
+watch(() => vlogSources.value[0]?.url, () => {
+  vlogVideoReady.value = false;
+  vlogCoverFeedback.value = "";
+});
 const vlogGenerating = computed(() =>
   vlogRecord.value &&
   (vlogRecord.value.state === "submitting" || polling.has(vlogRecord.value.id)),
@@ -191,12 +281,14 @@ const visibleInspirationItems = computed(() =>
       ),
 );
 function selectCreativeMode(nextMode: "image" | "video") {
-  activePanel.value = nextMode;
-  mode.value = nextMode;
+  navigatePanel(nextMode);
 }
 function openVlog() {
-  activePanel.value = "vlog";
-  mode.value = "video";
+  navigatePanel("vlog");
+}
+function openFashionVisual() {
+  navigatePanel("fashion");
+  error.value = "";
 }
 watch([activePanel, vlogModels, model], ([active, available, current]) => {
   if (active === "vlog" && available.length && !available.some((item) => item.id === current?.id))
@@ -213,23 +305,17 @@ watch(vlogDurationOptions, (options) => {
     vlogDuration.value = closestVlogDuration(selectedVlogTemplate.value?.duration ?? vlogDuration.value);
 });
 watch(ratioOptions, (options) => {
-  if (activePanel.value === "vlog" && !options.includes(vlogRatio.value)) vlogRatio.value = "9:16";
+  if (activePanel.value === "vlog" && !options.includes(vlogRatio.value))
+    vlogRatio.value = options.includes("9:16") ? "9:16" : options[0] ?? "9:16";
 });
 async function selectVlogTemplate(template: VlogTemplate) {
   if (selectedVlogTemplate.value?.id !== template.id) {
     selectedVlogTemplate.value = template;
-    vlogPrompt.value = template.prompt;
     vlogDuration.value = closestVlogDuration(template.duration);
-    vlogRatio.value = template.ratio;
     error.value = "";
   }
   await nextTick();
   vlogSettingsHeading.value?.focus();
-}
-function updateVlogVideoRatio(id: string, event: Event) {
-  const video = event.currentTarget as HTMLVideoElement;
-  if (video.videoWidth && video.videoHeight)
-    vlogVideoRatios.value[id] = `${video.videoWidth} / ${video.videoHeight}`;
 }
 function addVlogModelPhoto(files?: FileList | null) {
   if (!files?.length || submitting.value) return;
@@ -274,7 +360,11 @@ function addVlogPhotos(files?: FileList | null) {
       vlogPhotoError.value = `当前模型最多支持 ${vlogPhotoLimit.value} 张参考图片。`;
       break;
     }
-    vlogPhotos.value.push({ file, url: URL.createObjectURL(file) });
+    vlogPhotos.value.push({
+      file,
+      url: URL.createObjectURL(file),
+      role: vlogPhotoRoles[vlogPhotos.value.length] ?? "补充",
+    });
   }
 }
 function pickVlogPhotos(event: Event) {
@@ -293,18 +383,13 @@ onBeforeUnmount(() => {
   vlogPhotos.value.forEach((photo) => URL.revokeObjectURL(photo.url));
 });
 function generateVlog() {
-  if (connected.value && (!vlogModels.value.some((item) => item.id === form.value.model) || !vlogPrompt.value.trim()))
+  if (connected.value && !vlogModels.value.some((item) => item.id === form.value.model))
     return;
   if (vlogPhotosExceedLimit.value) return;
   const modelPhoto = vlogModelPhoto.value;
-  let prompt = vlogPrompt.value;
-  if (modelPhoto) {
-    const modelNote = "第 1 张参考图为模特照片。镜头中如需出现模特，请参考该照片中的人物外观。";
-    const garmentNote = vlogPhotos.value.length ? "其余参考图用于还原服装。" : "";
-    prompt = `${modelNote}${garmentNote}\n\n${prompt}`;
-  }
   return generate({
-    prompt,
+    prompt: vlogGeneratedPrompt.value,
+    vlog: { ...vlogBrief.value },
     duration: vlogDuration.value,
     ratio: vlogRatio.value,
     sourceVideoUrl: "",
@@ -315,6 +400,59 @@ function generateVlog() {
       ...vlogPhotos.value.map((photo) => photo.file),
     ],
   });
+}
+function openVlogRecord(record: StudioRecord, edit = false) {
+  selectRecord(record);
+  if (record.fashion) {
+    openFashionVisual();
+    void nextTick(() => fashionStudio.value?.openRecord(record, edit));
+    return;
+  }
+  if (!record.vlog) {
+    selectCreativeMode(record.kind);
+    if (edit) reuse(record);
+    return;
+  }
+  openVlog();
+  vlogProductName.value = record.vlog.productName;
+  vlogSellingPoint.value = record.vlog.sellingPoint;
+  vlogFocus.value = record.vlog.focus;
+  vlogPrompt.value = record.vlog.customPrompt;
+  selectedVlogTemplate.value = vlogTemplates.find(item => item.id === record.vlog?.templateId);
+  if (vlogModels.value.some(item => item.id === record.model)) form.value.model = record.model;
+  vlogDuration.value = closestVlogDuration(record.settings.duration);
+  vlogRatio.value = ratioOptions.value.includes(record.settings.ratio) ? record.settings.ratio : ratioOptions.value[0] ?? "9:16";
+  if (edit) notice.value = "已恢复款式信息和设置，生成前请确认当前上传的照片。";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+async function downloadVlogCover() {
+  const player = vlogPlayer.value;
+  if (!player || !vlogVideoReady.value || vlogCoverBusy.value) return;
+  vlogCoverBusy.value = true;
+  vlogCoverFeedback.value = "";
+  const frameTime = player.currentTime;
+  player.pause();
+  try {
+    const canvas = document.createElement("canvas");
+    canvas.width = player.videoWidth;
+    canvas.height = player.videoHeight;
+    const context = canvas.getContext("2d");
+    if (!context) throw new Error("当前浏览器无法截取封面，请下载视频后截取。");
+    context.drawImage(player, 0, 0);
+    const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, "image/jpeg", 0.94));
+    if (!blob) throw new Error("封面导出失败，请下载视频后截取。");
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `服装vlog-封面-${frameTime.toFixed(1)}s.jpg`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    vlogCoverFeedback.value = "当前画面已保存为封面。";
+  } catch {
+    vlogCoverFeedback.value = "当前视频暂时无法截取封面，请先下载视频后截取。";
+  } finally {
+    vlogCoverBusy.value = false;
+  }
 }
 function downloadVlog() {
   const record = vlogRecord.value;
@@ -333,7 +471,7 @@ async function applyInspiration(item: (typeof inspirationItems)[number]) {
     ?.scrollIntoView({ behavior: "smooth", block: "center" });
 }
 async function openHistory() {
-  activePanel.value = "history";
+  navigatePanel("history");
   void loadHistory();
   await nextTick();
   historyHeading.value?.focus();
@@ -348,10 +486,10 @@ async function openHistory() {
         <span class="studio-mark" aria-hidden="true"><span /></span>
         <span class="studio-wordmark">AIGOKEY <span>STUDIO</span></span>
       </a>
-      <span class="studio-sidebar-section">创作工作台</span>
       <nav class="studio-sidebar-nav" role="tablist" aria-label="创作模式">
         <button
           id="vlog-tab"
+          class="studio-sidebar-item"
           type="button"
           role="tab"
           :aria-selected="activePanel === 'vlog'"
@@ -359,10 +497,25 @@ async function openHistory() {
           :class="{ active: activePanel === 'vlog' }"
           @click="openVlog"
         >
-          <Sparkles :size="17" /> <span>服装展示 Vlog</span>
+          <Sparkles :size="17" aria-hidden="true" />
+          <span>服装vlog</span>
+        </button>
+        <button
+          id="fashion-tab"
+          class="studio-sidebar-item"
+          type="button"
+          role="tab"
+          :aria-selected="activePanel === 'fashion'"
+          aria-controls="fashion-panel"
+          :class="{ active: activePanel === 'fashion' }"
+          @click="openFashionVisual"
+        >
+          <Image :size="17" aria-hidden="true" />
+          <span>服装视觉</span>
         </button>
         <button
           id="image-tab"
+          class="studio-sidebar-item"
           type="button"
           role="tab"
           :aria-selected="activePanel === 'image'"
@@ -370,10 +523,12 @@ async function openHistory() {
           :class="{ active: activePanel === 'image' }"
           @click="selectCreativeMode('image')"
         >
-          <Image :size="17" /> <span>图片创作</span>
+          <Image :size="17" aria-hidden="true" />
+          <span>图片创作</span>
         </button>
         <button
           id="video-tab"
+          class="studio-sidebar-item"
           type="button"
           role="tab"
           :aria-selected="activePanel === 'video'"
@@ -381,12 +536,13 @@ async function openHistory() {
           :class="{ active: activePanel === 'video' }"
           @click="selectCreativeMode('video')"
         >
-          <Video :size="17" /> <span>视频创作</span>
+          <Video :size="17" aria-hidden="true" />
+          <span>视频创作</span>
         </button>
       </nav>
       <div class="studio-sidebar-divider" />
       <button
-        class="studio-sidebar-history"
+        class="studio-sidebar-item studio-sidebar-history"
         :class="{ active: activePanel === 'history' }"
         type="button"
         aria-label="创作历史"
@@ -394,13 +550,14 @@ async function openHistory() {
         :aria-pressed="activePanel === 'history'"
         @click="openHistory"
       >
-        <Clock3 :size="17" /> <span>创作历史</span>
+        <Clock3 :size="17" aria-hidden="true" />
+        <span>创作历史</span>
         <span v-if="historyLoaded || history.length" class="studio-sidebar-count">{{ history.length }}</span>
       </button>
       <div class="studio-sidebar-bottom">
         <button
           type="button"
-          class="studio-sidebar-support"
+          class="studio-sidebar-item"
           aria-haspopup="dialog"
           @click="supportDialog?.showModal()"
         >
@@ -408,30 +565,30 @@ async function openHistory() {
           <span>联系客服</span>
         </button>
         <a
-          class="studio-sidebar-console"
+          class="studio-sidebar-item"
           :href="`${CONSOLE_ORIGIN}/keys`"
           target="_blank"
           rel="noopener noreferrer"
         >
           <LayoutDashboard :size="17" aria-hidden="true" />
           <span>控制台</span>
-          <ArrowUpRight :size="14" aria-hidden="true" />
+          <ArrowUpRight :size="10" class="studio-sidebar-indicator" aria-hidden="true" />
         </a>
         <button
           type="button"
-          class="studio-sidebar-key"
+          class="studio-sidebar-item"
           :disabled="!!submitting"
           @click="openKeyDialog(activePanel === 'vlog' || activePanel === 'video' ? 'video' : 'image')"
         >
-          <KeyRound :size="17" />
-          <span><strong>{{ connected ? "API Key 已连接" : "连接 API Key" }}</strong><small>{{ connected ? "可开始创作" : "连接后选择模型" }}</small></span>
-          <span class="studio-status-dot" :class="{ connected }" />
+          <KeyRound :size="17" aria-hidden="true" />
+          <span>{{ connected ? "已连接" : "连接 Key" }}</span>
+          <span class="studio-sidebar-indicator studio-status-dot" :class="{ connected }" aria-hidden="true" />
         </button>
       </div>
     </aside>
     <header class="studio-header">
       <div class="studio-header-title-group">
-        <h1>{{ { vlog: "服装展示 Vlog", image: "图片创作", video: "视频创作", history: "创作历史" }[activePanel] }}</h1>
+        <h1>{{ { vlog: "服装vlog", fashion: "服装视觉", image: "图片创作", video: "视频创作", history: "创作历史" }[activePanel] }}</h1>
         <button
           class="studio-key-button"
           :class="{ connected }"
@@ -454,7 +611,7 @@ async function openHistory() {
       ><MessageCircle :size="18" aria-hidden="true" /></button>
     </header>
 
-    <main class="studio-main">
+    <main class="studio-main" :class="{ 'studio-main-fashion': activePanel === 'fashion' }">
       <section v-if="activePanel === 'image' || activePanel === 'video'" class="studio-welcome">
         <div>
           <span class="studio-welcome-eyebrow">AIGOKEY STUDIO / VISUAL CREATION</span>
@@ -482,37 +639,17 @@ async function openHistory() {
         aria-labelledby="vlog-tab"
       >
         <div class="vlog-grid">
+          <VlogTemplateGallery
+            :selected-id="selectedVlogTemplate?.id"
+            :submitting="!!submitting"
+            :unavailable-videos="unavailableVlogVideos"
+            @video-error="unavailableVlogVideos.add($event)"
+            @select="selectVlogTemplate"
+          />
           <section class="vlog-card vlog-settings" aria-labelledby="vlog-settings-title">
             <div class="vlog-card-heading">
               <h2 id="vlog-settings-title" ref="vlogSettingsHeading" tabindex="-1">制作 Vlog</h2>
-            </div>
-            <div class="studio-field">
-              <span>模特照片 <span class="studio-field-hint">可选</span></span>
-              <div v-if="vlogModelPhoto" class="vlog-photo-preview vlog-model-photo-selected">
-                <img :src="vlogModelPhoto.url" :alt="vlogModelPhoto.file.name" />
-                <button
-                  type="button"
-                  aria-label="移除模特照片"
-                  :disabled="!!submitting"
-                  @click="removeVlogModelPhoto"
-                ><X :size="14" aria-hidden="true" /></button>
-              </div>
-              <label v-else class="vlog-upload" @dragover.prevent @drop.prevent="addVlogModelPhoto($event.dataTransfer?.files)">
-                <Upload :size="20" aria-hidden="true" />
-                <strong>点击上传或拖入模特照片</strong>
-                <input
-                  type="file"
-                  accept="image/png,image/jpeg,image/webp"
-                  aria-label="上传模特照片，可选"
-                  aria-describedby="vlog-model-photo-hint"
-                  :disabled="!!submitting"
-                  @change="pickVlogModelPhoto"
-                />
-              </label>
-              <small id="vlog-model-photo-hint" class="vlog-photo-limit">不上传也可以生成 · JPG、PNG、WebP · 单张最大 20 MB</small>
-              <div v-if="vlogModelPhotoError" class="studio-error" role="alert">
-                <CircleAlert :size="15" aria-hidden="true" /><span>{{ vlogModelPhotoError }}</span>
-              </div>
+              <p>上传衣服，选个重点，就能开始。</p>
             </div>
             <div class="studio-field" @dragover.prevent @drop.prevent="addVlogPhotos($event.dataTransfer?.files)">
               <span class="vlog-photo-label">
@@ -521,6 +658,9 @@ async function openHistory() {
               <ul v-if="vlogPhotos.length" class="vlog-photo-list">
                 <li v-for="(photo, index) in vlogPhotos" :key="photo.url" class="vlog-photo-preview">
                   <img :src="photo.url" :alt="photo.file.name" />
+                  <select v-model="photo.role" :aria-label="`第 ${index + 1} 张照片用途`" :disabled="!!submitting">
+                    <option v-for="role in vlogPhotoRoles" :key="role" :value="role">{{ role }}</option>
+                  </select>
                   <button
                     type="button"
                     :aria-label="`移除第 ${index + 1} 张服装照片`"
@@ -542,7 +682,7 @@ async function openHistory() {
                   @change="pickVlogPhotos"
                 />
               </label>
-              <small id="vlog-photo-hint" class="vlog-photo-limit">可上传正面和背面照片，或在镜头描述中说明服装细节。</small>
+              <small id="vlog-photo-hint" class="vlog-photo-limit">先传一张清晰的整体照，有背面或细节照可一起添加并标记用途。</small>
               <small id="vlog-photo-limit" class="vlog-photo-limit">
                 参考图（含模特照片）{{ vlogReferenceCount }} / {{ vlogPhotoLimit }} 张 · JPG、PNG、WebP · 单张最大 20 MB
               </small>
@@ -551,8 +691,39 @@ async function openHistory() {
                 <span>{{ vlogPhotosExceedLimit ? `当前模型最多支持 ${vlogPhotoLimit} 张参考图片。请移除多余照片，或更换模型。` : vlogPhotoError }}</span>
               </div>
             </div>
+            <details class="vlog-options vlog-model-options">
+              <summary>指定出镜模特 <span>{{ vlogModelPhoto ? "已添加" : "可选" }}</span></summary>
+              <div class="studio-field">
+                <span>模特照片 <span class="studio-field-hint">可选</span></span>
+                <div v-if="vlogModelPhoto" class="vlog-photo-preview vlog-model-photo-selected">
+                  <img :src="vlogModelPhoto.url" :alt="vlogModelPhoto.file.name" />
+                  <button
+                    type="button"
+                    aria-label="移除模特照片"
+                    :disabled="!!submitting"
+                    @click="removeVlogModelPhoto"
+                  ><X :size="14" aria-hidden="true" /></button>
+                </div>
+                <label v-else class="vlog-upload" @dragover.prevent @drop.prevent="addVlogModelPhoto($event.dataTransfer?.files)">
+                  <Upload :size="20" aria-hidden="true" />
+                  <strong>点击上传或拖入模特照片</strong>
+                  <input
+                    type="file"
+                    accept="image/png,image/jpeg,image/webp"
+                    aria-label="上传模特照片，可选"
+                    aria-describedby="vlog-model-photo-hint"
+                    :disabled="!!submitting"
+                    @change="pickVlogModelPhoto"
+                  />
+                </label>
+                <small id="vlog-model-photo-hint" class="vlog-photo-limit">上传后作为出镜人物参考 · JPG、PNG、WebP · 单张最大 20 MB</small>
+                <div v-if="vlogModelPhotoError" class="studio-error" role="alert">
+                  <CircleAlert :size="15" aria-hidden="true" /><span>{{ vlogModelPhotoError }}</span>
+                </div>
+              </div>
+            </details>
             <div class="studio-field">
-              <span>参考视频 <span class="studio-field-hint">可选</span></span>
+              <span>视频风格 <span class="studio-field-hint">可选</span></span>
               <div v-if="selectedVlogTemplate" class="vlog-reference">
                 <details :key="selectedVlogTemplate.id">
                   <summary>{{ selectedVlogTemplate.title }}</summary>
@@ -566,40 +737,74 @@ async function openHistory() {
                   />
                   <a v-else :href="selectedVlogTemplate.videoUrl" target="_blank" rel="noopener noreferrer">打开原视频 <ArrowUpRight :size="14" aria-hidden="true" /></a>
                 </details>
-                <button type="button" :disabled="!!submitting" @click="selectedVlogTemplate = undefined">移除参考视频</button>
+                <button type="button" :disabled="!!submitting" @click="selectedVlogTemplate = undefined">使用默认风格</button>
               </div>
-              <a v-else class="vlog-reference-link" href="#vlog-templates-title">从下方视频模板选择 <ArrowRight :size="13" aria-hidden="true" /></a>
+              <a v-else class="vlog-reference-link" href="#vlog-templates-title">自然展示 · 可选模板换风格 <ArrowRight :size="13" aria-hidden="true" /></a>
             </div>
             <label class="studio-field">
-              <span>视频模型</span>
-              <select v-model="form.model" :disabled="!vlogModels.length || !!submitting">
-                <option v-if="!vlogModels.length" value="">{{ connected ? "当前 Key 没有可用的图生视频模型" : "连接视频 API Key 后选择" }}</option>
-                <option v-for="item in vlogModels" :key="item.id" :value="item.id">{{ item.label }}</option>
-              </select>
+              <span>款式名称 <span class="studio-field-hint">可选</span></span>
+              <input v-model="vlogProductName" placeholder="例如：米白针织开衫 / 款号 2301" maxlength="60" :disabled="!!submitting" />
             </label>
-            <div class="studio-field-row">
-              <label class="studio-field">
-                <span>时长</span>
-                <select v-model="vlogDuration" :disabled="!!submitting">
-                  <option v-for="duration in vlogDurationOptions" :key="duration" :value="duration">{{ duration }} 秒</option>
-                </select>
-              </label>
-              <label class="studio-field">
-                <span>画面比例</span>
-                <select v-model="vlogRatio" :disabled="!!submitting">
-                  <option v-for="ratio in ratioOptions" :key="ratio" :value="ratio">{{ ratio }}</option>
-                </select>
-              </label>
+            <label class="studio-field">
+              <span>一句卖点 <span class="studio-field-hint">可选</span></span>
+              <input v-model="vlogSellingPoint" placeholder="填写实物特点，例如：落肩剪裁、珍珠纽扣" maxlength="180" :disabled="!!submitting" />
+            </label>
+            <div class="studio-field">
+              <span>重点展示</span>
+              <div class="vlog-choices" role="group" aria-label="重点展示">
+                <button v-for="item in vlogFocusOptions" :key="item.id" type="button" :aria-pressed="vlogFocus === item.id" :disabled="!!submitting" @click="vlogFocus = item.id">{{ item.label }}</button>
+              </div>
             </div>
-            <label class="studio-field vlog-prompt">
-              <span>镜头描述</span>
-              <textarea v-model="vlogPrompt" placeholder="例如：模特身穿米白色针织开衫，从正面中景开始，慢慢转身展示背面和面料细节。" maxlength="12000" :disabled="!!submitting" />
-            </label>
+            <details class="vlog-options vlog-advanced">
+              <summary>更多设置 <span>{{ vlogDuration }} 秒 · {{ vlogRatio }}{{ selectedVlogTemplate ? ' · 已选模板' : '' }}</span></summary>
+              <label class="studio-field">
+                <span>视频模型</span>
+                <select v-model="form.model" :disabled="!vlogModels.length || !!submitting">
+                  <option v-if="!vlogModels.length" value="">{{ connected ? "当前 Key 没有可用的图生视频模型" : "连接视频 API Key 后选择" }}</option>
+                  <option v-for="item in vlogModels" :key="item.id" :value="item.id">{{ item.label }}</option>
+                </select>
+              </label>
+              <div class="studio-field-row">
+                <label class="studio-field">
+                  <span>时长</span>
+                  <select v-model="vlogDuration" :disabled="!!submitting">
+                    <option v-for="duration in vlogDurationOptions" :key="duration" :value="duration">{{ duration }} 秒</option>
+                  </select>
+                </label>
+                <label class="studio-field">
+                  <span>画面比例</span>
+                  <select v-model="vlogRatio" :disabled="!!submitting">
+                    <option v-for="ratio in ratioOptions" :key="ratio" :value="ratio">{{ ratio }}</option>
+                  </select>
+                </label>
+              </div>
+              <label class="studio-field vlog-prompt">
+                <span>自定义镜头 <span class="studio-field-hint">可选</span></span>
+                <textarea v-model="vlogPrompt" placeholder="留空使用自动方案，也可填写自己的镜头安排。" maxlength="8000" :disabled="!!submitting" />
+              </label>
+              <details class="vlog-plan">
+                <summary>查看自动整理的镜头方案</summary>
+                <p>{{ vlogGeneratedPrompt }}</p>
+              </details>
+            </details>
+            <p v-if="connected && !vlogModels.length" class="vlog-feedback" role="status">当前视频 Key 暂无可用的图生视频模型，请连接具有相应模型权限的 Key。</p>
+            <VlogAiAssistant
+              :brief="vlogBrief"
+              :photo-roles="vlogPhotos.map(photo => photo.role)"
+              :has-model="!!vlogModelPhoto"
+              :duration="vlogDuration"
+              :ratio="vlogRatio"
+              :template-prompt="selectedVlogTemplate?.prompt"
+              :api-key="sessions.video.key"
+              :submitting="!!submitting"
+              @apply-prompt="applyVlogAiPrompt"
+              @apply-publication="applyVlogAiPublication"
+            />
             <div v-if="error" class="studio-error" role="alert"><CircleAlert :size="15" /><span>{{ error }}</span></div>
             <button
               type="button"
               class="studio-generate vlog-generate"
-              :disabled="!!submitting || vlogPhotosExceedLimit || (connected && (!vlogModels.length || !vlogPrompt.trim()))"
+              :disabled="!!submitting || vlogPhotosExceedLimit || (connected && !vlogModels.length)"
               @click="generateVlog"
             >
               <LoaderCircle v-if="submitting" class="studio-spin" :size="17" aria-hidden="true" />
@@ -607,83 +812,44 @@ async function openHistory() {
               {{ submitting ? "正在提交…" : connected ? "生成 Vlog" : "连接视频 API Key" }}
               <ArrowRight v-if="!submitting" :size="17" />
             </button>
+            <p v-if="vlogDraftFeedback" class="vlog-feedback" role="status">{{ vlogDraftFeedback }}</p>
           </section>
           <section class="vlog-card vlog-output" aria-labelledby="vlog-output-title">
-            <div class="vlog-card-heading"><h2 id="vlog-output-title">生成结果</h2></div>
+            <div class="vlog-card-heading">
+              <h2 id="vlog-output-title">成片与发布</h2>
+              <p v-if="vlogRecord?.vlog?.productName">{{ vlogRecord.vlog.productName }}</p>
+            </div>
             <div v-if="vlogSources.length" class="vlog-output-result">
-              <video :key="vlogSources[0].url" ref="vlogPlayer" controls playsinline preload="metadata">
+              <video :key="vlogSources[0].url" ref="vlogPlayer" controls playsinline preload="metadata" @loadeddata="vlogVideoReady = true" @error="vlogVideoReady = false">
                 <source v-for="source in vlogSources" :key="source.index" :src="source.url" />
               </video>
               <button type="button" class="studio-generate vlog-generate" @click="downloadVlog">
                 <Download :size="17" aria-hidden="true" /> 下载视频
                 <ArrowRight :size="17" aria-hidden="true" />
               </button>
+              <button type="button" class="studio-secondary" :disabled="!vlogVideoReady || vlogCoverBusy" @click="downloadVlogCover"><Image :size="14" aria-hidden="true" />保存当前画面作封面</button>
+              <p class="vlog-feedback">播放到喜欢的画面，即可保存封面。</p>
+              <p v-if="vlogCoverFeedback" class="vlog-feedback" role="status">{{ vlogCoverFeedback }}</p>
             </div>
             <div v-else-if="vlogRecord" class="vlog-output-status" role="status">
               <LoaderCircle v-if="vlogGenerating" class="studio-spin" :size="26" aria-hidden="true" />
               <strong>{{ stateLabel(vlogRecord) }}</strong>
               <p v-if="vlogRecord.error">{{ vlogRecord.error }}</p>
+              <button v-if="polling.has(vlogRecord.id)" type="button" class="studio-secondary" @click="pause(vlogRecord)"><Pause :size="14" aria-hidden="true" />暂停查询</button>
+              <button v-else-if="vlogRecord.taskId && ['processing', 'uncertain'].includes(vlogRecord.state)" type="button" class="studio-secondary" @click="resume(vlogRecord)"><RotateCcw :size="14" aria-hidden="true" />继续查询</button>
             </div>
             <div v-else class="vlog-output-status">
               <Video :size="26" :stroke-width="1.5" aria-hidden="true" />
-              <p>生成的视频会显示在这里。</p>
+              <p>成片会显示在这里，可下载视频和封面。</p>
             </div>
+            <VlogPublication :key="vlogRecord?.id ?? 'draft'" :draft-id="vlogRecord?.id ?? 'draft'" :brief="vlogRecord?.vlog ?? vlogBrief" :ai-publication="vlogAiPublication" />
           </section>
         </div>
-        <section class="vlog-card vlog-templates" aria-labelledby="vlog-templates-title">
-          <div class="vlog-card-heading">
-            <h2 id="vlog-templates-title" tabindex="-1">视频模板</h2>
-          </div>
-          <div class="vlog-template-list">
-            <article
-              v-for="template in vlogTemplates"
-              :key="template.id"
-              class="vlog-template"
-              :class="{ selected: selectedVlogTemplate?.id === template.id }"
-            >
-              <div
-                class="vlog-template-preview"
-                :style="{ aspectRatio: vlogVideoRatios[template.id] ?? template.ratio.replace(':', ' / ') }"
-              >
-                <video
-                  v-if="!unavailableVlogVideos.has(template.id)"
-                  :src="template.videoUrl"
-                  :aria-label="`预览：${template.title}`"
-                  controls
-                  playsinline
-                  preload="metadata"
-                  @loadedmetadata="updateVlogVideoRatio(template.id, $event)"
-                  @error="unavailableVlogVideos.add(template.id)"
-                />
-                <a v-else :href="template.videoUrl" target="_blank" rel="noopener noreferrer">
-                  打开原视频 <ArrowUpRight :size="14" aria-hidden="true" />
-                </a>
-              </div>
-              <div class="vlog-template-copy">
-                <div class="vlog-template-heading">
-                  <h3>{{ template.title }}</h3>
-                  <span>{{ template.duration }} 秒</span>
-                </div>
-                <p>{{ template.description }}</p>
-                <button
-                  type="button"
-                  class="vlog-template-action"
-                  :aria-label="`做同款：${template.title}`"
-                  :aria-pressed="selectedVlogTemplate?.id === template.id"
-                  :disabled="!!submitting"
-                  @click="selectVlogTemplate(template)"
-                >
-                  <Check v-if="selectedVlogTemplate?.id === template.id" :size="15" aria-hidden="true" />
-                  {{ selectedVlogTemplate?.id === template.id ? "已选用" : "做同款" }}
-                  <ArrowRight v-if="selectedVlogTemplate?.id !== template.id" :size="15" aria-hidden="true" />
-                </button>
-              </div>
-            </article>
-          </div>
-        </section>
       </section>
 
-      <div v-else-if="activePanel === 'image' || activePanel === 'video'" :key="activePanel" :id="`${activePanel}-panel`" class="studio-workspace" role="tabpanel" :aria-labelledby="`${activePanel}-tab`">
+      <FashionStudio v-show="activePanel === 'fashion'" ref="fashionStudio" :studio="studio" />
+
+      <div v-if="activePanel === 'image' || activePanel === 'video'" :key="activePanel" :id="`${activePanel}-panel`" class="studio-workspace" role="tabpanel" :aria-labelledby="`${activePanel}-tab`">
         <section
           class="studio-controls"
         >
@@ -1260,7 +1426,7 @@ async function openHistory() {
             <button
               class="studio-history-preview"
               :aria-label="`查看作品：${item.prompt}`"
-              @click="selectRecord(item)"
+              @click="openVlogRecord(item)"
             >
               <span
                 v-if="item.kind === 'image' && item.media[0] && isPdf(item.media[0])"
@@ -1284,14 +1450,14 @@ async function openHistory() {
               >
             </button>
             <div class="studio-history-card-body">
-              <p>{{ item.prompt }}</p>
+              <p>{{ item.fashion ? `${item.fashion.productName || '未命名商品'} · ${item.fashion.target}` : item.prompt }}</p>
               <div>
                 <span>{{ formatDate(item.createdAt) }}</span
                 ><button
                   title="复用提示词"
                   aria-label="复用提示词"
                   :disabled="!!submitting"
-                  @click="selectCreativeMode(item.kind); reuse(item)"
+                  @click="openVlogRecord(item, true)"
                 >
                   <RotateCcw :size="14" />
                 </button>

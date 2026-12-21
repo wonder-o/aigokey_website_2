@@ -476,13 +476,14 @@ export async function submitGeneration(
   onPreview: (url: string) => void,
 ): Promise<Json> {
   const { model, prompt, reference } = options;
+  const references = options.referenceImages ?? (reference ? [reference] : []);
   if (model.protocol === "gemini") {
     const parts: Json[] = [{ text: prompt }];
-    if (reference) {
-      const dataUrl = await fileDataUrl(reference);
+    for (const image of references) {
+      const dataUrl = await fileDataUrl(image);
       parts.push({
         inline_data: {
-          mime_type: reference.type || "image/png",
+          mime_type: image.type || "image/png",
           data: dataUrl.slice(dataUrl.indexOf(",") + 1),
         },
       });
@@ -583,7 +584,7 @@ export async function submitGeneration(
     options.stream &&
     model.protocol === "image" &&
     (options.outputFormat || "png") === "png" &&
-    !reference;
+    !references.length;
   const fields: Json = {
     model: model.id,
     prompt,
@@ -606,18 +607,21 @@ export async function submitGeneration(
   }
 
   if (model.protocol === "grok-image") {
-    fields.model = grokImageModel(model.id, !!reference);
-    if (reference) {
-      const imageUrl = await uploadMedia(reference, "image", key, signal);
-      fields.images = [{ url: imageUrl, image_url: imageUrl }];
+    fields.model = grokImageModel(model.id, !!references.length);
+    if (references.length) {
+      fields.images = await Promise.all(references.map(async (image) => {
+        const imageUrl = await uploadMedia(image, "image", key, signal);
+        return { url: imageUrl, image_url: imageUrl };
+      }));
     }
-  } else if (reference) {
-    const dataUrl = await fileDataUrl(reference);
-    fields.images = [{ image_url: dataUrl }];
+  } else if (references.length) {
+    fields.images = await Promise.all(references.map(async (image) => ({
+      image_url: await fileDataUrl(image),
+    })));
   }
 
   const response = await request(
-    `/v1/images/${reference ? "edits" : "generations"}`,
+    `/v1/images/${references.length ? "edits" : "generations"}`,
     key,
     { method: "POST", body: JSON.stringify(fields), signal },
   );
