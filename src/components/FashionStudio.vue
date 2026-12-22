@@ -7,7 +7,7 @@ import { fashionSceneCategories } from "@/data/studio-fashion-scenes";
 import { createVlogCategories } from "@/data/studio-vlog-scenes";
 import { referenceImageError, type useStudio } from "@/composables/useStudio";
 import { videoReferenceLimit } from "@/lib/studio-api";
-import { FASHION_IMAGE_MODEL, fashionScenes, fashionSettings, vlogSettings, vlogStyles, type ClothingEffect } from "@/lib/studio-fashion";
+import { FASHION_IMAGE_MODEL, fashionImageRatios, fashionScenes, fashionSettings, vlogDurations, vlogModelId, vlogSettings, vlogStyles, type ClothingEffect, type VlogDuration } from "@/lib/studio-fashion";
 import type { StudioRecord } from "@/lib/studio-history";
 
 const props = defineProps<{
@@ -31,23 +31,24 @@ const categories = computed(() => video.value ? vlogCategories : fashionSceneCat
 const catalog = computed(() => categories.value.flatMap(category => category.scenes));
 const selectedCatalogScene = computed(() => catalog.value.find(scene => scene.id === choice.value.id));
 const scenePicker = ref<InstanceType<typeof FashionScenePicker>>();
+const selectedDuration = ref<VlogDuration>(10);
 const available = computed(() => video.value ? vlogModels.value : models.value);
 const model = computed(() => video.value
-  ? available.value.find(item => item.id === form.value.model) ?? available.value[0]
+  ? available.value.find(item => item.id === vlogModelId(selectedDuration.value))
   : available.value.find(item => item.id === FASHION_IMAGE_MODEL));
-const seconds = computed(() => {
-  const fixed = model.value?.protocol === "muse-video" && model.value.id.match(/-(20|30|40|50|60)s$/i);
-  return fixed ? Number(fixed[1]) : 6;
-});
+const seconds = computed(() => selectedDuration.value);
 const record = computed(() => selected.value?.[props.panel] ? selected.value : undefined);
 const generating = computed(() => record.value && (record.value.state === "submitting" || polling.has(record.value.id)));
 type UploadedPhoto = { file: File; url: string };
-const photos = ref<UploadedPhoto[]>([]);
+const photosByPanel = reactive({ vlog: [] as UploadedPhoto[], fashion: [] as UploadedPhoto[] });
+const photos = computed(() => photosByPanel[props.panel]);
 const photoError = ref("");
-const photoLimit = computed(() => video.value && model.value ? videoReferenceLimit(model.value) : undefined);
+const photoLimit = computed(() => video.value && model.value ? Math.max(0, videoReferenceLimit(model.value) - 1) : undefined);
 const photoLimitError = computed(() => photoLimit.value !== undefined && photos.value.length > photoLimit.value
-  ? `当前视频模型最多支持 ${photoLimit.value} 张照片，请移除多余照片后生成。` : "");
+  ? `当前视频模型最多支持 ${photoLimit.value} 张服装照片，另有 1 张场景模特参考图，请移除多余照片后生成。` : "");
 const supplementalPrompts = reactive({ vlog: "", fashion: "" });
+const fashionRatio = ref("2:3");
+const fashionRatioOption = computed(() => fashionImageRatios.find(item => item.id === fashionRatio.value) ?? fashionImageRatios[2]);
 const output = ref<HTMLElement>();
 const sampleError = ref(false);
 const showSampleVideo = computed(() => !!choice.value.video && !sampleError.value);
@@ -61,11 +62,14 @@ function removePhoto(index?: number) {
     if (photo) URL.revokeObjectURL(photo.url);
   } else {
     for (const photo of photos.value) URL.revokeObjectURL(photo.url);
-    photos.value = [];
+    photosByPanel[props.panel] = [];
   }
   photoError.value = "";
 }
-onBeforeUnmount(() => removePhoto());
+onBeforeUnmount(() => {
+  for (const panel of ["vlog", "fashion"] as const)
+    for (const photo of photosByPanel[panel]) URL.revokeObjectURL(photo.url);
+});
 
 function addPhoto(files?: FileList | null) {
   if (!files?.length || submitting.value) return;
@@ -112,10 +116,27 @@ function showOutput() {
 async function create() {
   if (submitting.value || generating.value || !photos.value.length || photoLimitError.value) return;
   if (!connected.value || !model.value) return openKeyDialog(kind.value);
+  let sceneModelReference: File | undefined;
+  if (video.value && choice.value.photo) {
+    try {
+      const response = await fetch(choice.value.photo);
+      if (response.ok) {
+        const blob = await response.blob();
+        if (blob.type.startsWith("image/")) {
+          const extension = blob.type.split("/")[1]?.replace("jpeg", "jpg") || "png";
+          sceneModelReference = new File([blob], `scene-model-${choice.value.id}.${extension}`, { type: blob.type });
+        }
+      }
+    } catch {
+      sceneModelReference = undefined;
+    }
+  }
   const settings = video.value
-    ? vlogSettings(choice.value, seconds.value, supplementalPrompts.vlog)
-    : fashionSettings(choice.value, supplementalPrompts.fashion);
-  void generate({ ...settings, modelId: model.value.id, referenceImages: photos.value.map(photo => photo.file) });
+    ? vlogSettings(choice.value, seconds.value, supplementalPrompts.vlog, !!sceneModelReference)
+    : fashionSettings(choice.value, supplementalPrompts.fashion, fashionRatio.value);
+  const references = photos.value.map(photo => photo.file);
+  if (sceneModelReference) references.unshift(sceneModelReference);
+  void generate({ ...settings, modelId: model.value.id, referenceImages: references });
   await nextTick();
   showOutput();
 }
@@ -124,7 +145,10 @@ function openRecord(item: StudioRecord, edit: boolean) {
   const options = [...effects.value, ...catalog.value];
   const effect = options.find(option => option.id === id || option.title === id);
   choices[props.panel] = effect ?? effects.value[0];
+  if (props.panel === "vlog" && vlogDurations.includes(item.settings.duration as VlogDuration))
+    selectedDuration.value = item.settings.duration as VlogDuration;
   supplementalPrompts[props.panel] = item[props.panel]?.supplementalPrompt ?? "";
+  if (props.panel === "fashion" && item.settings?.ratio) fashionRatio.value = item.settings.ratio;
   if (edit) {
     if (!generating.value) clearSelectedRecord(kind.value);
     props.studio.notice.value = (effect ? "已选中「" + effect.title + "」。" : "原效果已下线，已选用默认效果。") +
@@ -165,6 +189,7 @@ function saveCover() {
       <h2>{{ video ? "用一张或多张照片做穿搭视频" : "给衣服换个场景" }}</h2>
       <p class="look-intro">{{ video ? "选择拍法或场景，生成可直接发布的竖屏短片。" : "选一个场景，生成模特穿上这件衣服的效果图。" }}</p>
 
+      <div class="look-step look-upload-step">
       <h3><span>1</span>上传服装照片</h3>
       <div class="look-upload" @dragover.prevent @drop.prevent="addPhoto($event.dataTransfer?.files)">
         <label>
@@ -188,7 +213,9 @@ function saveCover() {
       </div>
       <p v-if="photoError" role="alert" class="studio-error">{{ photoError }}</p>
       <p v-if="photoLimitError" role="alert" class="studio-error">{{ photoLimitError }}</p>
+      </div>
 
+      <div class="look-step look-scene-step">
       <div class="look-choice-heading">
         <h3 id="look-choice"><span>2</span>{{ video ? "选择拍法或场景" : "选择场景" }}</h3>
         <button class="look-more-scenes" type="button" aria-haspopup="dialog" :disabled="!!submitting" @click="scenePicker?.open()">
@@ -205,8 +232,30 @@ function saveCover() {
         <Check :size="17" />
       </div>
       <p class="look-caption" aria-live="polite">{{ choice.caption }}</p>
-      <div class="look-supplement">
-        <h3><span>3</span><label :for="panel + '-supplement'">补充提示词<small>（可选）</small></label></h3>
+      </div>
+      <div v-if="video" class="look-step look-duration-control">
+        <h3 id="vlog-duration-label"><span>3</span>生成时长</h3>
+        <div class="look-duration-options" role="radiogroup" aria-labelledby="vlog-duration-label" :aria-disabled="!!submitting">
+          <button v-for="duration in vlogDurations" :key="duration" type="button" role="radio"
+            :aria-checked="duration === selectedDuration" :disabled="!!submitting"
+            @click="selectedDuration = duration">
+            {{ duration }}s
+          </button>
+        </div>
+      </div>
+      <div v-if="!video" class="look-step look-ratio-control">
+        <h3><span>3</span>图片比例</h3>
+        <div class="look-ratio-options" role="radiogroup" aria-label="图片比例">
+          <button v-for="item in fashionImageRatios" :key="item.id" type="button" role="radio"
+            :aria-checked="item.id === fashionRatio" :disabled="!!submitting" @click="fashionRatio = item.id">
+            <i :style="{ aspectRatio: item.id.replace(':', ' / ') }" aria-hidden="true" />
+            <strong>{{ item.id }}</strong><small>{{ item.label }}</small>
+          </button>
+        </div>
+        <p>2K · 生成尺寸 {{ fashionRatioOption.size }}，可按电商、社交媒体或横幅场景选择。</p>
+      </div>
+      <div class="look-step look-supplement">
+        <h3><span>4</span><label :for="panel + '-supplement'">补充提示词<small>（可选）</small></label></h3>
         <textarea :id="panel + '-supplement'" v-model="supplementalPrompts[panel]" rows="3" :disabled="!!submitting"
           :aria-describedby="panel + '-supplement-hint'"
           :placeholder="video ? '例如，镜头缓慢推近，用柔和的侧光突出面料纹理。' : '例如，希望模特扎低马尾，搭配白色运动鞋，画面更明亮。'" />
@@ -214,7 +263,7 @@ function saveCover() {
       </div>
       <div class="look-submit">
         <p v-if="connected && !model" class="studio-error" role="alert">
-          {{ video ? '当前 Key 没有可用的图生视频模型，请更换 Key。' : '当前 Key 无法使用 ' + FASHION_IMAGE_MODEL + '，请更换支持该模型的图片 Key。' }}
+          {{ video ? '当前 Key 没有可用的 ' + selectedDuration + ' 秒视频模型，请更换 Key。' : '当前 Key 无法使用 ' + FASHION_IMAGE_MODEL + '，请更换支持该模型的图片 Key。' }}
         </p>
         <p v-if="error && error !== record?.error" class="studio-error" role="alert"><CircleAlert :size="15" />{{ error }}</p>
         <button class="studio-generate" type="button" :disabled="!photos.length || !!submitting || generating || !!photoLimitError" @click="create">
@@ -222,7 +271,7 @@ function saveCover() {
           <Video v-else-if="video" :size="17" /><ImagePlus v-else :size="17" />
           {{ submitting ? "正在提交…" : generating ? "生成中…" : photos.length && (!connected || !model) ? (video ? "连接视频 Key" : "连接图片 Key") : video ? "生成展示视频" : "生成场景图" }}
         </button>
-        <p>{{ video ? seconds + ' 秒 · 9:16 竖屏' : '单张竖版图片' }}{{ connected && model ? ' · ' + model.label : '' }} · 按实际生成计费</p>
+        <p>{{ video ? seconds + ' 秒 · 9:16 竖屏' : '单张竖版图片' }}{{ !video && connected && model ? ' · ' + model.label : '' }} · 按实际生成计费</p>
       </div>
     </div>
 

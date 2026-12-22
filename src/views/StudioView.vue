@@ -20,7 +20,6 @@ import {
   Check,
   CircleAlert,
   ArrowRight,
-  ShieldCheck,
   Pause,
 } from "@lucide/vue";
 import { useStudio } from "@/composables/useStudio";
@@ -359,15 +358,7 @@ async function openHistory() {
       ><MessageCircle :size="18" aria-hidden="true" /></button>
     </header>
 
-    <main class="studio-main">
-      <section v-if="activePanel === 'image' || activePanel === 'video'" class="studio-welcome">
-        <div>
-          <span class="studio-welcome-eyebrow">AIGOKEY STUDIO / VISUAL CREATION</span>
-          <h2>让灵感，成为你的下一件作品</h2>
-          <p>写下画面、镜头或风格，马上开始创作。</p>
-        </div>
-        <div class="studio-welcome-note"><ShieldCheck :size="15" /> 图片与视频使用独立 Key 计费</div>
-      </section>
+    <main class="studio-main" :class="{ 'studio-main-creative': activePanel === 'image' || activePanel === 'video' }">
 
       <div v-if="storageWarning" class="studio-banner" role="status">
         <CircleAlert :size="16" /> {{ storageWarning }}

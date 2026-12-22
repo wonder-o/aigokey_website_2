@@ -72,7 +72,11 @@
                   <p>{{ step.prompt }}</p>
                   <button type="button" :aria-label="`${page.copy} · ${step.title}`" @click="copyRequest(step.prompt, `step-${index}`)"><Check v-if="copied === `step-${index}`" :size="15" aria-hidden="true" /><Copy v-else :size="15" aria-hidden="true" />{{ copied === `step-${index}` ? page.copied : page.copy }}</button>
                 </div>
-                <a v-else class="inline-link" :href="loginUrl" target="_top">{{ page.setup.keyAction }}<ArrowUpRight :size="15" aria-hidden="true" /></a>
+                <div v-if="index === 0" class="download-block">
+                  <p>{{ page.setup.downloadBefore }} <a :href="page.setup.downloadHref" download>{{ page.setup.downloadLabel }}</a>{{ page.setup.downloadAfter }}</p>
+                  <p class="download-instruction">{{ page.setup.downloadInstall }}</p>
+                </div>
+                <a v-if="!step.prompt && index !== 0" class="inline-link" :href="loginUrl" target="_top">{{ page.setup.keyAction }}<ArrowUpRight :size="15" aria-hidden="true" /></a>
               </div>
             </li>
           </ol>
@@ -255,6 +259,10 @@ useHead(() => ({
 .request-block p { margin: 0; color: #253f56; font-size: 14px; line-height: 1.85; overflow-wrap: anywhere; }
 .request-block button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 36px; margin-top: 10px; padding: 6px 10px; border: 1px solid #d0dfea; border-radius: 4px; background: #f1f7fc; color: #36556e; font-size: 12px; font-weight: 700; }
 .request-block button:hover { background: #e2edf7; }
+.download-block { margin-top: 16px; padding: 14px 16px; border-left: 2px solid #5a9ee8; background: #f7fbff; }
+.download-block p { margin: 0; color: var(--video-muted); font-size: 14px; line-height: 1.8; }
+.download-block a { color: #245ca1; font-weight: 750; text-decoration: underline; text-underline-offset: 3px; }
+.download-block .download-instruction { margin-top: 7px; color: #253f56; font-weight: 650; }
 .video-page .setup-note { grid-column: 1 / -1; display: flex; gap: 10px; align-items: flex-start; padding-top: 5px; color: var(--video-muted); font-size: 13px; line-height: 1.8; }
 .setup-note svg { margin-top: 3px; }
 .model-options { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 32px; }

@@ -76,7 +76,7 @@ test("Vlog catalog preserves categories, shot directions and reusable scene IDs"
     for (const scene of category.scenes) {
       assert.equal(scene.category, category.id);
       assert.ok(scene.caption?.length > 5, scene.id);
-      const settings = fashion.vlogSettings(scene, 6, "保留刺绣细节。");
+      const settings = fashion.vlogSettings(scene, 10, "保留刺绣细节。");
       assert.equal(settings.vlog.templateId, scene.id);
       assert.equal(settings.vlog.title, category.label + " · " + scene.title);
       assert.equal(settings.kind, "video");
@@ -123,6 +123,21 @@ test("Clothing presets use local instructions and one image per scene", () => {
   assert.ok(prompts.size >= 2);
 });
 
+test("Fashion image ratios map to generation sizes and preserve the selected ratio", () => {
+  assert.deepEqual(fashion.fashionImageRatios.map(item => item.id), ["1:1", "4:5", "2:3", "3:4", "3:2", "5:4", "16:9", "9:16"]);
+  const scene = fashion.fashionScenes[0];
+  for (const item of fashion.fashionImageRatios) {
+    const settings = fashion.fashionSettings(scene, "", item.id);
+    assert.equal(settings.ratio, item.id);
+    assert.equal(settings.size, item.size);
+    assert.equal(settings.quality, "high");
+    assert.match(settings.prompt, new RegExp(`${item.id.replace(":", "\\:")} 比例`));
+  }
+  const fallback = fashion.fashionSettings(scene, "", "unsupported");
+  assert.equal(fallback.ratio, "2:3");
+  assert.equal(fallback.size, "1365x2048");
+});
+
 test("Fashion supplemental prompts are optional and preserve the original presets when blank", () => {
   for (const scene of fashion.fashionScenes) {
     const original = fashion.fashionSettings(scene);
@@ -137,10 +152,16 @@ test("Fashion supplemental prompts are optional and preserve the original preset
 });
 
 test("Vlog presets create vertical video and do not reuse generic audio, video or example URLs", () => {
+  const expectedModels = ["muse-video", "muse-video-20s", "muse-video-30s", "muse-video-40s", "muse-video-50s", "muse-video-60s"];
+  for (const [index, duration] of fashion.vlogDurations.entries()) {
+    assert.equal(fashion.vlogModelId(duration), expectedModels[index]);
+  }
+  assert.throws(() => fashion.vlogModelId(15), RangeError);
   for (const style of fashion.vlogStyles) {
-    const settings = fashion.vlogSettings(style, 6);
+    const settings = fashion.vlogSettings(style, 10);
     assert.equal(settings.kind, "video");
-    assert.equal(settings.duration, 6);
+    assert.equal(settings.duration, 10);
+    assert.equal(settings.modelId, "muse-video");
     assert.equal(settings.ratio, "9:16");
     assert.equal(settings.vlog.templateId, style.id);
     assert.equal(settings.audioReference, undefined);
@@ -151,16 +172,35 @@ test("Vlog presets create vertical video and do not reuse generic audio, video o
   }
 });
 
+test("Vlog settings can explicitly assign the selected scene model reference to the first image", () => {
+  const style = fashion.vlogStyles[0];
+  const defaultSettings = fashion.vlogSettings(style, 10);
+  const sceneReferenceSettings = fashion.vlogSettings(style, 10, "", true);
+  assert.doesNotMatch(defaultSettings.prompt, /第一张参考图中的模特/);
+  assert.match(sceneReferenceSettings.prompt, /第一张参考图中的模特/);
+  assert.match(sceneReferenceSettings.prompt, /后续参考图用于识别/);
+  assert.equal(sceneReferenceSettings.vlog.templateId, style.id);
+});
+
+test("Vlog duration settings choose their exact Muse model while preserving the selected duration", () => {
+  for (const duration of fashion.vlogDurations) {
+    const settings = fashion.vlogSettings(fashion.vlogStyles[0], duration);
+    assert.equal(settings.modelId, fashion.vlogModelId(duration));
+    assert.equal(settings.duration, duration);
+    assert.match(settings.prompt, new RegExp(duration + " 秒"));
+  }
+});
+
 test("Vlog supplements are optional and saved separately from the preset for reuse", () => {
   for (const style of fashion.vlogStyles) {
-    const original = fashion.vlogSettings(style, 6);
+    const original = fashion.vlogSettings(style, 10);
     assert.equal(original.vlog.supplementalPrompt, undefined);
     assert.doesNotMatch(original.prompt, /用户补充要求/);
     for (const blank of ["", "  \n\t "])
-      assert.deepEqual(fashion.vlogSettings(style, 6, blank), original);
+      assert.deepEqual(fashion.vlogSettings(style, 10, blank), original);
 
     const supplement = "镜头缓慢推近。\n突出面料纹理。";
-    assert.deepEqual(fashion.vlogSettings(style, 6, " " + supplement + "\n"), {
+    assert.deepEqual(fashion.vlogSettings(style, 10, " " + supplement + "\n"), {
       ...original,
       vlog: { ...original.vlog, supplementalPrompt: supplement },
       prompt: original.prompt + "\n\n用户补充要求\n" + supplement,
@@ -389,7 +429,8 @@ for (const count of [1, 3]) test(`Fashion scenes submit gpt-image-2.6-sunburst w
     assert.equal(body.prompt, settings.prompt);
     assert.deepEqual(body.images.map(image => image.image_url), referenceImages.map((_, index) =>
       "data:image/png;base64," + Buffer.from(`photo-${index}`).toString("base64")));
-    assert.equal(body.size, "1024x1536");
+    assert.equal(body.size, "1365x2048");
+    assert.equal(body.quality, "high");
     return json({ data: [{ url: "https://example.com/fashion.png" }] });
   });
   await api.submitGeneration({

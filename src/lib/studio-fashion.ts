@@ -1,5 +1,25 @@
 export const FASHION_IMAGE_MODEL = "gpt-image-2.6-sunburst";
 
+export const fashionImageRatios = [
+  { id: "1:1", label: "方形", size: "2048x2048" },
+  { id: "4:5", label: "社交竖图", size: "1638x2048" },
+  { id: "2:3", label: "竖版", size: "1365x2048" },
+  { id: "3:4", label: "人像竖图", size: "1536x2048" },
+  { id: "3:2", label: "横版", size: "2048x1365" },
+  { id: "5:4", label: "横向人像", size: "2048x1638" },
+  { id: "16:9", label: "宽屏", size: "2048x1152" },
+  { id: "9:16", label: "手机全屏", size: "1152x2048" },
+] as const;
+
+export const vlogDurations = [10, 20, 30, 40, 50, 60] as const;
+export type VlogDuration = typeof vlogDurations[number];
+
+export function vlogModelId(duration: number) {
+  if (!vlogDurations.includes(duration as VlogDuration))
+    throw new RangeError("服装 Vlog 时长仅支持 10、20、30、40、50 或 60 秒。");
+  return duration === 10 ? "muse-video" : `muse-video-${duration}s`;
+}
+
 export interface ClothingEffect {
   id: string;
   title: string;
@@ -74,27 +94,32 @@ function promptSupplement(input: string) {
   };
 }
 
-export function vlogSettings(style: ClothingEffect, duration: number, supplementalPrompt = "") {
+export function vlogSettings(style: ClothingEffect, duration: number, supplementalPrompt = "", sceneModelReference = false) {
   const supplement = promptSupplement(supplementalPrompt);
+  const modelReferenceInstruction = sceneModelReference
+    ? "第一张参考图中的模特是本次视频的模特参考，请保持其脸部、发型、体态与气质一致。后续参考图用于识别和保持用户服装的款式、颜色与细节。"
+    : "使用自然一致的成年模特展示用户服装。";
   return {
     kind: "video" as const,
+    modelId: vlogModelId(duration),
     vlog: { templateId: style.id, title: style.categoryLabel ? style.categoryLabel + " · " + style.title : style.title, ...supplement.metadata },
-    prompt: "制作一条可直接发布的 " + duration + " 秒 9:16 竖屏服装展示短片。" + garment + style.direction +
+    prompt: "制作一条可直接发布的 " + duration + " 秒 9:16 竖屏服装展示短片。" + modelReferenceInstruction + garment + style.direction +
       "镜头连贯稳定，服装前后一致，动作自然，首尾画面清晰，无黑场。" + supplement.suffix,
     duration, ratio: "9:16", resolution: "720p",
     sourceVideoUrl: "", cameraMotion: "", audioReference: undefined,
   };
 }
 
-export function fashionSettings(scene: ClothingEffect, supplementalPrompt = "") {
+export function fashionSettings(scene: ClothingEffect, supplementalPrompt = "", ratio = "2:3") {
   const supplement = promptSupplement(supplementalPrompt);
+  const selectedRatio = fashionImageRatios.find(item => item.id === ratio) ?? fashionImageRatios[2];
   return {
     kind: "image" as const,
     modelId: FASHION_IMAGE_MODEL,
     fashion: { target: scene.categoryLabel ? scene.categoryLabel + " · " + scene.title : scene.title, scene: scene.id, ...supplement.metadata },
-    prompt: "生成一张竖版写实服装穿搭照片，模特穿着参考图中的服装。" + garment + scene.direction +
+    prompt: "生成一张 " + selectedRatio.id + " 比例的写实服装穿搭照片，模特穿着参考图中的服装。" + garment + scene.direction +
       "单一场景，搭配简洁，构图以服装为主，不拼图。" + supplement.suffix,
-    ratio: "2:3", size: "1024x1536", quality: "auto", count: 1,
+    ratio: selectedRatio.id, size: selectedRatio.size, quality: "high", count: 1,
     stream: false, outputFormat: "png", geminiOutput: "image" as const,
   };
 }
