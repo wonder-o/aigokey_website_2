@@ -197,350 +197,6 @@
   color: #e1e7ff;
   box-shadow: inset 0 0 0 1px #7b92ff0a;
 }
-.studio-tabs .studio-vlog-tab {
-  color: #aeb8ca;
-  border-left: 1px solid #303847;
-  border-radius: 0 7px 7px 0;
-}
-.studio-tabs .studio-vlog-tab.active {
-  color: #d8efe9;
-  background: #1c302e;
-  border-color: #3a625b;
-}
-@media (min-width: 1001px) {
-  .vlog-settings .studio-field > span:first-child,
-  .vlog-settings .vlog-upload strong { font-size: 13px; }
-  .vlog-settings .vlog-photo-limit { font-size: 12px; }
-  .vlog-settings .studio-field select { height: 42px; font-size: 14px; }
-}
-.vlog-grid {
-  display: grid;
-  grid-template-columns: minmax(264px, 1.1fr) minmax(290px, 1.18fr) minmax(0, 1fr);
-  gap: 12px;
-}
-.vlog-card {
-  min-width: 0;
-  padding: 19px;
-  border: 1px solid #252e38;
-  border-radius: 13px;
-  background: linear-gradient(160deg, #121a20, #10151e 70%);
-}
-.vlog-card-heading {
-  margin-bottom: 18px;
-}
-.vlog-card-heading h2 { color: #303138; font-size: 15px; font-weight: 650; }
-.vlog-templates {
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-}
-.vlog-gallery-heading {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-.vlog-match-count { margin-right: auto; color: #777982; font-size: 11px; }
-.vlog-gallery-heading .vlog-search-toggle {
-  width: 28px;
-  height: 28px;
-  border-radius: 6px;
-  color: #666870;
-}
-.vlog-gallery-heading .vlog-search-toggle:is(:hover, [aria-expanded="true"]) { color: #bc503a; background: #fff3ef; }
-.vlog-dropdown { position: relative; display: inline-flex; align-items: center; }
-.vlog-dropdown select {
-  appearance: none;
-  padding: 0 20px 0 4px;
-  height: 30px;
-  border-radius: 6px;
-  background: transparent;
-  color: #51525a;
-  font-size: 12px;
-  cursor: pointer;
-}
-.vlog-dropdown svg { position: absolute; right: 3px; pointer-events: none; }
-.vlog-filters {
-  display: grid;
-  gap: 10px;
-  margin-bottom: 14px;
-  font-size: 12px;
-  color: #51525a;
-}
-.vlog-search {
-  width: 100%;
-  min-width: 0;
-  padding: 7px 10px;
-  border: 1px solid #dedee2;
-  border-radius: 7px;
-}
-.vlog-audiences {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  padding: 3px;
-  border-radius: 8px;
-  background: #f4f4f6;
-}
-.vlog-audiences button { min-height: 28px; border-radius: 6px; }
-.vlog-audiences button[aria-pressed="true"] {
-  background: #fff;
-  color: #292a30;
-  font-weight: 600;
-  box-shadow: 0 1px 4px #2727331a;
-}
-.vlog-categories, .vlog-filter-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
-.vlog-categories > span { margin-right: 3px; color: #7b7c84; }
-.vlog-categories button { min-height: 26px; padding: 0 7px; border-radius: 6px; }
-.vlog-categories button:hover, .vlog-audiences button:hover { background: #f7f7f9; }
-.vlog-categories button[aria-pressed="true"],
-.vlog-filter-tools .vlog-saved-filter[aria-pressed="true"],
-.vlog-style-filter.active, .vlog-style-filter.active select {
-  color: #ad412c;
-  background-color: #fff0ec;
-  font-weight: 550;
-}
-.vlog-style-filter svg:first-child { left: 8px; }
-.vlog-style-filter svg:last-child { right: 6px; }
-.vlog-style-filter select, .vlog-filter-tools .vlog-saved-filter {
-  border: 1px solid #e4e4e9;
-  border-radius: 6px;
-  padding: 0 22px 0 26px;
-}
-.vlog-filter-tools .vlog-saved-filter { min-height: 30px; padding: 0 8px; gap: 5px; }
-.vlog-filter-tools .vlog-reset { margin-left: auto; min-height: 30px; gap: 4px; }
-.vlog-filter-tools .vlog-reset:not(:disabled):hover { color: #ad412c; }
-.vlog-gallery-empty {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 36px 12px;
-  gap: 7px;
-  text-align: center;
-  background: #f8f8f9;
-  border-radius: 8px;
-  color: #787982;
-  font-size: 12px;
-}
-.vlog-gallery-empty strong { color: #45464e; font-size: 14px; }
-.vlog-gallery-empty button { padding: 6px; color: #ad412c; }
-.vlog-badge, .vlog-template-preview .vlog-favorite {
-  position: absolute;
-  top: 7px;
-  color: #fff;
-  background: #25252b9c;
-}
-.vlog-badge { left: 7px; padding: 2px 6px; border-radius: 5px; font-size: 10px; pointer-events: none; }
-.vlog-template-preview .vlog-favorite { right: 7px; width: 28px; height: 28px; border-radius: 50%; }
-.vlog-template-preview .vlog-favorite[aria-pressed="true"],
-.vlog-template-preview .vlog-favorite:not(:disabled):hover { background: #fff; color: #da513c; }
-.vlog-template-preview .vlog-favorite:focus-visible { outline-offset: 1px; }
-#vlog-templates-title, #vlog-settings-title { scroll-margin-top: 72px; }
-.vlog-reference {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 8px 12px;
-  padding: 9px 11px;
-  border: 1px solid #e8e8eb;
-  border-radius: 8px;
-  font-size: 12px;
-}
-.vlog-reference summary { color: #303138; cursor: pointer; }
-.vlog-reference video { display: block; width: auto; max-width: 100%; max-height: 260px; margin-top: 8px; }
-.studio-page .vlog-reference button, .studio-page .vlog-reference-link { color: #a63f2e; font-size: 12px; }
-.studio-page .vlog-reference button:hover:not(:disabled), .studio-page .vlog-reference-link:hover { color: #8a3428; }
-.vlog-reference-link { align-self: flex-start; }
-.vlog-upload {
-  position: relative;
-  min-height: 116px;
-  border: 1px dashed #3a494b;
-  border-radius: 10px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  color: #8ab3a8;
-  background: radial-gradient(ellipse at 50% 100%, #192b2a, #111820 75%);
-  cursor: pointer;
-  text-align: center;
-}
-.vlog-upload:focus-within { outline: 2px solid var(--s-blue); outline-offset: 3px; }
-.vlog-upload strong { color: #cbd8d3; font-size: 11px; font-weight: 500; }
-.vlog-upload input { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; }
-.vlog-photo-label { flex-wrap: wrap; gap: 4px 8px; }
-.vlog-photo-label small, .vlog-photo-limit { color: #64656d; font-size: 11px; }
-.vlog-photo-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
-  gap: 8px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.vlog-photo-preview { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 8px; background: #eef1f4; }
-.vlog-photo-preview img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.vlog-photo-preview > button { position: absolute; top: 4px; right: 4px; padding: 4px; border-radius: 5px; color: #fff; background: #28282de0; }
-.vlog-photo-preview > button:focus-visible { outline-offset: 1px; }
-.vlog-model-photo-selected { width: 96px; }
-.vlog-template-list {
-  display: grid;
-  grid-auto-rows: max-content;
-  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
-  align-content: start;
-  gap: 10px;
-  flex: 1 1 0;
-  overflow-y: auto;
-  scrollbar-width: thin;
-}
-.vlog-template {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  overflow: hidden;
-  border: 1px solid #e8e8eb;
-  border-radius: 9px;
-  background: #fff;
-}
-.vlog-template.selected { border-color: #dc7967; }
-.vlog-template-preview {
-  display: grid;
-  place-items: center;
-  position: relative;
-  background: #f3f3f5;
-}
-.vlog-template-preview video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; }
-.studio-page .vlog-template-preview a { color: #303138; font-size: 12px; }
-.vlog-template-copy {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 5px;
-  padding: 9px;
-}
-.vlog-template-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 4px; }
-.vlog-template-heading h3 { margin: 0; color: #303138; font-size: 13px; font-weight: 650; }
-.vlog-template-heading > span { color: #64656d; font-size: 11px; white-space: nowrap; }
-.vlog-template-copy p { color: #64656d; font-size: 12px; line-height: 1.55; }
-.studio-page .vlog-template-action {
-  min-height: 32px;
-  margin-top: auto;
-  padding: 0 9px;
-  border: 1px solid #f1d5cf;
-  border-radius: 6px;
-  background: #fff3f0;
-  color: #a63f2e;
-  font-size: 12px;
-  font-weight: 600;
-}
-.studio-page .vlog-template-action:hover:not(:disabled),
-.studio-page .vlog-template-action[aria-pressed="true"] { background: #fce3dc; color: #8a3428; }
-.vlog-settings .studio-field { margin-bottom: 12px; }
-.vlog-settings .vlog-prompt textarea { min-height: 112px; font-size: 14px; }
-.vlog-generate { margin-top: 2px; }
-.vlog-output { display: flex; flex-direction: column; }
-.vlog-output-result { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
-.vlog-output-result > video { display: block; width: auto; max-width: 100%; max-height: 560px; margin: auto; border-radius: 8px; }
-.vlog-output-status {
-  display: grid;
-  flex: 1;
-  min-height: 140px;
-  place-content: center;
-  justify-items: center;
-  gap: 8px;
-  padding: 28px 16px;
-  border-radius: 8px;
-  background: #f6f6f7;
-  color: #51525a;
-  text-align: center;
-  font-size: 13px;
-}
-.vlog-output-status svg { color: #a63f2e; }
-.vlog-card-heading p { margin-top: 4px; color: #777982; font-size: 12px; }
-.vlog-choices { display: flex; gap: 5px; margin-bottom: 12px; }
-.vlog-choices > button {
-  flex: 1;
-  min-height: 34px;
-  padding: 5px 4px;
-  border: 1px solid #e4e4e9;
-  border-radius: 7px;
-  background: #fff;
-  color: #64656d;
-  font-size: 12px;
-}
-.studio-page .vlog-choices > button:not(:disabled):hover,
-.studio-page .vlog-choices > button[aria-pressed="true"] { color: #ad412c; border-color: #f1d5cf; background: #fff3ef; }
-.vlog-settings .vlog-choices { margin-bottom: 0; }
-.vlog-options { margin-bottom: 14px; border: 1px solid #e8e8eb; border-radius: 8px; }
-.vlog-options > summary { padding: 10px; color: #51525a; cursor: pointer; font-size: 12px; }
-.vlog-options > summary > span { margin-left: 6px; color: #85868e; font-size: 11px; }
-.vlog-options[open] { padding: 0 10px 10px; }
-.vlog-options[open] > summary { margin-inline: -10px; }
-.vlog-options .studio-field:last-child { margin-bottom: 0; }
-.vlog-model-options .vlog-upload { min-height: 80px; }
-.vlog-plan { color: #777982; font-size: 12px; }
-.vlog-plan > summary { cursor: pointer; }
-.vlog-plan > p { margin-top: 8px; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.7; }
-.vlog-settings .vlog-photo-preview > select {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 24px;
-  padding: 0 4px;
-  border: 0;
-  border-radius: 0;
-  color: #3f4046;
-  background: #ffffffed;
-  font-size: 11px;
-}
-.vlog-publication { margin-top: 18px; padding-top: 16px; border-top: 1px solid #e8e8eb; }
-.vlog-publication .vlog-card-heading { margin-bottom: 12px; }
-.vlog-publication .studio-field { margin-bottom: 12px; }
-.vlog-publication textarea { resize: vertical; min-height: 130px; }
-.vlog-publication-actions { display: flex; flex-wrap: wrap; gap: 6px; }
-.vlog-feedback { margin-top: 8px !important; color: #777982; font-size: 11px; line-height: 1.6; overflow-wrap: anywhere; }
-.vlog-output > .vlog-output-status { flex: 0 0 auto; min-height: 180px; }
-.vlog-settings input, .vlog-publication input { width: 100%; min-width: 0; }
-.vlog-ai-assistant { margin: 16px 0; padding: 12px; border: 1px solid #f0d8d2; border-radius: 9px; background: #fff9f7; }
-.vlog-ai-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
-.vlog-ai-heading h3 { color: #4a302d; font-size: 13px; font-weight: 650; }
-.vlog-ai-heading p { margin-top: 3px; color: #8a6d68; font-size: 11px; }
-.vlog-ai-platform { display: inline-flex; align-items: center; gap: 5px; color: #8a6d68; font-size: 11px; white-space: nowrap; }
-.vlog-ai-platform select { height: 30px; padding: 0 22px 0 7px; border: 1px solid #efd8d2; border-radius: 6px; background: #fff; color: #5b4541; font-size: 11px; }
-.vlog-ai-button { width: 100%; min-height: 34px; margin-top: 10px; border: 1px solid #e8b9ae; border-radius: 7px; background: #fff; color: #a64838; font-size: 12px; }
-.studio-page .vlog-ai-button:not(:disabled):hover { background: #fff0ec; color: #8d3528; }
-.vlog-ai-result { margin-top: 10px; padding: 10px; border-radius: 7px; background: #fff; color: #5d4c49; font-size: 12px; }
-.vlog-ai-result > strong { color: #4a302d; }
-.vlog-ai-result ol { display: grid; gap: 8px; margin: 9px 0; padding-left: 18px; }
-.vlog-ai-result li > span { color: #9e4f41; font-size: 11px; font-weight: 600; }
-.vlog-ai-result li p { margin-top: 2px; color: #675754; line-height: 1.6; }
-.vlog-ai-copy-preview { display: grid; gap: 3px; margin-top: 10px; padding: 8px; border-radius: 6px; background: #fff8f6; }
-.vlog-ai-copy-preview small { color: #a87970; font-size: 10px; }
-.vlog-ai-copy-preview p { margin-bottom: 4px; white-space: pre-wrap; line-height: 1.5; }
-.vlog-ai-actions { display: flex; gap: 6px; margin-top: 10px; }
-.vlog-ai-actions .studio-secondary { flex: 1; min-height: 30px; font-size: 11px; }
-.vlog-ai-feedback { margin-top: 7px; color: #8a6d68; font-size: 11px; line-height: 1.5; }
-.vlog-agent-actions { margin: 10px 0; }
-.vlog-agent-actions .vlog-ai-button { margin-top: 0; }
-.vlog-agent-summary { margin: 8px 0 12px; padding: 9px; border: 1px solid #d6e8e2; border-radius: 8px; background: #f7fcfa; color: #48665d; font-size: 12px; line-height: 1.6; }
-.vlog-agent-summary strong { color: #315a4d; }
-.vlog-shop-context .studio-field { margin-bottom: 10px; }
-.vlog-shop-context .studio-secondary { min-height: 30px; font-size: 11px; }
-.studio-llm-key { margin: 16px 0; padding: 12px; border: 1px solid #f0d8d2; border-radius: 8px; background: #fff9f7; }
-.studio-llm-key > .studio-field { margin-bottom: 8px; }
-.studio-llm-key input { width: 100%; }
-.studio-llm-key .studio-key-options { margin-bottom: 8px; }
-.studio-llm-key .studio-error { margin-top: 8px; }
-.vlog-ai-key-help { margin-top: 6px; color: #8a6d68; font-size: 11px; line-height: 1.5; }
-.vlog-llm-connect { min-height: 32px; font-size: 11px; }
-@media (max-width: 1000px) and (min-width: 761px) {
-  .vlog-settings { grid-column: 1; grid-row: 2; }
-  .vlog-output { grid-column: 2; grid-row: 2; }
-}
 .studio-tabs button:hover {
   background: #1b2130;
 }
@@ -1487,30 +1143,7 @@
     min-height: 582px;
   }
 }
-@media (max-width: 1280px) {
-  .vlog-grid { gap: 10px; }
-  .vlog-card { padding: 14px; }
-}
-@media (min-width: 1001px) and (max-width: 1220px) {
-  .vlog-categories { gap: 2px; }
-  .vlog-categories button { padding-inline: 4px; }
-  .vlog-template-list { grid-template-columns: minmax(0, 1fr); }
-  .vlog-template { flex-direction: row; }
-  .vlog-template-preview { flex: 0 0 126px; }
-  .vlog-template-heading { flex-direction: column; }
-  .vlog-output-status { padding-inline: 6px; }
-}
 @media (max-width: 1000px) {
-  .vlog-grid { grid-template-columns: minmax(280px, 1fr) minmax(0, 1fr); }
-  .vlog-templates { grid-column: 1 / -1; }
-  .vlog-template-list {
-    flex: none;
-    grid-template-columns: none;
-    grid-auto-flow: column;
-    grid-auto-columns: 146px;
-    overflow-x: auto;
-    padding-bottom: 6px;
-  }
   .studio-header {
     padding: 0 24px;
     gap: 15px;
@@ -1606,10 +1239,6 @@
     font-size: 12px;
     padding: 6px 13px;
   }
-  .studio-tabs .studio-vlog-tab { padding: 6px 10px; font-size: 10px; }
-  #vlog-templates-title, #vlog-settings-title { scroll-margin-top: 124px; }
-  .vlog-grid { grid-template-columns: 1fr; gap: 11px; }
-  .vlog-card { padding: 16px; }
   .studio-toolbar { gap: 6px; }
   .studio-workspace {
     grid-template-columns: 1fr;
@@ -1731,13 +1360,8 @@
 .studio-status-dot { background: #43a48e; box-shadow: 0 0 6px #43a48e38; }
 .studio-tabs button { color: #65737d; border-color: #e0e6e9; }
 .studio-tabs button.active { color: #24473e; background: #eaf4f1; border-color: #a9cec1; box-shadow: none; }
-.studio-tabs .studio-vlog-tab { color: #536c64; border-color: #dbe5e1; }
-.studio-tabs .studio-vlog-tab.active { color: #24473e; background: #eaf4f1; border-color: #a9cec1; }
 .studio-tabs button:hover { color: #29483f; background: #f0f5f3; }
 .studio-toolbar-note { color: #819098; }
-.vlog-card { border-color: #e3e9e9; background: #fff; box-shadow: 0 6px 22px #223c3c08; }
-.vlog-upload { border-color: #cbdad6; color: #568d7e; background: #f6faf8; }
-.vlog-upload strong { color: #43565a; }
 .studio-controls { border-color: #e3e8eb; background: #fff; box-shadow: 0 8px 28px #26394208; }
 .studio-panel-heading h2 { color: #334149; }
 .studio-panel-heading > span { color: #87939a; }
@@ -1916,13 +1540,6 @@
   color: #168cff;
   box-shadow: 0 1px 3px #2634441a;
 }
-.studio-page .studio-tabs .studio-vlog-tab { border-left: 0; border-radius: 6px; }
-.studio-page .studio-tabs .studio-vlog-tab.active,
-.studio-page .studio-tabs .studio-vlog-tab.active:hover {
-  border-color: #fff;
-  background: #fff;
-  color: #168cff;
-}
 .studio-toolbar-note { color: #7e8791; font-size: 11px; }
 .studio-toolbar-note svg { color: #8896a6; }
 
@@ -2091,9 +1708,6 @@
 .studio-danger { border-color: #d44b48; border-radius: 7px; background: #d44b48; color: #fff; }
 .studio-page .studio-danger:hover { background: #bd3f3c; color: #fff; }
 
-.vlog-card { border-color: #d9e0e8; border-radius: 10px; background: #fff; box-shadow: 0 2px 6px #27354810; }
-.vlog-upload { border-color: #cdd8e4; border-radius: 8px; background: #f8fbfe; color: #168cff; }
-.vlog-upload strong { color: #4c5763; }
 
 @media (min-width: 1500px) {
   .studio-page .studio-main { padding-right: 40px; padding-left: 40px; }
@@ -2117,8 +1731,6 @@
   .studio-controls { padding: 16px; }
   .studio-canvas { min-height: 420px; }
   .studio-empty { min-height: 350px; }
-  .vlog-grid { grid-template-columns: minmax(0, 1fr); gap: 11px; }
-  .vlog-card { padding: 16px; }
   .studio-history-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
   .studio-history-preview { height: 120px; }
 }

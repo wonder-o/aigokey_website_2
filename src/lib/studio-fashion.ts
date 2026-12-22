@@ -1,141 +1,100 @@
-export const fashionTargets = ["模特展示", "多色图", "场景图", "商品白底"] as const;
-export const fashionModelStyles = ["自然棚拍", "城市街拍", "极简电商", "复古杂志"] as const;
-export const fashionScenes = ["简洁棚拍", "城市街角", "咖啡店", "自然户外"] as const;
-export const fashionModelAppearances = ["亚洲人", "中东人", "欧洲人", "非洲人", "拉丁美洲人"] as const;
-export const fashionModelMarkets = ["中国大陆市场", "东亚与东南亚市场", "中东市场", "欧洲市场", "北美市场", "拉丁美洲市场", "全球市场"] as const;
-export const fashionPackagePurposes = [
-  { id: "video", label: "短视频素材" },
-  { id: "listing", label: "电商上新" },
-  { id: "test", label: "快速测款" },
-  { id: "wholesale", label: "批发看款" },
-  { id: "social", label: "社媒穿搭" },
-] as const;
-export type FashionPackagePurpose = typeof fashionPackagePurposes[number]["id"];
-export type FashionVideoAsset = "开场参考" | "动作参考" | "细节参考" | "封面";
+export const FASHION_IMAGE_MODEL = "gpt-image-2.6-sunburst";
 
-export interface FashionVideoPlan {
-  duration: number;
-  ratio: "9:16" | "16:9" | "1:1";
-  shots: { title: string; direction: string }[];
-  publication?: { title: string; caption: string; cover: string };
-}
-
-export interface FashionAnalysis {
-  summary: string;
-  attributes: { name: string; value: string; source: "visible" | "uncertain"; photoIndexes: number[] }[];
-  photoRoles: { photoIndex: number; role: string }[];
-  issues: string[];
-}
-
-export interface FashionShot {
+export interface ClothingEffect {
   id: string;
   title: string;
-  target: typeof fashionTargets[number];
-  description: string;
-  prompt: string;
-  ratio: "1:1" | "2:3" | "3:2" | "9:16" | "16:9";
-  referenceIndexes: number[];
-  color?: string;
-  videoAsset?: FashionVideoAsset;
+  photo?: string;
+  categoryLabel?: string;
+  video?: string;
+  caption: string;
+  direction: string;
 }
 
-export interface FashionPlan {
-  id: string;
-  title: string;
-  reason: string;
-  templateId?: string;
-  shots: FashionShot[];
-  direction?: { sellingPoints: string[]; model: string; styling: string; photography: string; missing: string[] };
-  video?: FashionVideoPlan;
-  packagePurpose?: FashionPackagePurpose;
-  packageRequest?: string;
-  availableVideoTemplates?: string[];
+export const vlogStyles: ClothingEffect[] = [
+  {
+    id: "flat-lay-to-fitting", title: "上身试穿",
+    photo: "/assets/studio/looks/fitting.webp",
+    video: "https://local-drive-20261216-xiaolu.oss-cn-beijing.aliyuncs.com/2026-12-16/0387441a-1b37-442f-8d33-a7c0ef72fbb9/aigokey-8070a116-1.mp4",
+    caption: "从平铺切到真人试穿，转身展示版型。",
+    direction: "柔和窗光下，俯拍衣服平铺的全貌，再自然切到同款上身。模特缓慢侧身，最后正面停留，完整展示版型。",
+  },
+  {
+    id: "slip-dress-runway", title: "走秀展示",
+    photo: "/assets/studio/looks/runway.webp",
+    video: "https://local-drive-20261216-xiaolu.oss-cn-beijing.aliyuncs.com/2026-12-18/a6461a3c-2b39-4440-b1ca-1fcfba2af3d3/vid_3a13ebf8f7e217591b18fa288b9889c4.mp4",
+    caption: "全身跟拍，展示走动时的线条和垂感。",
+    direction: "浅灰摄影棚，全身构图。模特穿着这件衣服向镜头自然走近，停下侧身再回头。平稳跟拍，突出行走时的剪裁和面料垂感。",
+  },
+  {
+    id: "knitwear-mirror-vlog", title: "对镜穿搭",
+    photo: "/assets/studio/looks/mirror.webp",
+    video: "https://local-drive-20261216-xiaolu.oss-cn-beijing.aliyuncs.com/2026-12-18/89724027-7c16-437c-afbe-c1966b83abd2/vid_25d5f302e2586275dc5b23749d952257.mp4",
+    caption: "对镜自拍，再拉近看面料细节。",
+    direction: "明亮卧室里，模特穿着这件衣服用手机对镜自拍，轻轻整理衣服后侧身，再靠近镜子展示面料纹理。手机避开衣服主体。",
+  },
+  {
+    id: "hanger-turnaround", title: "衣架挂拍",
+    photo: "/assets/studio/looks/hanger.webp",
+    video: "https://local-drive-20261216-xiaolu.oss-cn-beijing.aliyuncs.com/2026-12-16/94954521-d7c2-4251-a78e-b69715018bfe/%E5%BE%AE%E4%BF%A1%E8%A7%86%E9%A2%912026-12-16_180946_655.mp4",
+    caption: "只拍衣服，轻转衣架展示不同角度。",
+    direction: "浅色帘幕前，一只手提着衣架，正面完整展示衣服，缓慢转向侧面再回正。固定镜头，让衣服自然摆动，全程不出现试穿人物。",
+  },
+];
+
+export const fashionScenes: ClothingEffect[] = [
+  {
+    id: "street", title: "城市街拍", photo: "/assets/image-prompts/299.webp",
+    caption: "街边自然光，展示日常出门的搭配。",
+    direction: "街角店铺前，模特自然迈步，简洁的城市街景微微虚化，柔和日光，日常街拍。",
+  },
+  {
+    id: "studio", title: "时尚棚拍", photo: "/assets/studio/inspiration/fashion.webp",
+    caption: "简洁背景和柔光，突出剪裁和质感。",
+    direction: "纯色摄影棚背景，选择衬托服装原色的背景色，柔和侧光，模特放松地正面展示，呈现清晰的面料纹理与轮廓。",
+  },
+  {
+    id: "cafe", title: "午后咖啡店", photo: "/assets/image-prompts/222.webp",
+    caption: "窗边暖光，拍出轻松的生活感。",
+    direction: "午后咖啡店，模特站在窗边自然回望，浅色木质吧台和咖啡杯在远景，柔和的窗光落在衣服上，放松的生活抓拍。",
+  },
+  {
+    id: "field", title: "户外度假", photo: "/assets/image-prompts/242.webp",
+    caption: "开阔原野与夕阳，展示衣服的自然垂感。",
+    direction: "开阔的金色原野，模特在微风中自然站立，傍晚暖阳勾勒轮廓，正面柔光补足服装本色，度假摄影。",
+  },
+];
+
+const garment = "严格以用户照片中的服装为主体，保持原有款式、颜色、图案、面料纹理、比例和可见细节。完整展示衣服，不遮挡主体，不添加文字、商标或水印。";
+
+function promptSupplement(input: string) {
+  const supplementalPrompt = input.trim();
+  return {
+    metadata: supplementalPrompt ? { supplementalPrompt } : {},
+    suffix: supplementalPrompt ? "\n\n用户补充要求\n" + supplementalPrompt : "",
+  };
 }
 
-export interface FashionReview {
-  summary: string;
-  status: "pass" | "review";
-  issues: { feature: string; detail: string; severity: "minor" | "major" }[];
-  suggestedEdit: string;
+export function vlogSettings(style: ClothingEffect, duration: number, supplementalPrompt = "") {
+  const supplement = promptSupplement(supplementalPrompt);
+  return {
+    kind: "video" as const,
+    vlog: { templateId: style.id, title: style.categoryLabel ? style.categoryLabel + " · " + style.title : style.title, ...supplement.metadata },
+    prompt: "制作一条可直接发布的 " + duration + " 秒 9:16 竖屏服装展示短片。" + garment + style.direction +
+      "镜头连贯稳定，服装前后一致，动作自然，首尾画面清晰，无黑场。" + supplement.suffix,
+    duration, ratio: "9:16", resolution: "720p",
+    sourceVideoUrl: "", cameraMotion: "", audioReference: undefined,
+  };
 }
 
-export interface FashionGenerationSettings {
-  modelId: string;
-  size: string;
-  quality: string;
-  ratio: string;
-}
-
-export interface FashionJob {
-  id: string;
-  productId: string;
-  productName: string;
-  brief: FashionBrief;
-  settings: FashionGenerationSettings;
-  references: File[];
-  originals?: { file: File; role: string }[];
-  photoRoles: string[];
-  hasModel: boolean;
-  state: "queued" | "running" | "completed" | "failed" | "uncertain";
-  recordId?: string;
-  autoReview?: boolean;
-  error?: string;
-}
-
-export interface FashionBrief {
-  productName: string;
-  target: typeof fashionTargets[number];
-  modelStyle: string;
-  modelAppearance?: string;
-  modelMarket?: string;
-  scene: string;
-  colors: string;
-  customPrompt: string;
-  productId?: string;
-  packagePurpose?: FashionPackagePurpose;
-  packageRequest?: string;
-  availableVideoTemplates?: string[];
-  packageRunId?: string;
-  audience?: string;
-  channel?: string;
-  positioning?: string;
-  brandStyle?: string;
-  productFacts?: string;
-  lockedFeatures?: string[];
-  analysis?: FashionAnalysis;
-  plan?: FashionPlan;
-  shot?: FashionShot;
-  revision?: { parentRecordId: string; mediaIndex: number; instruction: string };
-}
-
-export function buildFashionPrompt(brief: FashionBrief, photoRoles: readonly string[], hasModel = false) {
-  const product = brief.productName.trim() || "参考图中的服装";
-  const target = brief.shot
-    ? `本张仅输出一张图片。${brief.shot.description}。${brief.shot.prompt}${brief.shot.color ? `服装主体更换为指定颜色 ${brief.shot.color}，其余款式细节保持不变。` : ""}`
-    : brief.target === "多色图"
-    ? `生成同款多色陈列图，颜色为：${brief.colors.trim()}。保持版型、面料和辅料一致，仅将服装主体更换为指定颜色，并排展示于一张图片中。`
-    : brief.target === "场景图"
-      ? `将${product}呈现在${brief.scene}场景中，自然展示服装，画面适合电商营销，主体清晰。`
-      : brief.target === "商品白底"
-        ? "生成干净的白底商品图，完整展示服装，无人物、衣架和杂物，保留自然阴影，适合商品详情页。"
-        : `让成年模特穿着${product}，采用${brief.modelStyle}风格，自然呈现服装的穿着效果。`;
-  return [
-    `服装商品图片制作：${product}。输出静态商品摄影图片。`,
-    ...(hasModel ? ["第 1 张参考图是成年模特人物参考，仅参考人物形象，服装以后续商品图为准。"] : []),
-    ...photoRoles.map((role, index) => `第 ${index + 1 + Number(hasModel)} 张参考图用于还原同一款服装（${role}）。`),
-    "严格以商品图为款式依据，保留版型、面料纹理、纽扣、口袋、印花和辅料，不改款，不混入其他服装设计。",
-    ...(brief.target === "多色图" || brief.shot?.color ? [] : ["保持实物原色，不擅自换色。"]),
-    target,
-    ["模特展示", "场景图"].includes(brief.target) && brief.modelAppearance ? `模特形象：${brief.modelAppearance}。` : "",
-    ["模特展示", "场景图"].includes(brief.target) && brief.modelMarket ? `面向市场：${brief.modelMarket}。优先匹配明确选择的模特形象，并根据目标市场调整模特整体气质、妆发、造型和场景表达，但不得改变服装款式。` : "",
-    brief.productFacts ? `商家填写的商品信息：${brief.productFacts}` : "",
-    brief.lockedFeatures?.length ? `必须保留的细节：${brief.lockedFeatures.join("、")}。` : "",
-    brief.audience ? `主要客群：${brief.audience}。` : "",
-    brief.channel ? `图片用途：${brief.channel}。` : "",
-    brief.positioning ? `商品定位：${brief.positioning}。` : "",
-    brief.brandStyle ? `店铺视觉偏好：${brief.brandStyle}。` : "",
-    brief.shot ? `本张用途：${brief.shot.title}。画面比例 ${brief.shot.ratio}。` : "",
-    "商业服装摄影，真实比例，清晰面料质感，干净构图，不添加文字、水印或无关配饰。",
-    brief.customPrompt.trim() ? `补充要求：${brief.customPrompt.trim()}` : "",
-  ].filter(Boolean).join("\n");
+export function fashionSettings(scene: ClothingEffect, supplementalPrompt = "") {
+  const supplement = promptSupplement(supplementalPrompt);
+  return {
+    kind: "image" as const,
+    modelId: FASHION_IMAGE_MODEL,
+    fashion: { target: scene.categoryLabel ? scene.categoryLabel + " · " + scene.title : scene.title, scene: scene.id, ...supplement.metadata },
+    prompt: "生成一张竖版写实服装穿搭照片，模特穿着参考图中的服装。" + garment + scene.direction +
+      "单一场景，搭配简洁，构图以服装为主，不拼图。" + supplement.suffix,
+    ratio: "2:3", size: "1024x1536", quality: "auto", count: 1,
+    stream: false, outputFormat: "png", geminiOutput: "image" as const,
+  };
 }

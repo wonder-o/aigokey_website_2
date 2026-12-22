@@ -203,9 +203,9 @@ export function useStudio() {
   const historyError = ref("");
   let historyLoad: Promise<void> | undefined;
   const selectedIds = reactive({ image: "", video: "" });
-  const selected = computed(() =>
-    history.value.find((item) => item.id === selectedIds[mode.value]),
-  );
+  const selectedWork = (kind: MediaKind) =>
+    history.value.find((item) => item.id === selectedIds[kind]);
+  const selected = computed(() => selectedWork(mode.value));
   const historyFilter = ref<"all" | MediaKind>("all");
   const filteredHistory = computed(() =>
     history.value.filter(
@@ -770,7 +770,7 @@ export function useStudio() {
                 : "png";
     const anchor = document.createElement("a");
     anchor.href = url;
-    const productName = record.fashion?.productName.replace(/[<>:"/\\|?*\x00-\x1f]/g, "-").slice(0, 60) || "服装视觉";
+    const productName = record.fashion?.productName?.replace(/[<>:"/\\|?*\x00-\x1f]/g, "-").slice(0, 60) || "服装视觉";
     anchor.download = record.fashion
       ? `${productName}-${record.fashion.target}-${record.id.slice(0, 8)}-${index + 1}.${ext}`
       : `aigokey-${record.id.slice(0, 8)}-${index + 1}.${ext}`;
@@ -868,6 +868,8 @@ export function useStudio() {
     },
   );
   onMounted(async () => {
+    // Retire the old browser credential without reading or validating it.
+    try { localStorage.removeItem("aigokey-studio-key-llm"); } catch { /* Storage may be disabled. */ }
     await Promise.all(keyKinds.map(async (kind) => {
       const { signal } = restoreControllers[kind];
       if (signal.aborted) return;
@@ -929,6 +931,7 @@ export function useStudio() {
     historyError,
     loadHistory,
     selected,
+    selectedWork,
     historyFilter,
     filteredHistory,
     submitting,

@@ -17,93 +17,171 @@ const api = await import(
   `data:text/javascript;base64,${Buffer.from(compiled).toString("base64")}`
 );
 const key = "sk-test-not-a-real-key";
-const vlogSource = readFileSync(new URL("../src/lib/studio-vlog.ts", import.meta.url), "utf8");
-const vlogCompiled = ts.transpileModule(vlogSource, {
-  compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ES2022 },
-}).outputText;
-const vlog = await import(`data:text/javascript;base64,${Buffer.from(vlogCompiled).toString("base64")}`);
 const fashionSource = readFileSync(new URL("../src/lib/studio-fashion.ts", import.meta.url), "utf8");
 const fashionCompiled = ts.transpileModule(fashionSource, {
   compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ES2022 },
 }).outputText;
 const fashion = await import(`data:text/javascript;base64,${Buffer.from(fashionCompiled).toString("base64")}`);
+const scenesSource = readFileSync(new URL("../src/data/studio-fashion-scenes.ts", import.meta.url), "utf8");
+const scenesCompiled = ts.transpileModule(scenesSource, {
+  compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ES2022 },
+}).outputText;
+const sceneCatalog = await import(`data:text/javascript;base64,${Buffer.from(scenesCompiled).toString("base64")}`);
 
-test("Fashion references distinguish model identity from garment details and preserve original color", () => {
-  const brief = { productName: "针织开衫 2301", target: "模特展示", modelStyle: "自然棚拍", scene: "咖啡店", colors: "", customPrompt: "突出珍珠纽扣" };
-  const prompt = fashion.buildFashionPrompt(brief, ["正面", "背面"], true);
-  assert.match(prompt, /第 1 张参考图是成年模特人物参考/);
-  assert.match(prompt, /第 2 张参考图用于还原同一款服装（正面）/);
-  assert.match(prompt, /第 3 张参考图用于还原同一款服装（背面）/);
-  assert.match(prompt, /保持实物原色/);
-  assert.match(prompt, /针织开衫 2301/);
-  assert.match(prompt, /突出珍珠纽扣/);
-  assert.doesNotMatch(prompt, /咖啡店/);
-});
-
-test("Fashion color, scene and white-background outputs have distinct compatible instructions", () => {
-  const brief = { productName: "开衫", target: "多色图", modelStyle: "城市街拍", scene: "咖啡店", colors: "米白、浅灰、藏青", customPrompt: "" };
-  const colors = fashion.buildFashionPrompt(brief, ["平铺主图"]);
-  assert.match(colors, /米白、浅灰、藏青/);
-  assert.match(colors, /并排展示于一张图片/);
-  assert.doesNotMatch(colors, /不擅自换色|保持实物原色/);
-  const scene = fashion.buildFashionPrompt({ ...brief, target: "场景图" }, ["挂拍图"]);
-  assert.match(scene, /咖啡店/);
-  const white = fashion.buildFashionPrompt({ ...brief, target: "商品白底" }, ["正面"]);
-  assert.match(white, /无人物、衣架和杂物/);
-  assert.doesNotMatch(white, /城市街拍|咖啡店|米白、浅灰、藏青/);
-});
-
-test("Fashion model appearance and target market reach model and scene image prompts", () => {
-  const brief = {
-    productName: "棉麻衬衫", target: "模特展示", modelStyle: "自然棚拍", scene: "自然户外",
-    colors: "", customPrompt: "", modelAppearance: "中东人", modelMarket: "中东市场",
-  };
-  const model = fashion.buildFashionPrompt(brief, ["正面"]);
-  assert.match(model, /模特形象：中东人/);
-  assert.match(model, /面向市场：中东市场/);
-  assert.match(model, /优先匹配明确选择的模特形象/);
-  const scene = fashion.buildFashionPrompt({ ...brief, target: "场景图" }, ["正面"]);
-  assert.match(scene, /模特形象：中东人/);
-  assert.match(scene, /面向市场：中东市场/);
-  const white = fashion.buildFashionPrompt({ ...brief, target: "商品白底" }, ["正面"]);
-  assert.doesNotMatch(white, /中东人|中东市场/);
-});
-
-test("Vlog prompt works with defaults and keeps photo roles aligned with uploads", () => {
-  const brief = { productName: "针织开衫", sellingPoint: "珍珠纽扣", focus: "detail", customPrompt: "" };
-  const prompt = vlog.buildVlogPrompt(brief, {
-    hasModel: true, photoRoles: ["正面", "背面"], duration: 6, ratio: "9:16",
-  });
-  assert.match(prompt, /第 1 张参考图为模特照片/);
-  assert.match(prompt, /第 2 张参考图用于还原服装（正面）/);
-  assert.match(prompt, /第 3 张参考图用于还原服装（背面）/);
-  assert.match(prompt, /珍珠纽扣/);
-  assert.match(prompt, /6 秒、9:16/);
-  assert.match(prompt, /面料纹理/);
-});
-
-test("Vlog custom shots survive template changes and selected aspect ratio takes precedence", () => {
-  const brief = { productName: "", sellingPoint: "", focus: "outfit", customPrompt: "固定机位慢慢转身" };
-  const options = { hasModel: false, photoRoles: [], duration: 10, ratio: "16:9", templatePrompt: "生成竖屏服装走秀" };
-  assert.match(vlog.buildVlogPrompt(brief, options), /固定机位慢慢转身/);
-  assert.doesNotMatch(vlog.buildVlogPrompt(brief, options), /走秀/);
-  const templatePrompt = vlog.buildVlogPrompt({ ...brief, customPrompt: "" }, options);
-  assert.match(templatePrompt, /16:9/);
-  assert.doesNotMatch(templatePrompt, /竖屏/);
-});
-
-test("Vlog publication drafts use provided facts and work with an empty brief", () => {
-  const brief = { productName: "针织开衫", sellingPoint: "珍珠纽扣", focus: "detail", customPrompt: "" };
-  for (const platform of vlog.vlogPlatforms) {
-    const publication = vlog.buildVlogPublication(brief, platform);
-    assert.match(publication.title, /针织开衫/);
-    assert.match(publication.caption, /珍珠纽扣/);
-    assert.doesNotMatch(publication.caption, /纯棉|显瘦|最低价/);
+test("Fashion scene catalog has four categories with thirty distinct scenes each", () => {
+  assert.deepEqual(sceneCatalog.fashionSceneCategories.map(category => category.label), ["女装", "男装", "女童装", "男童装"]);
+  assert.equal(sceneCatalog.allFashionScenes.length, 120);
+  assert.equal(new Set([...fashion.fashionScenes, ...sceneCatalog.allFashionScenes].map(scene => scene.id)).size, 124);
+  const prompts = new Set();
+  for (const category of sceneCatalog.fashionSceneCategories) {
+    assert.equal(category.scenes.length, 30);
+    assert.equal(new Set(category.scenes.map(scene => scene.title)).size, 30);
+    for (const scene of category.scenes) {
+      assert.equal(scene.category, category.id);
+      assert.equal(scene.categoryLabel, category.label);
+      assert.equal(scene.photo, `/assets/studio/scenes/${scene.id}.webp`);
+      assert.ok(readFileSync(new URL("../public" + scene.photo, import.meta.url)).length, scene.id + " image missing");
+      assert.ok(scene.caption.length > 5);
+      assert.ok(scene.direction.startsWith(category.subject));
+      const settings = fashion.fashionSettings(scene, "保持面料细节。");
+      assert.equal(settings.modelId, "gpt-image-2.6-sunburst");
+      assert.equal(settings.fashion.scene, scene.id);
+      assert.equal(settings.fashion.target, category.label + " · " + scene.title);
+      assert.ok(settings.prompt.includes(scene.direction));
+      assert.match(settings.prompt, /保持面料细节/);
+      if (["girls", "boys"].includes(category.id)) {
+        assert.match(settings.prompt, /儿童年龄特征/);
+        assert.match(settings.prompt, /适龄发型/);
+        assert.match(settings.prompt, /穿着完整/);
+      } else assert.match(settings.prompt, /成年/);
+      prompts.add(settings.prompt);
+    }
   }
-  const empty = vlog.buildVlogPublication({ ...brief, productName: "", sellingPoint: "" }, "小红书");
-  assert.match(empty.title, /这件衣服/);
-  assert.equal(empty.cover, "面料细节");
+  assert.equal(prompts.size, 120);
 });
+
+const vlogSource = readFileSync(new URL("../src/data/studio-vlog-scenes.ts", import.meta.url), "utf8");
+const vlogCompiled = ts.transpileModule(vlogSource, {
+  compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ES2022 },
+}).outputText;
+const { createVlogCategories } = await import(`data:text/javascript;base64,${Buffer.from(vlogCompiled).toString("base64")}`);
+const vlogCategories = createVlogCategories(sceneCatalog.fashionSceneCategories);
+
+test("Vlog catalog preserves categories, shot directions and reusable scene IDs", () => {
+  assert.deepEqual(vlogCategories.map(category => category.label), ["女装", "男装", "女童装", "男童装"]);
+  const ids = new Set(fashion.vlogStyles.map(style => style.id));
+  const prompts = new Set();
+  for (const category of vlogCategories) {
+    assert.equal(category.scenes.length, 30);
+    for (const scene of category.scenes) {
+      assert.equal(scene.category, category.id);
+      assert.ok(scene.caption?.length > 5, scene.id);
+      const settings = fashion.vlogSettings(scene, 6, "保留刺绣细节。");
+      assert.equal(settings.vlog.templateId, scene.id);
+      assert.equal(settings.vlog.title, category.label + " · " + scene.title);
+      assert.equal(settings.kind, "video");
+      assert.equal(settings.ratio, "9:16");
+      assert.ok(settings.prompt.includes(category.subject));
+      assert.ok(settings.prompt.includes(scene.caption));
+      assert.ok(settings.prompt.endsWith("保留刺绣细节。"));
+      assert.doesNotMatch(settings.prompt, /undefined|https?:|\/assets\//);
+      assert.equal(settings.sourceVideoUrl, "");
+      ids.add(scene.id);
+      prompts.add(settings.prompt);
+    }
+  }
+  assert.equal(ids.size, 124);
+  assert.equal(prompts.size, 120);
+});
+
+test("All Vlog scenes have distinct local WebP posters", () => {
+  const posters = new Set();
+  for (const scene of vlogCategories.flatMap(category => category.scenes)) {
+    const data = readFileSync(new URL("../public" + scene.photo, import.meta.url));
+    assert.equal(data.toString("ascii", 8, 12), "WEBP", scene.id);
+    posters.add(scene.photo);
+  }
+  assert.equal(posters.size, 120);
+});
+
+test("Clothing presets use local instructions and one image per scene", () => {
+  const prompts = new Set();
+  for (const scene of fashion.fashionScenes) {
+    const settings = fashion.fashionSettings(scene);
+    assert.equal(settings.kind, "image");
+    assert.equal(settings.modelId, "gpt-image-2.6-sunburst");
+    assert.equal(settings.count, 1);
+    assert.equal(settings.stream, false);
+    assert.equal(settings.geminiOutput, "image");
+    assert.equal(settings.fashion.scene, scene.id);
+    assert.ok(settings.prompt.includes(scene.direction));
+    assert.match(settings.prompt, /原有款式、颜色/);
+    assert.ok(readFileSync(new URL("../public" + scene.photo, import.meta.url)).length);
+    prompts.add(settings.prompt);
+  }
+  assert.equal(prompts.size, fashion.fashionScenes.length);
+  assert.ok(prompts.size >= 2);
+});
+
+test("Fashion supplemental prompts are optional and preserve the original presets when blank", () => {
+  for (const scene of fashion.fashionScenes) {
+    const original = fashion.fashionSettings(scene);
+    for (const blank of [undefined, "", "  \n\t "])
+      assert.deepEqual(fashion.fashionSettings(scene, blank), original);
+    const supplement = "模特扎低马尾，搭配白色运动鞋。\n画面更明亮。";
+    const settings = fashion.fashionSettings(scene, "  " + supplement + "\n ");
+    assert.equal(settings.prompt, original.prompt + "\n\n用户补充要求\n" + supplement);
+    assert.equal(settings.fashion.supplementalPrompt, supplement);
+    assert.deepEqual({ ...settings, prompt: original.prompt, fashion: original.fashion }, original);
+  }
+});
+
+test("Vlog presets create vertical video and do not reuse generic audio, video or example URLs", () => {
+  for (const style of fashion.vlogStyles) {
+    const settings = fashion.vlogSettings(style, 6);
+    assert.equal(settings.kind, "video");
+    assert.equal(settings.duration, 6);
+    assert.equal(settings.ratio, "9:16");
+    assert.equal(settings.vlog.templateId, style.id);
+    assert.equal(settings.audioReference, undefined);
+    assert.equal(settings.sourceVideoUrl, "");
+    assert.ok(settings.prompt.includes(style.direction));
+    assert.doesNotMatch(settings.prompt, /https?:/);
+    assert.ok(readFileSync(new URL("../public" + style.photo, import.meta.url)).length);
+  }
+});
+
+test("Vlog supplements are optional and saved separately from the preset for reuse", () => {
+  for (const style of fashion.vlogStyles) {
+    const original = fashion.vlogSettings(style, 6);
+    assert.equal(original.vlog.supplementalPrompt, undefined);
+    assert.doesNotMatch(original.prompt, /用户补充要求/);
+    for (const blank of ["", "  \n\t "])
+      assert.deepEqual(fashion.vlogSettings(style, 6, blank), original);
+
+    const supplement = "镜头缓慢推近。\n突出面料纹理。";
+    assert.deepEqual(fashion.vlogSettings(style, 6, " " + supplement + "\n"), {
+      ...original,
+      vlog: { ...original.vlog, supplementalPrompt: supplement },
+      prompt: original.prompt + "\n\n用户补充要求\n" + supplement,
+    });
+  }
+});
+
+test("Studio no longer routes chat or fashion analysis requests", async (t) => {
+  const { studioProxy } = await import("../scripts/studio-proxy.mjs");
+  const upstream = t.mock.method(globalThis, "fetch", () => assert.fail("unexpected upstream call"));
+  for (const [method, path] of [["GET", "/_fashion-ai/config"], ["POST", "/_fashion-ai/analyze"], ["POST", "/v1/chat/completions"]]) {
+    let status;
+    await studioProxy(
+      { method, url: "/studio-api" + path, headers: { authorization: "Bearer placeholder" } },
+      { writeHead(code) { status = code; }, end() {} },
+    );
+    assert.equal(status, 404);
+  }
+  assert.equal(upstream.mock.callCount(), 0);
+});
+
 const baseOptions = {
   model: api.describeModel("gpt-image-2"),
   prompt: "测试画面",
@@ -300,6 +378,27 @@ test("GPT Image GIF and vector formats preserve output MIME and GIF frame fields
   assert.deepEqual(api.mediaUrls(result, "image", "gif"), ["data:image/gif;base64,R0lGODlh"]);
   assert.equal(api.safeMediaUrl("data:application/pdf;base64,JVBERi0="), "data:application/pdf;base64,JVBERi0=");
 });
+for (const count of [1, 3]) test(`Fashion scenes submit gpt-image-2.6-sunburst with ${count} photos and supplemental prompt`, async (t) => {
+  const settings = fashion.fashionSettings(fashion.fashionScenes[0], "画面更明亮。");
+  const referenceImages = Array.from({ length: count }, (_, index) =>
+    new File([`photo-${index}`], `garment-${index}.png`, { type: "image/png" }));
+  t.mock.method(globalThis, "fetch", async (url, init) => {
+    assert.equal(url, "https://llm.aigokey.com/v1/images/edits");
+    const body = JSON.parse(init.body);
+    assert.equal(body.model, "gpt-image-2.6-sunburst");
+    assert.equal(body.prompt, settings.prompt);
+    assert.deepEqual(body.images.map(image => image.image_url), referenceImages.map((_, index) =>
+      "data:image/png;base64," + Buffer.from(`photo-${index}`).toString("base64")));
+    assert.equal(body.size, "1024x1536");
+    return json({ data: [{ url: "https://example.com/fashion.png" }] });
+  });
+  await api.submitGeneration({
+    ...baseOptions, ...settings,
+    model: api.describeModel(settings.modelId),
+    referenceImages,
+  }, key, new AbortController().signal, () => {});
+});
+
 test("GPT Image edits use the documented JSON images input", async (t) => {
   t.mock.method(globalThis, "fetch", async (url, init) => {
     assert.equal(url, "https://llm.aigokey.com/v1/images/edits");
