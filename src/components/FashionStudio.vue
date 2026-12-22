@@ -1,191 +1,324 @@
 <script setup lang="ts">
-import { ArrowRight, Check, Download, Image, LoaderCircle, Pause, Plus, RotateCcw, Sparkles, Upload, X } from "@lucide/vue";
-import type { useStudio } from "@/composables/useStudio";
-import { useFashionStudio } from "@/composables/useFashionStudio";
-import { fashionTargets, fashionModelStyles, fashionScenes, fashionModelAppearances, fashionModelMarkets } from "@/lib/studio-fashion";
+import { computed, nextTick, onBeforeUnmount, reactive, ref, watch } from "vue";
+import { Check, CircleAlert, Download, ImagePlus, LoaderCircle, MapPin, Pause, Plus, RotateCcw, Video, X } from "@lucide/vue";
+import FashionScenePicker from "@/components/FashionScenePicker.vue";
+import FashionSceneCard from "@/components/FashionSceneCard.vue";
+import { fashionSceneCategories } from "@/data/studio-fashion-scenes";
+import { createVlogCategories } from "@/data/studio-vlog-scenes";
+import { referenceImageError, type useStudio } from "@/composables/useStudio";
+import { videoReferenceLimit } from "@/lib/studio-api";
+import { FASHION_IMAGE_MODEL, fashionImageRatios, fashionScenes, fashionSettings, vlogDurations, vlogModelId, vlogSettings, vlogStyles, type ClothingEffect, type VlogDuration } from "@/lib/studio-fashion";
+import type { StudioRecord } from "@/lib/studio-history";
 
-const props = defineProps<{ studio: ReturnType<typeof useStudio> }>();
+const props = defineProps<{
+  studio: ReturnType<typeof useStudio>;
+  panel: "vlog" | "fashion";
+  active: boolean;
+}>();
 const {
-  brief, photos, modelPhoto, analysis, plans, selectedPlanId, selectedShotIds, selectedPlan, chosenShots,
-  products, selectedProductIds, jobs, aiAvailable, aiBusy, feedback, error, storageError, loading, running,
-  paused, planMode, editTarget, editInstruction, comparison, showVersions, busy, isConnected, imageModels,
-  currentRecord, visibleRecords, productRecords, previousVersion, comparisonOriginals, generatedPrompt, queuedCount, photoRoles,
-  pickPhotos, addPhotos, removePhoto, pickModel, removeModel, analyze, plan, choosePlan, toggleShot,
-  lockFeature, toggleAllFeatures, selectedFeatureCount, allFeaturesSelected, someFeaturesSelected,
-  updateAttribute, saveProductClick, loadProduct, newProduct, removeProduct, savePreferences,
-  generate, runQueue, pauseQueue, removeJob, batchGenerate, review, toggleAccepted, beginEdit, refine, cancelAi,
-  openRecord, downloadManifest,
-} = useFashionStudio(props.studio);
-const { form, isGpt, isGemini, ratioOptions, submitting, polling, mediaSource, stateLabel, download, resume, pause } = props.studio;
-const jobLabels = { queued: "待制作", running: "制作中", completed: "已完成", failed: "失败", uncertain: "待确认" };
+  connected, models, vlogModels, form, submitting, error, polling, selected,
+  openKeyDialog, generate, pause, resume, stateLabel, mediaSource, download,
+  clearSelectedRecord, ensureVideoPlayable, playbackErrors, mediaKey,
+} = props.studio;
+
+const video = computed(() => props.panel === "vlog");
+const kind = computed(() => video.value ? "video" : "image");
+const effects = computed(() => video.value ? vlogStyles : fashionScenes);
+const choices = reactive({ vlog: vlogStyles[0], fashion: fashionScenes[0] });
+const choice = computed(() => choices[props.panel]);
+const vlogCategories = createVlogCategories(fashionSceneCategories);
+const categories = computed(() => video.value ? vlogCategories : fashionSceneCategories);
+const catalog = computed(() => categories.value.flatMap(category => category.scenes));
+const selectedCatalogScene = computed(() => catalog.value.find(scene => scene.id === choice.value.id));
+const scenePicker = ref<InstanceType<typeof FashionScenePicker>>();
+const selectedDuration = ref<VlogDuration>(10);
+const available = computed(() => video.value ? vlogModels.value : models.value);
+const model = computed(() => video.value
+  ? available.value.find(item => item.id === vlogModelId(selectedDuration.value))
+  : available.value.find(item => item.id === FASHION_IMAGE_MODEL));
+const seconds = computed(() => selectedDuration.value);
+const record = computed(() => selected.value?.[props.panel] ? selected.value : undefined);
+const generating = computed(() => record.value && (record.value.state === "submitting" || polling.has(record.value.id)));
+type UploadedPhoto = { file: File; url: string };
+const photosByPanel = reactive({ vlog: [] as UploadedPhoto[], fashion: [] as UploadedPhoto[] });
+const photos = computed(() => photosByPanel[props.panel]);
+const photoError = ref("");
+const photoLimit = computed(() => video.value && model.value ? Math.max(0, videoReferenceLimit(model.value) - 1) : undefined);
+const photoLimitError = computed(() => photoLimit.value !== undefined && photos.value.length > photoLimit.value
+  ? `当前视频模型最多支持 ${photoLimit.value} 张服装照片，另有 1 张场景模特参考图，请移除多余照片后生成。` : "");
+const supplementalPrompts = reactive({ vlog: "", fashion: "" });
+const fashionRatio = ref("2:3");
+const fashionRatioOption = computed(() => fashionImageRatios.find(item => item.id === fashionRatio.value) ?? fashionImageRatios[2]);
+const output = ref<HTMLElement>();
+const sampleError = ref(false);
+const showSampleVideo = computed(() => !!choice.value.video && !sampleError.value);
+const player = ref<HTMLVideoElement>();
+const coverFeedback = ref("");
+
+function removePhoto(index?: number) {
+  if (typeof index === "number") {
+    if (submitting.value) return;
+    const [photo] = photos.value.splice(index, 1);
+    if (photo) URL.revokeObjectURL(photo.url);
+  } else {
+    for (const photo of photos.value) URL.revokeObjectURL(photo.url);
+    photosByPanel[props.panel] = [];
+  }
+  photoError.value = "";
+}
+onBeforeUnmount(() => {
+  for (const panel of ["vlog", "fashion"] as const)
+    for (const photo of photosByPanel[panel]) URL.revokeObjectURL(photo.url);
+});
+
+function addPhoto(files?: FileList | null) {
+  if (!files?.length || submitting.value) return;
+  const valid: UploadedPhoto[] = [];
+  const invalid: string[] = [];
+  for (const file of Array.from(files)) {
+    const problem = referenceImageError(file);
+    if (problem) invalid.push(`${file.name}：${problem}`);
+    else valid.push({ file, url: URL.createObjectURL(file) });
+  }
+  photos.value.push(...valid);
+  photoError.value = invalid.join(" ");
+  if (!valid.length) return;
+  error.value = "";
+  for (const media of ["image", "video"] as const) {
+    const previous = props.studio.selectedWork(media);
+    if ((previous?.fashion || previous?.vlog) && previous.state === "completed")
+      clearSelectedRecord(media);
+  }
+  if (record.value?.state === "failed") clearSelectedRecord(kind.value);
+}
+function pickPhoto(event: Event) {
+  const input = event.currentTarget as HTMLInputElement;
+  addPhoto(input.files);
+  input.value = "";
+}
+function selectEffect(effect: ClothingEffect) {
+  sampleError.value = false;
+  choices[props.panel] = effect;
+  error.value = "";
+  if (record.value && ["completed", "failed"].includes(record.value.state)) clearSelectedRecord(kind.value);
+}
+watch([() => record.value?.id, () => props.active, () => props.panel], () => {
+  sampleError.value = false;
+  coverFeedback.value = "";
+  player.value?.pause();
+  player.value = undefined;
+});
+
+function showOutput() {
+  if (props.active && window.matchMedia("(max-width: 760px)").matches)
+    output.value?.scrollIntoView({ block: "start" });
+}
+async function create() {
+  if (submitting.value || generating.value || !photos.value.length || photoLimitError.value) return;
+  if (!connected.value || !model.value) return openKeyDialog(kind.value);
+  let sceneModelReference: File | undefined;
+  if (video.value && choice.value.photo) {
+    try {
+      const response = await fetch(choice.value.photo);
+      if (response.ok) {
+        const blob = await response.blob();
+        if (blob.type.startsWith("image/")) {
+          const extension = blob.type.split("/")[1]?.replace("jpeg", "jpg") || "png";
+          sceneModelReference = new File([blob], `scene-model-${choice.value.id}.${extension}`, { type: blob.type });
+        }
+      }
+    } catch {
+      sceneModelReference = undefined;
+    }
+  }
+  const settings = video.value
+    ? vlogSettings(choice.value, seconds.value, supplementalPrompts.vlog, !!sceneModelReference)
+    : fashionSettings(choice.value, supplementalPrompts.fashion, fashionRatio.value);
+  const references = photos.value.map(photo => photo.file);
+  if (sceneModelReference) references.unshift(sceneModelReference);
+  void generate({ ...settings, modelId: model.value.id, referenceImages: references });
+  await nextTick();
+  showOutput();
+}
+function openRecord(item: StudioRecord, edit: boolean) {
+  const id = item.vlog?.templateId ?? item.fashion?.scene;
+  const options = [...effects.value, ...catalog.value];
+  const effect = options.find(option => option.id === id || option.title === id);
+  choices[props.panel] = effect ?? effects.value[0];
+  if (props.panel === "vlog" && vlogDurations.includes(item.settings.duration as VlogDuration))
+    selectedDuration.value = item.settings.duration as VlogDuration;
+  supplementalPrompts[props.panel] = item[props.panel]?.supplementalPrompt ?? "";
+  if (props.panel === "fashion" && item.settings?.ratio) fashionRatio.value = item.settings.ratio;
+  if (edit) {
+    if (!generating.value) clearSelectedRecord(kind.value);
+    props.studio.notice.value = (effect ? "已选中「" + effect.title + "」。" : "原效果已下线，已选用默认效果。") +
+      (photos.value.length ? "请确认当前照片。" : "请重新上传服装照片。");
+  } else {
+    window.requestAnimationFrame(showOutput);
+  }
+}
 defineExpose({ openRecord });
+
+function setCoverSource(event: Event, index: number) {
+  if (index !== 0) return;
+  player.value = event.target as HTMLVideoElement;
+}
+function saveCover() {
+  const el = player.value;
+  if (!el || !el.videoWidth) return;
+  el.pause();
+  try {
+    const canvas = document.createElement("canvas");
+    canvas.width = el.videoWidth;
+    canvas.height = el.videoHeight;
+    canvas.getContext("2d")!.drawImage(el, 0, 0);
+    const link = document.createElement("a");
+    link.href = canvas.toDataURL("image/jpeg", 0.94);
+    link.download = "服装Vlog-封面.jpg";
+    link.click();
+    coverFeedback.value = "已保存当前画面。";
+  } catch {
+    coverFeedback.value = "暂时无法保存封面，请下载视频后截取。";
+  }
+}
 </script>
 
 <template>
-  <section id="fashion-panel" class="fashion-workspace" role="tabpanel" aria-labelledby="fashion-tab">
-    <section class="fashion-card fashion-product-card" aria-labelledby="fashion-product-title">
-      <div class="fashion-card-heading">
-        <div><h2 id="fashion-product-title">商品建档</h2><p>保存实物照片与需要保留的款式细节。</p></div>
-        <button type="button" class="fashion-icon-button" aria-label="新建商品" :disabled="busy" @click="newProduct"><Plus :size="17" /></button>
-      </div>
-      <details v-if="products.length" class="fashion-library">
-        <summary>商品库 <span>{{ products.length }} 款 · 此浏览器</span></summary>
-        <ul>
-          <li v-for="product in products" :key="product.id" :class="{ current: product.id === brief.productId }">
-            <input v-model="selectedProductIds" type="checkbox" :value="product.id" :aria-label="`选择商品 ${product.brief.productName || '未命名商品'}`" :disabled="busy" />
-            <button type="button" :disabled="busy" @click="loadProduct(product)">{{ product.brief.productName || '未命名商品' }}</button>
-            <button type="button" class="fashion-icon-button" :aria-label="`移除商品 ${product.brief.productName || '未命名商品'}`" :disabled="busy" @click="removeProduct(product.id)"><X :size="13" /></button>
-          </li>
-        </ul>
-        <button type="button" class="studio-secondary" :disabled="busy || !selectedProductIds.length" @click="batchGenerate">批量制作所选 {{ selectedProductIds.length }} 款</button>
-        <p class="fashion-hint">使用各商品已保存的首套方案，未保存方案的商品使用原设置。</p>
-      </details>
-      <label class="studio-field"><span>款式名称</span><input v-model="brief.productName" maxlength="60" placeholder="例如：米白针织开衫 / 款号 2301" :disabled="busy" /></label>
-      <div class="studio-field fashion-upload-field" @dragover.prevent @drop.prevent="addPhotos($event.dataTransfer?.files)">
-        <span>商品照片 <span class="studio-field-hint">{{ photos.length }} / {{ modelPhoto ? 7 : 8 }} 张 · 同一款商品</span></span>
-        <ul v-if="photos.length" class="fashion-photo-list">
-          <li v-for="(photo, index) in photos" :key="photo.url" class="fashion-photo-item">
-            <img :src="photo.url" :alt="`商品图 ${index + 1} ${photo.role}`" />
-            <select v-model="photo.role" :aria-label="`第 ${index + 1} 张商品图用途`" :disabled="busy"><option v-for="role in photoRoles" :key="role">{{ role }}</option></select>
-            <button type="button" :aria-label="`移除第 ${index + 1} 张商品图`" :disabled="busy" @click="removePhoto(index)"><X :size="14" /></button>
-          </li>
-        </ul>
-        <label v-if="photos.length + Number(!!modelPhoto) < 8" class="fashion-upload">
-          <Upload :size="20" /><strong>{{ photos.length ? '添加商品照片' : '上传或拖入商品照片' }}</strong>
-          <small>平铺、挂拍、正背面与细节图<br />JPG、PNG、WebP · 单张最大 20 MB</small>
-          <input type="file" accept="image/png,image/jpeg,image/webp" multiple :disabled="busy" aria-label="上传商品照片" @change="pickPhotos" />
+  <section :id="panel + '-panel'" class="look-workspace" role="tabpanel" :aria-labelledby="panel + '-tab'">
+    <div class="look-controls">
+      <h2>{{ video ? "用一张或多张照片做穿搭视频" : "给衣服换个场景" }}</h2>
+      <p class="look-intro">{{ video ? "选择拍法或场景，生成可直接发布的竖屏短片。" : "选一个场景，生成模特穿上这件衣服的效果图。" }}</p>
+
+      <div class="look-step look-upload-step">
+      <h3><span>1</span>上传服装照片</h3>
+      <div class="look-upload" @dragover.prevent @drop.prevent="addPhoto($event.dataTransfer?.files)">
+        <label>
+          <input type="file" aria-label="上传服装照片" accept="image/jpeg,image/png,image/webp" multiple :disabled="!!submitting" @change="pickPhoto" />
+          <template v-if="photos.length">
+            <strong>点击添加更多照片</strong>
+            <small>已选择 {{ photos.length }} 张 · 可继续上传</small>
+          </template>
+          <template v-else>
+            <ImagePlus :size="26" :stroke-width="1.6" />
+            <strong>点击上传或拖入一张或多张清晰的服装照</strong>
+            <small>平铺、挂拍或上身照均可 · JPG / PNG / WebP · 单张 20 MB 以内</small>
+          </template>
         </label>
-      </div>
-      <button type="button" class="fashion-ai-button" :disabled="busy || !photos.length || aiAvailable === false" @click="analyze">
-        <LoaderCircle v-if="aiBusy === '识别商品'" :size="15" class="studio-spin" /><Sparkles v-else :size="15" />{{ analysis ? '重新识别商品' : 'AI 识别商品' }}
-      </button>
-      <div v-if="analysis" class="fashion-analysis">
-        <div class="fashion-analysis-heading">
-          <label class="fashion-select-all">
-            <input
-              type="checkbox"
-              :checked="allFeaturesSelected"
-              :indeterminate="someFeaturesSelected"
-              :disabled="busy || !analysis.attributes.length"
-              aria-label="全选商品特征"
-              @change="toggleAllFeatures(($event.target as HTMLInputElement).checked)"
-            />
-            <span>全选特征</span>
-          </label>
-          <p>{{ analysis.summary }} <small class="fashion-select-count">{{ selectedFeatureCount }}/{{ analysis.attributes.length }} 已选</small></p>
-        </div>
-        <div v-for="(attribute, index) in analysis.attributes" :key="index" class="fashion-attribute">
-          <label class="fashion-attribute-lock">
-            <input type="checkbox" :checked="brief.lockedFeatures?.includes(`${attribute.name}：${attribute.value}`)" :disabled="busy" @change="lockFeature(`${attribute.name}：${attribute.value}`, ($event.target as HTMLInputElement).checked)" />
-            <span>{{ attribute.name }}</span>
-          </label>
-          <input :value="attribute.value" :aria-label="`商品特征 ${attribute.name}`" :disabled="busy" maxlength="200" @input="updateAttribute(index, ($event.target as HTMLInputElement).value)" />
-          <small>{{ attribute.source === 'visible' ? `参考图 ${attribute.photoIndexes.join('、')}` : '待确认' }}</small>
-        </div>
-        <p class="fashion-hint">核对后勾选必须保留的特征，可直接修改识别结果。</p>
-        <ul v-if="analysis.issues.length" class="fashion-issues"><li v-for="issue in analysis.issues" :key="issue">{{ issue }}</li></ul>
-      </div>
-      <label class="studio-field"><span>商品事实与关键细节</span><textarea v-model="brief.productFacts" rows="2" maxlength="2000" :disabled="busy" placeholder="补充已确认的面料、版型、纽扣或印花信息" /></label>
-      <details class="fashion-advanced">
-        <summary>指定模特 <span>{{ modelPhoto ? '已添加' : '可选' }}</span></summary>
-        <div v-if="modelPhoto" class="studio-reference"><img :src="modelPhoto.url" alt="模特参考" /><span>{{ modelPhoto.file.name }}</span><button type="button" aria-label="移除模特照片" :disabled="busy" @click="removeModel"><X :size="15" /></button></div>
-        <label v-else class="fashion-upload"><Upload :size="18" /><strong>上传成年模特照片</strong><input type="file" accept="image/png,image/jpeg,image/webp" :disabled="busy" aria-label="上传服装视觉模特照片" @change="pickModel" /></label>
-      </details>
-      <button type="button" class="studio-secondary fashion-full" :disabled="busy || !photos.length" @click="saveProductClick">保存商品与照片</button>
-      <p v-if="loading" class="fashion-hint" role="status">正在载入商品库…</p>
-    </section>
-
-    <section class="fashion-card fashion-settings-card" aria-labelledby="fashion-settings-title">
-      <div class="fashion-card-heading"><div><h2 id="fashion-settings-title">制作视觉</h2><p>结合商品、客群和用途规划图片。</p></div></div>
-      <div class="fashion-business-fields">
-        <label class="studio-field"><span>主要客群</span><input v-model="brief.audience" :disabled="busy" maxlength="300" placeholder="例如：25–35 岁通勤女装客群" /></label>
-        <label class="studio-field"><span>渠道与用途</span><input v-model="brief.channel" list="fashion-channels" :disabled="busy" maxlength="300" placeholder="商品详情页 / 抖音商品卡 / 微信看款" /></label>
-        <datalist id="fashion-channels"><option>商品详情页</option><option>抖音商品卡</option><option>微信批发看款</option><option>小红书新品宣传</option></datalist>
-      </div>
-      <details class="fashion-advanced fashion-shop-options">
-        <summary>扩展渠道与用途</summary>
-        <label class="studio-field"><span>商品定位</span><input v-model="brief.positioning" :disabled="busy" maxlength="300" placeholder="日常基础款、轻商务、设计款" /></label>
-        <label class="studio-field"><span>店铺视觉偏好</span><input v-model="brief.brandStyle" :disabled="busy" maxlength="300" placeholder="例如：自然光、浅灰背景、松弛姿态" /></label>
-        <template v-if="brief.target === '模特展示' || brief.target === '场景图'">
-          <label class="studio-field"><span>模特形象</span><select v-model="brief.modelAppearance" :disabled="busy"><option value="">自动匹配目标市场</option><option v-for="appearance in fashionModelAppearances" :key="appearance" :value="appearance">{{ appearance }}</option></select><small class="fashion-hint">可指定模特面孔，也可以让 AI 根据面向市场自动匹配。</small></label>
-          <label class="studio-field"><span>面向市场</span><select v-model="brief.modelMarket" :disabled="busy"><option value="">暂不指定</option><option v-for="market in fashionModelMarkets" :key="market" :value="market">{{ market }}</option></select><small class="fashion-hint">AI 会结合市场调整模特气质、妆发与造型表达。</small></label>
-        </template>
-        <button type="button" class="studio-secondary" :disabled="busy" @click="savePreferences">保存为店铺默认设置</button>
-      </details>
-      <div class="studio-field">
-        <span>视觉目标</span>
-        <div class="fashion-choices" role="group" aria-label="视觉目标"><button v-for="target in fashionTargets" :key="target" type="button" :class="{ active: brief.target === target }" :aria-pressed="brief.target === target" :disabled="busy" @click="brief.target = target">{{ target }}</button></div>
-      </div>
-      <label v-if="brief.target === '多色图'" class="studio-field"><span>目标颜色</span><input v-model="brief.colors" :disabled="busy" maxlength="180" placeholder="米白、浅灰、藏青" /><small class="fashion-hint">每个颜色制作独立图片，最多 6 色。</small></label>
-      <label v-if="brief.target === '模特展示'" class="studio-field"><span>模特风格</span><select v-model="brief.modelStyle" :disabled="busy"><option v-for="style in fashionModelStyles" :key="style">{{ style }}</option></select></label>
-      <label v-if="brief.target === '场景图'" class="studio-field"><span>展示场景</span><select v-model="brief.scene" :disabled="busy"><option v-for="scene in fashionScenes" :key="scene">{{ scene }}</option></select></label>
-      <label class="studio-field fashion-prompt"><span>补充要求</span><textarea v-model="brief.customPrompt" maxlength="4000" :disabled="busy" placeholder="例如：需要正面、背面和纽扣细节三张图，适合通勤穿搭。" /></label>
-      <button type="button" class="fashion-ai-button" :disabled="busy || !photos.length || aiAvailable === false" @click="plan"><LoaderCircle v-if="aiBusy === '规划图片'" :size="15" class="studio-spin" /><Sparkles v-else :size="15" />{{ plans.length ? '重新规划图片' : 'AI 推荐图片方案' }}</button>
-      <p v-if="aiAvailable === false" class="fashion-hint">AI 服务尚未启用，请通过已配置模型的 Studio 服务访问。</p>
-      <div v-if="plans.length" class="fashion-plan-options">
-        <div class="fashion-plan-tabs" role="group" aria-label="选择图片方案"><button v-for="item in plans" :key="item.id" type="button" :class="{ active: selectedPlanId === item.id && planMode === 'ai' }" :aria-pressed="selectedPlanId === item.id && planMode === 'ai'" :disabled="busy" @click="choosePlan(item)">{{ item.title }}</button><button type="button" :aria-pressed="planMode === 'manual'" :disabled="busy" @click="planMode = 'manual'">使用手动设置</button></div>
-        <template v-if="selectedPlan && planMode === 'ai'">
-          <p class="fashion-plan-reason">{{ selectedPlan.reason }}</p>
-          <div v-for="shot in selectedPlan.shots" :key="shot.id" class="fashion-shot">
-            <label class="fashion-shot-title"><input type="checkbox" :checked="selectedShotIds.includes(shot.id)" :disabled="busy" @change="toggleShot(shot.id, ($event.target as HTMLInputElement).checked)" /><strong>{{ shot.title }}</strong><span>{{ shot.ratio }}{{ shot.color ? ` · ${shot.color}` : '' }}</span></label>
-            <p>{{ shot.description }}</p>
-            <details><summary>调整这张图</summary><label class="studio-field"><span>拍摄要求</span><textarea v-model="shot.prompt" maxlength="3000" :disabled="busy" /></label><label class="studio-field"><span>画面比例</span><select v-model="shot.ratio" :disabled="busy"><option>1:1</option><option>2:3</option><option>3:2</option><option>9:16</option><option>16:9</option></select></label></details>
+        <div v-if="photos.length" class="look-photo-grid">
+          <div v-for="(photo, index) in photos" :key="photo.url" class="look-photo-card">
+            <img :src="photo.url" :alt="`已上传的服装照片 ${index + 1}`" :title="photo.file.name" />
+            <button class="look-photo-remove" type="button" :aria-label="`移除第 ${index + 1 } 张服装照片`" :disabled="!!submitting" @click="removePhoto(index)"><X :size="14" /></button>
           </div>
-        </template>
+        </div>
       </div>
-      <details class="fashion-advanced">
-        <summary>图片模型与尺寸 <span>{{ imageModels.length }} 个模型</span></summary>
-        <label class="studio-field"><span>图片模型</span><select v-model="form.model" :disabled="!imageModels.length || busy"><option v-if="!imageModels.length" value="">连接图片 API Key 后选择</option><option v-for="model in imageModels" :key="model.id" :value="model.id">{{ model.label }}</option></select></label>
-        <label v-if="isGpt" class="studio-field"><span>手动制作尺寸</span><select v-model="form.size" :disabled="busy"><option value="1024x1024">1:1 · 1024 × 1024</option><option value="1024x1536">2:3 · 1024 × 1536</option><option value="1536x1024">3:2 · 1536 × 1024</option></select></label>
-        <label v-if="isGemini" class="studio-field"><span>手动制作比例</span><select v-model="form.ratio" :disabled="busy"><option v-for="ratio in ratioOptions" :key="ratio">{{ ratio }}</option></select></label>
-        <label v-if="isGpt || isGemini" class="studio-field"><span>质量</span><select v-model="form.quality" :disabled="busy"><option value="auto">自动</option><option value="high">高</option></select></label>
-      </details>
-      <p v-if="isConnected && !imageModels.length" class="fashion-hint">当前图片 Key 没有可用模型，请管理 Key 并检查模型权限。</p>
-      <div v-if="error || studio.error.value" class="studio-error" role="alert"><span>{{ error || studio.error.value }}</span><button type="button" aria-label="关闭错误" @click="error = ''; studio.error.value = ''"><X :size="14" /></button></div>
-      <p v-if="storageError" class="studio-error" role="alert">{{ storageError }}</p>
-      <div v-if="aiBusy" class="fashion-ai-status" role="status"><LoaderCircle :size="14" class="studio-spin" />正在{{ aiBusy }}…<button type="button" @click="cancelAi">取消</button></div>
-      <button type="button" class="studio-generate fashion-generate" :disabled="busy || (isConnected && !imageModels.length)" @click="generate"><LoaderCircle v-if="running || submitting" :size="17" class="studio-spin" /><Sparkles v-else :size="17" />{{ !isConnected ? '连接图片 API Key' : planMode === 'ai' ? `制作所选 ${chosenShots.length} 张图片` : '生成服装视觉' }}<ArrowRight :size="16" /></button>
-      <p class="fashion-billing">逐张提交图片任务，费用以实际账单为准。</p>
-      <details class="fashion-plan"><summary>查看图片制作要求</summary><p class="fashion-prompt-preview">{{ generatedPrompt }}</p></details>
-      <p v-if="feedback" class="fashion-feedback" role="status">{{ feedback }}</p>
-      <details v-if="jobs.length" class="fashion-queue" open>
-        <summary>制作任务 <span>{{ queuedCount }} 张待制作</span></summary>
-        <div class="fashion-toolbar"><button v-if="running && !paused" type="button" class="studio-secondary" @click="pauseQueue"><Pause :size="13" />暂停后续任务</button><button v-else type="button" class="studio-secondary" :disabled="busy || !queuedCount" @click="runQueue">继续待制作任务</button></div>
-        <ol><li v-for="job in jobs" :key="job.id"><span>{{ job.productName }} · {{ job.brief.shot?.title || job.brief.target }}<small v-if="job.error">{{ job.error }}</small></span><strong :data-state="job.state">{{ jobLabels[job.state] }}</strong><button type="button" class="fashion-icon-button" :disabled="job.state === 'running' || running" :aria-label="`移除任务 ${job.productName}`" @click="removeJob(job)"><X :size="12" /></button></li></ol>
-      </details>
-    </section>
+      <p v-if="photoError" role="alert" class="studio-error">{{ photoError }}</p>
+      <p v-if="photoLimitError" role="alert" class="studio-error">{{ photoLimitError }}</p>
+      </div>
 
-    <section class="fashion-card fashion-output-card" aria-labelledby="fashion-output-title">
-      <div class="fashion-card-heading"><div><h2 id="fashion-output-title">视觉成果</h2><p>{{ brief.productName || '当前商品' }} · 图片检查与修改</p></div><button v-if="productRecords.length" type="button" class="fashion-icon-button" aria-label="下载商品成果清单" @click="downloadManifest"><Download :size="15" /></button></div>
-      <div v-if="productRecords.length > 1" class="fashion-toolbar"><label><input v-model="showVersions" type="checkbox" />显示全部任务与版本（{{ productRecords.length }}）</label></div>
-      <div v-for="record in visibleRecords" :key="record.id" class="fashion-record">
-        <p class="fashion-result-caption">{{ record.fashion?.shot?.title || record.fashion?.target }}<span v-if="record.fashion?.revision"> · 修改版本</span></p>
-        <div v-if="record.media.length" class="fashion-results" :class="{ single: record.media.length === 1 }">
-          <article v-for="(item, index) in record.media" :key="index" class="fashion-result">
-            <a :href="mediaSource(item)" target="_blank" rel="noopener noreferrer" aria-label="打开服装视觉原图"><img :src="mediaSource(item)" :alt="`${record.fashion?.productName || '服装'} ${record.fashion?.shot?.title || record.fashion?.target}`" /></a>
-            <div class="fashion-result-tools"><button type="button" @click="download(record, index)"><Download :size="13" />下载</button><button type="button" :disabled="busy || aiAvailable === false" @click="review(record, index)">检查款式</button><button type="button" :disabled="busy" @click="beginEdit(record, index)">修改这张</button></div>
-            <div class="fashion-result-tools"><button type="button" :aria-pressed="record.fashionAccepted?.includes(index) || false" :class="{ accepted: record.fashionAccepted?.includes(index) }" @click="toggleAccepted(record, index)"><Check :size="13" />{{ record.fashionAccepted?.includes(index) ? '已采用' : '标记采用' }}</button><button type="button" @click="comparison = { record, index }">对比原图</button></div>
-            <div v-if="record.fashionReviews?.[index]" class="fashion-review"><strong>{{ record.fashionReviews[index]!.summary }}</strong><ul v-if="record.fashionReviews[index]!.issues.length"><li v-for="issue in record.fashionReviews[index]!.issues" :key="issue.feature"><b>{{ issue.feature }}</b> {{ issue.detail }}</li></ul><small>AI 检查供参考，采用前请核对实物。</small></div>
-          </article>
-        </div>
-        <div v-else class="fashion-task" role="status"><LoaderCircle v-if="record.state === 'submitting' || polling.has(record.id)" :size="20" class="studio-spin" /><strong>{{ stateLabel(record) }}</strong><p v-if="record.error">{{ record.error }}</p><button v-if="record.taskId && record.state !== 'completed' && record.state !== 'failed'" type="button" class="studio-secondary" @click="polling.has(record.id) ? pause(record) : resume(record)">{{ polling.has(record.id) ? '暂停查询' : '继续查询' }}</button><a v-if="record.state === 'uncertain'" :href="`${studio.CONSOLE_ORIGIN}/usage`" target="_blank" rel="noopener noreferrer">前往控制台确认任务</a></div>
+      <div class="look-step look-scene-step">
+      <div class="look-choice-heading">
+        <h3 id="look-choice"><span>2</span>{{ video ? "选择拍法或场景" : "选择场景" }}</h3>
+        <button class="look-more-scenes" type="button" aria-haspopup="dialog" :disabled="!!submitting" @click="scenePicker?.open()">
+          <Plus :size="15" />更多场景
+        </button>
       </div>
-      <div v-if="!currentRecord" class="fashion-output-empty"><Image :size="28" /><strong>商品图片会显示在这里</strong><p>上传商品图后，可让 AI 规划一套图片，再选择需要制作的内容。</p></div>
-      <div v-if="editTarget" class="fashion-edit">
-        <div class="fashion-card-heading"><h3>修改所选图片</h3><button type="button" class="fashion-icon-button" aria-label="关闭图片修改" :disabled="busy" @click="editTarget = undefined"><X :size="14" /></button></div>
-        <img :src="mediaSource(editTarget.record.media[editTarget.index]!)" alt="待修改图片" />
-        <label class="studio-field"><span>修改要求</span><textarea v-model="editInstruction" maxlength="1500" :disabled="busy" placeholder="例如：保留模特与姿势，背景换成咖啡店，修正袖口条纹。" /></label>
-        <button type="button" class="fashion-ai-button" :disabled="busy || !editInstruction.trim() || aiAvailable === false" @click="refine"><Sparkles :size="14" />生成修改版本</button>
+      <div class="look-options" role="group" aria-labelledby="look-choice">
+        <FashionSceneCard v-for="item in effects" :key="item.id" :scene="item"
+          :selected="item.id === choice.id" :disabled="!!submitting" @select="selectEffect" />
       </div>
-      <div v-if="comparison" class="fashion-comparison">
-        <div class="fashion-card-heading"><h3>{{ previousVersion ? '修改前后' : '原图与成果' }}</h3><button type="button" class="fashion-icon-button" aria-label="关闭图片对比" @click="comparison = undefined"><X :size="14" /></button></div>
-        <div>
-          <figure v-if="previousVersion"><img :src="mediaSource(previousVersion)" alt="修改前" /><figcaption>修改前</figcaption></figure>
-          <template v-else><figure v-for="(photo, index) in comparisonOriginals" :key="index"><img :src="photo.url" :alt="photo.role" /><figcaption>原图 · {{ photo.role }}</figcaption></figure></template>
-          <figure><img :src="mediaSource(comparison.record.media[comparison.index]!)" alt="生成结果" /><figcaption>{{ previousVersion ? '修改后' : '生成结果' }}</figcaption></figure>
+      <div v-if="selectedCatalogScene" class="look-selected-scene" aria-live="polite">
+        <MapPin :size="17" />
+        <span><small>{{ selectedCatalogScene.categoryLabel }}</small><strong>{{ choice.title }}</strong></span>
+        <Check :size="17" />
+      </div>
+      <p class="look-caption" aria-live="polite">{{ choice.caption }}</p>
+      </div>
+      <div v-if="video" class="look-step look-duration-control">
+        <h3 id="vlog-duration-label"><span>3</span>生成时长</h3>
+        <div class="look-duration-options" role="radiogroup" aria-labelledby="vlog-duration-label" :aria-disabled="!!submitting">
+          <button v-for="duration in vlogDurations" :key="duration" type="button" role="radio"
+            :aria-checked="duration === selectedDuration" :disabled="!!submitting"
+            @click="selectedDuration = duration">
+            {{ duration }}s
+          </button>
         </div>
       </div>
-    </section>
+      <div v-if="!video" class="look-step look-ratio-control">
+        <h3><span>3</span>图片比例</h3>
+        <div class="look-ratio-options" role="radiogroup" aria-label="图片比例">
+          <button v-for="item in fashionImageRatios" :key="item.id" type="button" role="radio"
+            :aria-checked="item.id === fashionRatio" :disabled="!!submitting" @click="fashionRatio = item.id">
+            <i :style="{ aspectRatio: item.id.replace(':', ' / ') }" aria-hidden="true" />
+            <strong>{{ item.id }}</strong><small>{{ item.label }}</small>
+          </button>
+        </div>
+        <p>2K · 生成尺寸 {{ fashionRatioOption.size }}，可按电商、社交媒体或横幅场景选择。</p>
+      </div>
+      <div class="look-step look-supplement">
+        <h3><span>4</span><label :for="panel + '-supplement'">补充提示词<small>（可选）</small></label></h3>
+        <textarea :id="panel + '-supplement'" v-model="supplementalPrompts[panel]" rows="3" :disabled="!!submitting"
+          :aria-describedby="panel + '-supplement-hint'"
+          :placeholder="video ? '例如，镜头缓慢推近，用柔和的侧光突出面料纹理。' : '例如，希望模特扎低马尾，搭配白色运动鞋，画面更明亮。'" />
+        <p :id="panel + '-supplement-hint'">可补充{{ video ? "动作、运镜或光线" : "模特、搭配或画面细节" }}，留空也可直接生成。</p>
+      </div>
+      <div class="look-submit">
+        <p v-if="connected && !model" class="studio-error" role="alert">
+          {{ video ? '当前 Key 没有可用的 ' + selectedDuration + ' 秒视频模型，请更换 Key。' : '当前 Key 无法使用 ' + FASHION_IMAGE_MODEL + '，请更换支持该模型的图片 Key。' }}
+        </p>
+        <p v-if="error && error !== record?.error" class="studio-error" role="alert"><CircleAlert :size="15" />{{ error }}</p>
+        <button class="studio-generate" type="button" :disabled="!photos.length || !!submitting || generating || !!photoLimitError" @click="create">
+          <LoaderCircle v-if="submitting || generating" class="studio-spin" :size="17" />
+          <Video v-else-if="video" :size="17" /><ImagePlus v-else :size="17" />
+          {{ submitting ? "正在提交…" : generating ? "生成中…" : photos.length && (!connected || !model) ? (video ? "连接视频 Key" : "连接图片 Key") : video ? "生成展示视频" : "生成场景图" }}
+        </button>
+        <p>{{ video ? seconds + ' 秒 · 9:16 竖屏' : '单张竖版图片' }}{{ !video && connected && model ? ' · ' + model.label : '' }} · 按实际生成计费</p>
+      </div>
+    </div>
+
+    <div ref="output" class="look-output" aria-live="polite">
+      <template v-if="active && !record">
+        <p class="look-badge">{{ showSampleVideo ? '视频示例' : video ? '图片预览' : '场景示例' }} · {{ choice.title }}</p>
+        <video v-if="showSampleVideo" :key="choice.id" :poster="choice.photo" :src="choice.video"
+          :aria-label="choice.title + '示例视频'" controls playsinline muted preload="none" @error="sampleError = true" />
+        <img v-else-if="choice.photo" :src="choice.photo" :alt="choice.title + '示例'" class="look-example" :class="{ 'look-vlog-poster': video && selectedCatalogScene }" />
+        <div v-else class="look-scene-preview">
+          <MapPin :size="36" :stroke-width="1.3" />
+          <small>{{ selectedCatalogScene?.categoryLabel }}</small>
+          <h3>{{ choice.title }}</h3>
+          <p>{{ choice.caption }}</p>
+          <p class="look-scene-direction">{{ choice.direction }}</p>
+          <small>上传服装照片后，按此场景生成{{ video ? '视频' : '效果图' }}。</small>
+        </div>
+        <p v-if="sampleError" class="look-caption">示例视频暂时无法播放，仍可生成自己的视频。</p>
+        <p v-else-if="video && !choice.video" class="look-caption">图片仅展示场景，生成结果为竖屏视频。</p>
+      </template>
+      <template v-else-if="active && record?.media.length">
+        <p class="look-badge">{{ video ? "我的视频" : "我的场景图" }} · {{ record.vlog?.title || record.fashion?.target || '已完成' }}</p>
+        <div v-for="(item, index) in record.media" :key="record.id + index" class="look-result">
+          <video v-if="video" :src="mediaSource(item)" controls playsinline
+            @loadeddata="setCoverSource($event, index)"
+            @error="ensureVideoPlayable(record, index)" />
+          <img v-else :src="mediaSource(item)" alt="生成的服装场景图" />
+          <p v-if="video && playbackErrors.has(mediaKey(record, index))">{{ playbackErrors.get(mediaKey(record, index)) }}</p>
+          <div class="look-actions">
+            <button class="studio-secondary" @click="download(record, index)"><Download :size="15" />{{ video ? "下载视频" : "下载图片" }}</button>
+            <button v-if="video && index === 0" class="studio-secondary" :disabled="!player" @click="saveCover">保存当前帧作封面</button>
+          </div>
+          <p v-if="!item.blob"><a :href="item.url" target="_blank" rel="noopener noreferrer">打开原文件</a></p>
+        </div>
+        <p v-if="coverFeedback">{{ coverFeedback }}</p>
+      </template>
+      <template v-else-if="active && record">
+        <LoaderCircle v-if="generating" class="studio-spin" :size="28" />
+        <strong>{{ stateLabel(record) }}</strong>
+        <p v-if="record.error">{{ record.error }}</p>
+        <p v-else-if="generating">完成后会在这里显示，也可以在创作历史中查看。</p>
+        <button v-if="polling.has(record.id)" class="studio-secondary" @click="pause(record)"><Pause :size="14" />暂停查询</button>
+        <button v-else-if="record.taskId && ['processing', 'uncertain'].includes(record.state)" class="studio-secondary" @click="resume(record)"><RotateCcw :size="14" />继续查询</button>
+      </template>
+    </div>
+    <FashionScenePicker v-if="active" :key="panel" ref="scenePicker" :categories="categories" :video="video"
+      :selected="selectedCatalogScene" :disabled="!!submitting" @select="selectEffect" />
   </section>
 </template>
 

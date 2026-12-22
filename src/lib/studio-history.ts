@@ -1,6 +1,4 @@
 import type { MediaKind, Protocol } from "./studio-api";
-import type { VlogBrief } from "./studio-vlog";
-import type { FashionBrief, FashionReview } from "./studio-fashion";
 export interface StudioRecord {
   id: string;
   kind: MediaKind;
@@ -13,10 +11,8 @@ export interface StudioRecord {
   taskId?: string;
   error?: string;
   media: { url: string; blob?: Blob }[];
-  vlog?: VlogBrief;
-  fashion?: FashionBrief;
-  fashionReviews?: Record<number, FashionReview>;
-  fashionAccepted?: number[];
+  vlog?: { templateId?: string; productName?: string; title?: string; supplementalPrompt?: string };
+  fashion?: { productName?: string; target: string; scene?: string; supplementalPrompt?: string };
   settings: {
     size: string;
     quality: string;
