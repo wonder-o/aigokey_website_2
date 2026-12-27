@@ -5,7 +5,7 @@
         <img src="/assets/aigokey-logo.png" alt="AIGOKEY" />
       </router-link>
 
-      <nav class="primary-nav" :class="{ 'has-open-popover': imageMenuOpen || docsMenuOpen || enterpriseMenuOpen || aboutMenuOpen || downloadMenuOpen || modelMenuOpen }" aria-label="Primary navigation">
+      <nav class="primary-nav" :class="{ 'has-open-popover': imageMenuOpen || docsMenuOpen || enterpriseMenuOpen || downloadMenuOpen || modelMenuOpen }" aria-label="Primary navigation">
         <div class="image-menu" @mouseenter="imageMenuOpen = true" @mouseleave="imageMenuOpen = false" @focusout="closeImageMenu" @keydown.esc="imageMenuOpen = false">
           <button class="nav-image-trigger" :class="{ 'is-active': imageMenuOpen || isImageSectionActive }" type="button" :aria-expanded="imageMenuOpen" aria-haspopup="menu" aria-controls="image-menu" @click="imageMenuOpen = !imageMenuOpen">
             {{ t.navButtons.imageCreation }}
@@ -188,21 +188,24 @@
             </div>
           </Transition>
         </div>
-        <div class="image-menu about-menu" @mouseenter="aboutMenuOpen = true" @mouseleave="aboutMenuOpen = false" @focusout="closeAboutMenu" @keydown.esc="aboutMenuOpen = false">
-          <button class="nav-image-trigger" :class="{ 'is-active': aboutMenuOpen || isAboutSectionActive }" type="button" :aria-expanded="aboutMenuOpen" aria-haspopup="menu" aria-controls="about-menu" @click="aboutMenuOpen = !aboutMenuOpen">
+        <div class="image-menu about-menu" @pointerenter="$event.pointerType === 'mouse' && (aboutMenuOpen = true)" @pointerleave="$event.pointerType === 'mouse' && (aboutMenuOpen = false)" @focusout="closeAboutMenu" @keydown.esc="aboutMenuOpen = false">
+          <button class="nav-image-trigger" :class="{ 'is-active': aboutMenuOpen || isAboutSectionActive }" type="button" :aria-expanded="aboutMenuOpen" aria-haspopup="menu" aria-controls="about-menu" @click="toggleAboutMenu">
             {{ t.navButtons.aboutGroup }}
             <ChevronDown :size="14" aria-hidden="true" />
           </button>
-          <Transition name="image-panel">
+          <Transition name="industry-panel">
             <div v-show="aboutMenuOpen" id="about-menu" class="image-popover about-popover" role="menu">
               <router-link class="download-option image-option about-option--vlog" to="/studio/" role="menuitem" @click="aboutMenuOpen = false">
                 <span class="download-option-icon"><Clapperboard :size="19" aria-hidden="true" /></span>
                 <span class="download-option-copy"><strong>{{ t.navButtons.vlogStudio }}</strong></span>
                 <span class="download-option-arrow"><ArrowUpRight :size="15" aria-hidden="true" /></span>
               </router-link>
-              <router-link class="download-option image-option about-option--fashion" to="/studio/fashion/" role="menuitem" @click="aboutMenuOpen = false">
-                <span class="download-option-icon"><Images :size="19" aria-hidden="true" /></span>
-                <span class="download-option-copy"><strong>{{ t.navButtons.fashionStudio || '服装视觉' }}</strong></span>
+              <router-link
+                v-for="item in industrySkills" :key="item.name" :to="{ name: item.name }"
+                class="download-option image-option" :class="item.theme" role="menuitem" @click="aboutMenuOpen = false"
+              >
+                <span class="download-option-icon"><component :is="item.icon" :size="19" aria-hidden="true" /></span>
+                <span class="download-option-copy"><strong>{{ item.title }}</strong><small>{{ item.description }}</small></span>
                 <span class="download-option-arrow"><ArrowUpRight :size="15" aria-hidden="true" /></span>
               </router-link>
             </div>
@@ -225,7 +228,7 @@
 </template>
 
 <script setup lang="ts">
-import { ArrowUpRight, BookOpen, Building2, ChevronDown, Clapperboard, Cloud, Grid2X2, Images, Layers3, WandSparkles, Workflow, Info } from '@lucide/vue'
+import { Armchair, Gift, GraduationCap, ArrowUpRight, BookOpen, Building2, ChevronDown, Clapperboard, Cloud, Grid2X2, Images, Layers3, WandSparkles, Workflow, Info } from '@lucide/vue'
 import { computed, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import LanguageMenu from '@/components/LanguageMenu.vue'
@@ -248,7 +251,13 @@ const modelMarketplaceLabel = computed(() => lang.value === 'en' ? 'Browse all m
 const isImageSectionActive = computed(() => route.path.startsWith('/studio') || route.path === '/image-prompts' || route.path.startsWith('/image-creation') || route.path.startsWith('/image-generation-config') || route.path.startsWith('/agk-video'))
 const isDocsSectionActive = computed(() => route.path.startsWith('/codex-help') || route.path.startsWith('/deepseek-harness') || route.path.startsWith('/pi-config') || route.path.startsWith('/workbuddy-config') || route.path.startsWith('/claude-code-config') || route.path.startsWith('/trae-config') || route.path.startsWith('/workflows') || route.path.startsWith('/skills'))
 const isEnterpriseSectionActive = computed(() => route.path.startsWith('/enterprise-service') || route.path.startsWith('/volcengine-partner') || route.path.startsWith('/api-docs'))
-const isAboutSectionActive = computed(() => route.path.startsWith('/incentive-plans') || route.path.startsWith('/studio'))
+const industrySkills = computed(() => [
+  { name: 'fashion-skill', icon: Images, theme: 'about-option--fashion', title: t.value.navButtons.fashionSkill, description: t.value.navButtons.fashionSkillMeta },
+  { name: 'merch-skill', icon: Gift, theme: 'about-option--merch', title: t.value.navButtons.merchSkill, description: t.value.navButtons.merchSkillMeta },
+  { name: 'desking-skill', icon: Armchair, theme: 'about-option--desking', title: t.value.navButtons.deskingSkill, description: t.value.navButtons.deskingSkillMeta },
+  { name: 'k12-skill', icon: GraduationCap, theme: 'about-option--k12', title: t.value.navButtons.k12Skill, description: t.value.navButtons.k12SkillMeta },
+])
+const isAboutSectionActive = computed(() => route.path.startsWith('/incentive-plans') || route.path.startsWith('/studio') || industrySkills.value.some(item => route.path.startsWith('/' + item.name + '/')))
 const isModelSectionActive = computed(() => route.path.startsWith('/models/'))
 
 function closeImageMenu(event: FocusEvent) {
@@ -270,6 +279,10 @@ function closeEnterpriseMenu(event: FocusEvent) {
   if (!(event.relatedTarget instanceof Node) || !menu.contains(event.relatedTarget)) {
     enterpriseMenuOpen.value = false
   }
+}
+
+function toggleAboutMenu(event: MouseEvent) {
+  aboutMenuOpen.value = ('pointerType' in event && event.pointerType === 'mouse') || !aboutMenuOpen.value
 }
 
 function closeAboutMenu(event: FocusEvent) {
@@ -328,6 +341,16 @@ function closeModelMenu(event: FocusEvent) {
 .primary-nav a:hover, .primary-nav a.router-link-active, .nav-download-trigger:hover, .download-menu:focus-within .nav-download-trigger, .nav-image-trigger:hover, .nav-image-trigger.is-active, .image-menu:focus-within .nav-image-trigger { color: #142a3c; }.primary-nav a:hover::after, .primary-nav a.router-link-active::after, .nav-download-trigger:hover::after, .download-menu:focus-within .nav-download-trigger::after, .nav-image-trigger:hover::after, .nav-image-trigger.is-active::after, .image-menu:focus-within .nav-image-trigger::after { transform: scaleX(1); }
 .image-menu { position: relative; display: flex; align-items: stretch; }.nav-image-trigger { gap: 4px; padding: 0; border: 0; background: transparent; cursor: pointer; }.nav-image-trigger svg { transition: transform .24s ease; }.image-menu:hover .nav-image-trigger svg, .image-menu:focus-within .nav-image-trigger svg { transform: rotate(180deg); }
 .image-popover { position: absolute; top: calc(100% + 10px); left: 50%; z-index: 90; display: grid; width: 248px; gap: 5px; padding: 8px; border: 1px solid rgba(71,132,196,.28); border-radius: 8px; background: linear-gradient(145deg, #ffffff 0%, #f1f8fe 100%); box-shadow: 0 24px 52px rgba(32,77,119,.22), 0 2px 8px rgba(32,77,119,.08); transform: translateX(-50%); }.image-popover::before { position: absolute; top: -6px; left: calc(50% - 6px); width: 11px; height: 11px; border-top: 1px solid rgba(71,132,196,.28); border-left: 1px solid rgba(71,132,196,.28); background: #ffffff; content: ''; transform: rotate(45deg); }.image-option--creation::before, .workflow-option--workflows::before { background: #1b84d7; }.image-option--skill::before, .workflow-option--skills::before { background: #16866e; }.image-option--skill .download-option-icon, .workflow-option--skills .download-option-icon { border-color: rgba(22,134,110,.22); background: #e8f7f2; color: #14745f; }.image-option--prompts::before { background: #8e63d9; }.image-option--prompts .download-option-icon { border-color: rgba(142,99,217,.22); background: #f3edff; color: #7650c3; }.enterprise-option--fde::before { background: #8e63d9; }.enterprise-option--fde .download-option-icon { border-color: rgba(142,99,217,.22); background: #f3edff; color: #7650c3; }.enterprise-option--volcengine::before { background: #ef6b31; }.enterprise-option--volcengine .download-option-icon { border-color: rgba(239,107,49,.22); background: #fff1e9; color: #d65a22; }
+.industry-panel-enter-active, .industry-panel-leave-active { transition: opacity .15s ease; }
+.industry-panel-enter-from, .industry-panel-leave-to { opacity: 0; }
+.about-popover { width: min(302px, calc(100vw - 32px)); max-height: calc(100dvh - 100px); overflow-y: auto; }
+.about-menu::after { position: absolute; top: 100%; width: 100%; height: 10px; content: ''; }
+.about-popover .download-option { display: grid; }
+.about-option--merch::before { background: #16866e; }
+.about-option--merch .download-option-icon { border-color: #c2e5d9; background: #e8f7f2; color: #14745f; }
+.about-option--desking::before { background: #1b84d7; }
+.about-option--k12::before { background: #8e63d9; }
+.about-option--k12 .download-option-icon { border-color: #ded1f7; background: #f3edff; color: #7650c3; }
 .about-option--vlog::before { background: #db6248; }.about-option--vlog .download-option-icon { border-color: rgba(219,98,72,.22); background: #fff0eb; color: #bd4f31; }
 .about-option--fashion::before { background: #d9764f; }.about-option--fashion .download-option-icon { border-color: rgba(217,118,79,.22); background: #fff3eb; color: #bf5f39; }
 .docs-option--workbuddy::before { background: #17aa88; }
@@ -367,6 +390,14 @@ function closeModelMenu(event: FocusEvent) {
 .docs-option--guide::before { background:#1b84d7; }.docs-option--guide .download-option-icon { border-color:rgba(27,132,215,.2); background:#e8f5ff; color:#176fc1; }.docs-popover { width:260px; }
 .docs-option--guide .download-option-icon img { width:25px; height:25px; }
 .docs-option--harness::before { background:#1b9a70; }.docs-option--harness .download-option-icon { border-color:rgba(27,154,112,.22); background:#e8f8f1; color:#16805c; }
-.about-option--about::before { background:#8e63d9; }.about-option--about .download-option-icon { border-color:rgba(142,99,217,.22); background:#f3edff; color:#7650c3; }.about-option--blog::before { background:#1b84d7; }.about-option--blog .download-option-icon { border-color:rgba(27,132,215,.2); background:#e8f5ff; color:#176fc1; }.about-popover { width:248px; }
+.about-option--about::before { background:#8e63d9; }.about-option--about .download-option-icon { border-color:rgba(142,99,217,.22); background:#f3edff; color:#7650c3; }.about-option--blog::before { background:#1b84d7; }.about-option--blog .download-option-icon { border-color:rgba(27,132,215,.2); background:#e8f5ff; color:#176fc1; }
 .model-marketplace-option::before { background:#2468f2; }.model-marketplace-option .download-option-icon { border-color:rgba(36,104,242,.2); background:#edf5ff; color:#2468f2; }
+@media (max-width: 820px) {
+  .about-popover { position: fixed; top: 112px; left: auto; right: 16px; width: min(302px, calc(100vw - 32px)); max-height: calc(100dvh - 128px); }
+}
+@media (max-width: 480px) {
+  .primary-nav { justify-content: space-between; gap: 6px; }
+  .nav-download-trigger, .nav-image-trigger { gap: 1px; font-size: 12px; }
+  .nav-download-trigger > svg, .nav-image-trigger > svg { width: 10px; }
+}
 </style>

@@ -9,6 +9,46 @@ export const routes = [
     meta: { noindex: true },
   },
   {
+    path: '/fashion-skill/',
+    name: 'fashion-skill',
+    component: () => import('@/views/FashionSkillView.vue'),
+  },
+  {
+    path: '/merch-skill/',
+    name: 'merch-skill',
+    component: () => import('@/views/MerchSkillView.vue'),
+  },
+  {
+    path: '/desking-skill/',
+    name: 'desking-skill',
+    component: () => import('@/views/DeskingSkillView.vue'),
+  },
+  {
+    path: '/k12-skill/',
+    name: 'k12-skill',
+    component: () => import('@/views/K12SkillView.vue'),
+  },
+  {
+    path: '/fashion-skill/manual/',
+    name: 'fashion-manual',
+    component: () => import('@/views/FashionManualView.vue'),
+  },
+  {
+    path: '/merch-skill/manual/',
+    name: 'merch-manual',
+    component: () => import('@/views/MerchManualView.vue'),
+  },
+  {
+    path: '/desking-skill/manual/',
+    name: 'desking-manual',
+    component: () => import('@/views/DeskingManualView.vue'),
+  },
+  {
+    path: '/k12-skill/manual/',
+    name: 'k12-manual',
+    component: () => import('@/views/K12ManualView.vue'),
+  },
+  {
     path: '/studio/',
     name: 'studio',
     component: () => import('@/views/StudioView.vue'),

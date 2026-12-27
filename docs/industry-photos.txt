@@ -1,0 +1,11 @@
+Unsplash | https://unsplash.com/license
+chair.webp https://images.unsplash.com/photo-1580480055273-228ff5388ef8
+meeting.webp https://images.unsplash.com/photo-1497366858526-0766cadbe8fa
+lounge.webp https://images.unsplash.com/photo-1524758631624-e2822e304c36
+classroom.webp https://images.unsplash.com/photo-1509062522246-3755977927d7
+books.webp https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8
+ceramics.webp https://images.unsplash.com/photo-1490312278390-ab64016e0aa9
+
+Existing site gallery
+/assets/image-prompts/106.webp, 116.webp, 126.webp use the existing source and license metadata in src/data/image-prompts.json.
+These are illustrative visuals, not results produced by the three Skills.
