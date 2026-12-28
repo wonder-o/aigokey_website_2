@@ -1,6 +1,82 @@
 {
-  "lastSyncedAt": "2026-09-27T06:38:42.827Z",
+  "lastSyncedAt": "2026-12-27T07:15:15.311Z",
   "skills": [
+    {
+      "id": "anthropic-xlsx",
+      "name": "XLSX",
+      "description": {
+        "zh": "创建、分析和验证 Excel 工作簿，处理公式、格式、图表与结构化数据。",
+        "en": "Create, analyze, and verify Excel workbooks with formulas, formatting, charts, and structured data."
+      },
+      "category": "data",
+      "professions": [
+        "analyst",
+        "finance",
+        "operations",
+        "sales"
+      ],
+      "repo": "anthropics/skills",
+      "branch": "main",
+      "path": "skills/xlsx",
+      "source": "Anthropic",
+      "stars": 212612,
+      "forks": 24794,
+      "repoUpdatedAt": "2026-12-27T07:13:49Z",
+      "rating": 9.5,
+      "dimensions": {
+        "usefulness": 9.8,
+        "reliability": 9.5,
+        "ease": 9.1,
+        "maintenance": 9.6,
+        "documentation": 9.4,
+        "safety": 9.1
+      },
+      "review": {
+        "zh": "覆盖从数据清洗到成品表格的完整链路，验证步骤能明显减少公式和版式错误。",
+        "en": "Covers the full path from cleanup to finished workbook, with validation that catches formula and layout errors."
+      },
+      "bestFor": {
+        "zh": "经营分析、财务模型、报表自动化",
+        "en": "Business analysis, financial models, report automation"
+      },
+      "caution": {
+        "zh": "复杂宏、外部数据连接和企业模板需单独验证。",
+        "en": "Complex macros, external connections, and enterprise templates need separate validation."
+      },
+      "tags": [
+        "excel",
+        "data",
+        "analysis"
+      ],
+      "official": true,
+      "featured": true,
+      "difficulty": "intermediate",
+      "maturity": "established",
+      "setupTimeMinutes": 10,
+      "risk": "medium",
+      "platforms": [
+        "cross-platform"
+      ],
+      "permissions": [
+        "filesystem"
+      ],
+      "taskTypes": [
+        "analyze",
+        "write",
+        "verify"
+      ],
+      "prerequisites": {
+        "zh": "需要可读取的数据和字段说明。",
+        "en": "Requires readable data and field definitions."
+      },
+      "outputs": {
+        "zh": "分析结果、图表、模型或工作簿",
+        "en": "Analyses, charts, models, or workbooks"
+      },
+      "license": "NOASSERTION",
+      "openIssues": 1692,
+      "available": true
+    },
     {
       "id": "openai-openai-docs",
       "name": "OpenAI Docs",
@@ -18,9 +94,9 @@
       "branch": "main",
       "path": "skills/.curated/openai-docs",
       "source": "OpenAI",
-      "stars": 27650,
-      "forks": 1872,
-      "repoUpdatedAt": "2026-09-27T05:59:00Z",
+      "stars": 30835,
+      "forks": 2221,
+      "repoUpdatedAt": "2026-12-27T07:09:20Z",
       "rating": 9.5,
       "dimensions": {
         "usefulness": 9.8,
@@ -73,7 +149,7 @@
         "en": "Sourced findings, notes, or research documents"
       },
       "license": "NOASSERTION",
-      "openIssues": 298,
+      "openIssues": 305,
       "available": true
     },
     {
@@ -93,9 +169,9 @@
       "branch": "main",
       "path": "skills/systematic-debugging",
       "source": "Superpowers",
-      "stars": 291999,
-      "forks": 26133,
-      "repoUpdatedAt": "2026-09-27T06:22:56Z",
+      "stars": 344228,
+      "forks": 30501,
+      "repoUpdatedAt": "2026-12-27T07:14:18Z",
       "rating": 9.4,
       "dimensions": {
         "usefulness": 9.8,
@@ -148,7 +224,7 @@
         "en": "Code, tests, or reviewable changes"
       },
       "license": "MIT",
-      "openIssues": 258,
+      "openIssues": 253,
       "available": true
     },
     {
@@ -169,9 +245,9 @@
       "branch": "main",
       "path": "skills/docx",
       "source": "Anthropic",
-      "stars": 178581,
-      "forks": 21134,
-      "repoUpdatedAt": "2026-09-27T05:58:35Z",
+      "stars": 212612,
+      "forks": 24794,
+      "repoUpdatedAt": "2026-12-27T07:13:49Z",
       "rating": 9.4,
       "dimensions": {
         "usefulness": 9.7,
@@ -224,83 +300,7 @@
         "en": "Deliverable documents with visual verification"
       },
       "license": "NOASSERTION",
-      "openIssues": 1339,
-      "available": true
-    },
-    {
-      "id": "anthropic-xlsx",
-      "name": "XLSX",
-      "description": {
-        "zh": "创建、分析和验证 Excel 工作簿，处理公式、格式、图表与结构化数据。",
-        "en": "Create, analyze, and verify Excel workbooks with formulas, formatting, charts, and structured data."
-      },
-      "category": "data",
-      "professions": [
-        "analyst",
-        "finance",
-        "operations",
-        "sales"
-      ],
-      "repo": "anthropics/skills",
-      "branch": "main",
-      "path": "skills/xlsx",
-      "source": "Anthropic",
-      "stars": 178581,
-      "forks": 21134,
-      "repoUpdatedAt": "2026-09-27T05:58:35Z",
-      "rating": 9.4,
-      "dimensions": {
-        "usefulness": 9.8,
-        "reliability": 9.5,
-        "ease": 9.1,
-        "maintenance": 9.6,
-        "documentation": 9.4,
-        "safety": 9.1
-      },
-      "review": {
-        "zh": "覆盖从数据清洗到成品表格的完整链路，验证步骤能明显减少公式和版式错误。",
-        "en": "Covers the full path from cleanup to finished workbook, with validation that catches formula and layout errors."
-      },
-      "bestFor": {
-        "zh": "经营分析、财务模型、报表自动化",
-        "en": "Business analysis, financial models, report automation"
-      },
-      "caution": {
-        "zh": "复杂宏、外部数据连接和企业模板需单独验证。",
-        "en": "Complex macros, external connections, and enterprise templates need separate validation."
-      },
-      "tags": [
-        "excel",
-        "data",
-        "analysis"
-      ],
-      "official": true,
-      "featured": true,
-      "difficulty": "intermediate",
-      "maturity": "established",
-      "setupTimeMinutes": 10,
-      "risk": "medium",
-      "platforms": [
-        "cross-platform"
-      ],
-      "permissions": [
-        "filesystem"
-      ],
-      "taskTypes": [
-        "analyze",
-        "write",
-        "verify"
-      ],
-      "prerequisites": {
-        "zh": "需要可读取的数据和字段说明。",
-        "en": "Requires readable data and field definitions."
-      },
-      "outputs": {
-        "zh": "分析结果、图表、模型或工作簿",
-        "en": "Analyses, charts, models, or workbooks"
-      },
-      "license": "NOASSERTION",
-      "openIssues": 1339,
+      "openIssues": 1692,
       "available": true
     },
     {
@@ -321,9 +321,9 @@
       "branch": "main",
       "path": "skills/pptx",
       "source": "Anthropic",
-      "stars": 178581,
-      "forks": 21134,
-      "repoUpdatedAt": "2026-09-27T05:58:35Z",
+      "stars": 212612,
+      "forks": 24794,
+      "repoUpdatedAt": "2026-12-27T07:13:49Z",
       "rating": 9.4,
       "dimensions": {
         "usefulness": 9.7,
@@ -376,7 +376,7 @@
         "en": "Designs, visual assets, or implementation guidance"
       },
       "license": "NOASSERTION",
-      "openIssues": 1339,
+      "openIssues": 1692,
       "available": true
     },
     {
@@ -396,9 +396,9 @@
       "branch": "main",
       "path": "skills/.curated/playwright",
       "source": "OpenAI",
-      "stars": 27650,
-      "forks": 1872,
-      "repoUpdatedAt": "2026-09-27T05:59:00Z",
+      "stars": 30835,
+      "forks": 2221,
+      "repoUpdatedAt": "2026-12-27T07:09:20Z",
       "rating": 9.4,
       "dimensions": {
         "usefulness": 9.8,
@@ -453,7 +453,7 @@
         "en": "Code, tests, or reviewable changes"
       },
       "license": "NOASSERTION",
-      "openIssues": 298,
+      "openIssues": 305,
       "available": true
     },
     {
@@ -473,9 +473,9 @@
       "branch": "main",
       "path": "skills/test-driven-development",
       "source": "Superpowers",
-      "stars": 291999,
-      "forks": 26133,
-      "repoUpdatedAt": "2026-09-27T06:22:56Z",
+      "stars": 344228,
+      "forks": 30501,
+      "repoUpdatedAt": "2026-12-27T07:14:18Z",
       "rating": 9.3,
       "dimensions": {
         "usefulness": 9.6,
@@ -529,1059 +529,7 @@
         "en": "Code, tests, or reviewable changes"
       },
       "license": "MIT",
-      "openIssues": 258,
-      "available": true
-    },
-    {
-      "id": "anthropic-frontend-design",
-      "name": "Frontend Design",
-      "description": {
-        "zh": "为网站和应用生成更有辨识度、可用且接近生产质量的前端界面。",
-        "en": "Build distinctive, usable, production-oriented interfaces for websites and applications."
-      },
-      "category": "design",
-      "professions": [
-        "developer",
-        "designer",
-        "product"
-      ],
-      "repo": "anthropics/skills",
-      "branch": "main",
-      "path": "skills/frontend-design",
-      "source": "Anthropic",
-      "stars": 178581,
-      "forks": 21134,
-      "repoUpdatedAt": "2026-09-27T05:58:35Z",
-      "rating": 9.3,
-      "dimensions": {
-        "usefulness": 9.5,
-        "reliability": 9.1,
-        "ease": 9,
-        "maintenance": 9.5,
-        "documentation": 9.4,
-        "safety": 9.1
-      },
-      "review": {
-        "zh": "能显著改善默认生成界面的质感，兼顾视觉判断和可实现性。",
-        "en": "Meaningfully improves generic generated UIs while balancing visual judgment with implementation reality."
-      },
-      "bestFor": {
-        "zh": "产品原型、官网、后台与交互工具",
-        "en": "Product prototypes, websites, dashboards, interactive tools"
-      },
-      "caution": {
-        "zh": "必须结合现有设计系统和真实用户场景使用。",
-        "en": "Use it with the existing design system and real user context."
-      },
-      "tags": [
-        "frontend",
-        "ui",
-        "ux"
-      ],
-      "official": true,
-      "featured": false,
-      "difficulty": "intermediate",
-      "maturity": "established",
-      "setupTimeMinutes": 10,
-      "risk": "low",
-      "platforms": [
-        "cross-platform"
-      ],
-      "permissions": [
-        "filesystem"
-      ],
-      "taskTypes": [
-        "design",
-        "build",
-        "review"
-      ],
-      "prerequisites": {
-        "zh": "最好提供品牌规范、参考素材或目标受众。",
-        "en": "Works best with brand rules, references, or audience context."
-      },
-      "outputs": {
-        "zh": "设计稿、视觉资产或实现建议",
-        "en": "Designs, visual assets, or implementation guidance"
-      },
-      "license": "NOASSERTION",
-      "openIssues": 1339,
-      "available": true
-    },
-    {
-      "id": "anthropic-skill-creator",
-      "name": "Skill Creator",
-      "description": {
-        "zh": "把重复工作沉淀为结构清晰、触发准确、可维护的 Codex Skill。",
-        "en": "Turn repeatable work into well-structured, accurately triggered, maintainable Codex skills."
-      },
-      "category": "productivity",
-      "professions": [
-        "developer",
-        "operations",
-        "creator",
-        "founder"
-      ],
-      "repo": "anthropics/skills",
-      "branch": "main",
-      "path": "skills/skill-creator",
-      "source": "Anthropic",
-      "stars": 178581,
-      "forks": 21134,
-      "repoUpdatedAt": "2026-09-27T05:58:35Z",
-      "rating": 9.3,
-      "dimensions": {
-        "usefulness": 9.5,
-        "reliability": 9.2,
-        "ease": 8.7,
-        "maintenance": 9.4,
-        "documentation": 9.4,
-        "safety": 9.1
-      },
-      "review": {
-        "zh": "适合把团队 SOP 变成可重复调用的能力，是从“使用 Skills”走向“拥有工作流”的关键工具。",
-        "en": "A key bridge from using skills to owning repeatable workflows by turning team SOPs into reusable capabilities."
-      },
-      "bestFor": {
-        "zh": "团队 SOP、专业流程、个人自动化",
-        "en": "Team SOPs, specialist workflows, personal automation"
-      },
-      "caution": {
-        "zh": "需要投入时间验证触发描述、边界和示例。",
-        "en": "Requires time to validate trigger descriptions, boundaries, and examples."
-      },
-      "tags": [
-        "skills",
-        "workflow",
-        "automation"
-      ],
-      "official": true,
-      "featured": false,
-      "difficulty": "advanced",
-      "maturity": "established",
-      "setupTimeMinutes": 20,
-      "risk": "medium",
-      "platforms": [
-        "cross-platform"
-      ],
-      "permissions": [
-        "filesystem"
-      ],
-      "taskTypes": [
-        "plan",
-        "write",
-        "verify"
-      ],
-      "prerequisites": {
-        "zh": "涉及写入或移动文件时应先确认范围。",
-        "en": "Confirm scope before writing or moving files."
-      },
-      "outputs": {
-        "zh": "整理结果、自动化流程或知识资产",
-        "en": "Organized outputs, automations, or knowledge assets"
-      },
-      "license": "NOASSERTION",
-      "openIssues": 1339,
-      "available": true
-    },
-    {
-      "id": "anthropic-algorithmic-art",
-      "name": "Algorithmic Art",
-      "description": {
-        "zh": "使用代码与可控随机性生成具有一致风格的算法艺术。",
-        "en": "Generate stylistically coherent algorithmic art with code and controlled randomness."
-      },
-      "category": "design",
-      "professions": [
-        "designer",
-        "creator",
-        "developer",
-        "teacher"
-      ],
-      "repo": "anthropics/skills",
-      "branch": "main",
-      "path": "skills/algorithmic-art",
-      "source": "Anthropic",
-      "stars": 178581,
-      "forks": 21134,
-      "openIssues": 1339,
-      "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T05:58:35Z",
-      "rating": 9.3,
-      "dimensions": {
-        "usefulness": 9.3,
-        "reliability": 9.3,
-        "ease": 8.7,
-        "maintenance": 9.3,
-        "documentation": 9.3,
-        "safety": 9.5
-      },
-      "review": {
-        "zh": "兼顾审美判断与可执行产出，适合快速形成视觉方案。",
-        "en": "Balances visual judgment with executable creative output."
-      },
-      "bestFor": {
-        "zh": "界面、品牌、视觉素材与设计系统",
-        "en": "Interfaces, brands, visual assets, and design systems"
-      },
-      "caution": {
-        "zh": "风险较低，但正式交付前仍应检查结果。",
-        "en": "Low risk, but review results before formal delivery."
-      },
-      "tags": [
-        "generative-art",
-        "canvas",
-        "creative-coding"
-      ],
-      "official": true,
-      "featured": false,
-      "difficulty": "intermediate",
-      "maturity": "established",
-      "setupTimeMinutes": 10,
-      "risk": "low",
-      "platforms": [
-        "web"
-      ],
-      "permissions": [
-        "filesystem"
-      ],
-      "taskTypes": [
-        "design",
-        "generate"
-      ],
-      "prerequisites": {
-        "zh": "最好提供品牌规范、参考素材或目标受众。",
-        "en": "Works best with brand rules, references, or audience context."
-      },
-      "outputs": {
-        "zh": "设计稿、视觉资产或实现建议",
-        "en": "Designs, visual assets, or implementation guidance"
-      },
-      "available": true
-    },
-    {
-      "id": "anthropic-brand-guidelines",
-      "name": "Brand Guidelines",
-      "description": {
-        "zh": "把品牌颜色、字体、语气和版式规则应用到具体交付物。",
-        "en": "Apply brand colors, typography, voice, and layout rules to deliverables."
-      },
-      "category": "design",
-      "professions": [
-        "designer",
-        "marketing",
-        "creator",
-        "operations"
-      ],
-      "repo": "anthropics/skills",
-      "branch": "main",
-      "path": "skills/brand-guidelines",
-      "source": "Anthropic",
-      "stars": 178581,
-      "forks": 21134,
-      "openIssues": 1339,
-      "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T05:58:35Z",
-      "rating": 9.3,
-      "dimensions": {
-        "usefulness": 9.3,
-        "reliability": 9.3,
-        "ease": 9,
-        "maintenance": 9.3,
-        "documentation": 9.3,
-        "safety": 9.5
-      },
-      "review": {
-        "zh": "兼顾审美判断与可执行产出，适合快速形成视觉方案。",
-        "en": "Balances visual judgment with executable creative output."
-      },
-      "bestFor": {
-        "zh": "界面、品牌、视觉素材与设计系统",
-        "en": "Interfaces, brands, visual assets, and design systems"
-      },
-      "caution": {
-        "zh": "风险较低，但正式交付前仍应检查结果。",
-        "en": "Low risk, but review results before formal delivery."
-      },
-      "tags": [
-        "brand",
-        "identity",
-        "guidelines"
-      ],
-      "official": true,
-      "featured": false,
-      "difficulty": "starter",
-      "maturity": "established",
-      "setupTimeMinutes": 5,
-      "risk": "low",
-      "platforms": [
-        "cross-platform"
-      ],
-      "permissions": [
-        "filesystem"
-      ],
-      "taskTypes": [
-        "design",
-        "review"
-      ],
-      "prerequisites": {
-        "zh": "最好提供品牌规范、参考素材或目标受众。",
-        "en": "Works best with brand rules, references, or audience context."
-      },
-      "outputs": {
-        "zh": "设计稿、视觉资产或实现建议",
-        "en": "Designs, visual assets, or implementation guidance"
-      },
-      "available": true
-    },
-    {
-      "id": "anthropic-canvas-design",
-      "name": "Canvas Design",
-      "description": {
-        "zh": "为海报、图形和静态视觉内容建立构图并输出成品。",
-        "en": "Compose and produce posters, graphics, and other static visual work."
-      },
-      "category": "design",
-      "professions": [
-        "designer",
-        "marketing",
-        "creator",
-        "teacher"
-      ],
-      "repo": "anthropics/skills",
-      "branch": "main",
-      "path": "skills/canvas-design",
-      "source": "Anthropic",
-      "stars": 178581,
-      "forks": 21134,
-      "openIssues": 1339,
-      "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T05:58:35Z",
-      "rating": 9.3,
-      "dimensions": {
-        "usefulness": 9.3,
-        "reliability": 9.3,
-        "ease": 8.7,
-        "maintenance": 9.3,
-        "documentation": 9.3,
-        "safety": 9.5
-      },
-      "review": {
-        "zh": "兼顾审美判断与可执行产出，适合快速形成视觉方案。",
-        "en": "Balances visual judgment with executable creative output."
-      },
-      "bestFor": {
-        "zh": "界面、品牌、视觉素材与设计系统",
-        "en": "Interfaces, brands, visual assets, and design systems"
-      },
-      "caution": {
-        "zh": "风险较低，但正式交付前仍应检查结果。",
-        "en": "Low risk, but review results before formal delivery."
-      },
-      "tags": [
-        "canvas",
-        "poster",
-        "graphic-design"
-      ],
-      "official": true,
-      "featured": false,
-      "difficulty": "intermediate",
-      "maturity": "established",
-      "setupTimeMinutes": 10,
-      "risk": "low",
-      "platforms": [
-        "cross-platform"
-      ],
-      "permissions": [
-        "filesystem"
-      ],
-      "taskTypes": [
-        "design",
-        "generate"
-      ],
-      "prerequisites": {
-        "zh": "最好提供品牌规范、参考素材或目标受众。",
-        "en": "Works best with brand rules, references, or audience context."
-      },
-      "outputs": {
-        "zh": "设计稿、视觉资产或实现建议",
-        "en": "Designs, visual assets, or implementation guidance"
-      },
-      "available": true
-    },
-    {
-      "id": "anthropic-doc-coauthoring",
-      "name": "Doc Coauthoring",
-      "description": {
-        "zh": "通过采访式流程共同起草、修改和校验结构化文档。",
-        "en": "Coauthor structured documents through an interview, drafting, and validation workflow."
-      },
-      "category": "documents",
-      "professions": [
-        "operations",
-        "product",
-        "researcher",
-        "manager"
-      ],
-      "repo": "anthropics/skills",
-      "branch": "main",
-      "path": "skills/doc-coauthoring",
-      "source": "Anthropic",
-      "stars": 178581,
-      "forks": 21134,
-      "openIssues": 1339,
-      "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T05:58:35Z",
-      "rating": 9.3,
-      "dimensions": {
-        "usefulness": 9.3,
-        "reliability": 9.3,
-        "ease": 9,
-        "maintenance": 9.3,
-        "documentation": 9.3,
-        "safety": 9.5
-      },
-      "review": {
-        "zh": "关注内容结构与交付格式，适合正式办公材料。",
-        "en": "Focuses on both content structure and delivery format."
-      },
-      "bestFor": {
-        "zh": "报告、方案、合同草稿与办公文档",
-        "en": "Reports, proposals, drafts, and office documents"
-      },
-      "caution": {
-        "zh": "风险较低，但正式交付前仍应检查结果。",
-        "en": "Low risk, but review results before formal delivery."
-      },
-      "tags": [
-        "writing",
-        "documents",
-        "collaboration"
-      ],
-      "official": true,
-      "featured": false,
-      "difficulty": "starter",
-      "maturity": "established",
-      "setupTimeMinutes": 5,
-      "risk": "low",
-      "platforms": [
-        "cross-platform"
-      ],
-      "permissions": [
-        "filesystem"
-      ],
-      "taskTypes": [
-        "write",
-        "edit"
-      ],
-      "prerequisites": {
-        "zh": "需要明确交付格式、目标读者和内容材料。",
-        "en": "Requires the delivery format, target audience, and source material."
-      },
-      "outputs": {
-        "zh": "可交付文档与视觉校验结果",
-        "en": "Deliverable documents with visual verification"
-      },
-      "available": true
-    },
-    {
-      "id": "anthropic-internal-comms",
-      "name": "Internal Comms",
-      "description": {
-        "zh": "把项目状态、变更和决策整理为适合内部传播的沟通稿。",
-        "en": "Turn project status, changes, and decisions into clear internal communications."
-      },
-      "category": "communication",
-      "professions": [
-        "operations",
-        "manager",
-        "hr",
-        "executive"
-      ],
-      "repo": "anthropics/skills",
-      "branch": "main",
-      "path": "skills/internal-comms",
-      "source": "Anthropic",
-      "stars": 178581,
-      "forks": 21134,
-      "openIssues": 1339,
-      "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T05:58:35Z",
-      "rating": 9.3,
-      "dimensions": {
-        "usefulness": 9.3,
-        "reliability": 9.3,
-        "ease": 9,
-        "maintenance": 9.3,
-        "documentation": 9.3,
-        "safety": 9.5
-      },
-      "review": {
-        "zh": "把分散信息整理成清晰沟通材料，减少遗漏和歧义。",
-        "en": "Turns scattered information into clear communication with fewer omissions."
-      },
-      "bestFor": {
-        "zh": "会议纪要、内部沟通与团队同步",
-        "en": "Meeting notes, internal communications, and team updates"
-      },
-      "caution": {
-        "zh": "风险较低，但正式交付前仍应检查结果。",
-        "en": "Low risk, but review results before formal delivery."
-      },
-      "tags": [
-        "communications",
-        "status",
-        "team"
-      ],
-      "official": true,
-      "featured": false,
-      "difficulty": "starter",
-      "maturity": "established",
-      "setupTimeMinutes": 5,
-      "risk": "low",
-      "platforms": [
-        "cross-platform"
-      ],
-      "permissions": [
-        "filesystem"
-      ],
-      "taskTypes": [
-        "write",
-        "summarize"
-      ],
-      "prerequisites": {
-        "zh": "需要会议材料或清晰的沟通对象。",
-        "en": "Requires meeting material or a defined audience."
-      },
-      "outputs": {
-        "zh": "纪要、公告、摘要或行动项",
-        "en": "Notes, announcements, summaries, or action items"
-      },
-      "available": true
-    },
-    {
-      "id": "anthropic-pdf",
-      "name": "PDF",
-      "description": {
-        "zh": "读取、创建、编辑并渲染验证 PDF 文件。",
-        "en": "Read, create, edit, and render-verify PDF files."
-      },
-      "category": "documents",
-      "professions": [
-        "operations",
-        "finance",
-        "legal",
-        "researcher"
-      ],
-      "repo": "anthropics/skills",
-      "branch": "main",
-      "path": "skills/pdf",
-      "source": "Anthropic",
-      "stars": 178581,
-      "forks": 21134,
-      "openIssues": 1339,
-      "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T05:58:35Z",
-      "rating": 9.3,
-      "dimensions": {
-        "usefulness": 9.3,
-        "reliability": 9.3,
-        "ease": 8.7,
-        "maintenance": 9.3,
-        "documentation": 9.3,
-        "safety": 9.5
-      },
-      "review": {
-        "zh": "关注内容结构与交付格式，适合正式办公材料。",
-        "en": "Focuses on both content structure and delivery format."
-      },
-      "bestFor": {
-        "zh": "报告、方案、合同草稿与办公文档",
-        "en": "Reports, proposals, drafts, and office documents"
-      },
-      "caution": {
-        "zh": "风险较低，但正式交付前仍应检查结果。",
-        "en": "Low risk, but review results before formal delivery."
-      },
-      "tags": [
-        "pdf",
-        "document",
-        "render"
-      ],
-      "official": true,
-      "featured": false,
-      "difficulty": "intermediate",
-      "maturity": "established",
-      "setupTimeMinutes": 5,
-      "risk": "low",
-      "platforms": [
-        "cross-platform"
-      ],
-      "permissions": [
-        "filesystem"
-      ],
-      "taskTypes": [
-        "read",
-        "write",
-        "verify"
-      ],
-      "prerequisites": {
-        "zh": "需要明确交付格式、目标读者和内容材料。",
-        "en": "Requires the delivery format, target audience, and source material."
-      },
-      "outputs": {
-        "zh": "可交付文档与视觉校验结果",
-        "en": "Deliverable documents with visual verification"
-      },
-      "available": true
-    },
-    {
-      "id": "anthropic-slack-gif-creator",
-      "name": "Slack GIF Creator",
-      "description": {
-        "zh": "为 Slack 沟通制作体积合适、节奏清晰的动画 GIF。",
-        "en": "Create compact, well-paced animated GIFs for Slack communication."
-      },
-      "category": "media",
-      "professions": [
-        "creator",
-        "marketing",
-        "operations",
-        "designer"
-      ],
-      "repo": "anthropics/skills",
-      "branch": "main",
-      "path": "skills/slack-gif-creator",
-      "source": "Anthropic",
-      "stars": 178581,
-      "forks": 21134,
-      "openIssues": 1339,
-      "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T05:58:35Z",
-      "rating": 9.3,
-      "dimensions": {
-        "usefulness": 9.3,
-        "reliability": 9.3,
-        "ease": 8.7,
-        "maintenance": 9.3,
-        "documentation": 9.3,
-        "safety": 9.5
-      },
-      "review": {
-        "zh": "适合音频、图像和视频等非结构化素材的生产与处理。",
-        "en": "Supports production and processing of audio, image, and video assets."
-      },
-      "bestFor": {
-        "zh": "转录、截图、语音与媒体处理",
-        "en": "Transcription, screenshots, speech, and media processing"
-      },
-      "caution": {
-        "zh": "风险较低，但正式交付前仍应检查结果。",
-        "en": "Low risk, but review results before formal delivery."
-      },
-      "tags": [
-        "gif",
-        "slack",
-        "animation"
-      ],
-      "official": true,
-      "featured": false,
-      "difficulty": "intermediate",
-      "maturity": "established",
-      "setupTimeMinutes": 10,
-      "risk": "low",
-      "platforms": [
-        "cross-platform"
-      ],
-      "permissions": [
-        "filesystem"
-      ],
-      "taskTypes": [
-        "design",
-        "generate"
-      ],
-      "prerequisites": {
-        "zh": "需要相应媒体文件或生成服务权限。",
-        "en": "Requires media files or access to the relevant generation service."
-      },
-      "outputs": {
-        "zh": "媒体文件、转录文本或处理结果",
-        "en": "Media files, transcripts, or processed outputs"
-      },
-      "available": true
-    },
-    {
-      "id": "anthropic-theme-factory",
-      "name": "Theme Factory",
-      "description": {
-        "zh": "为文档、网页或演示材料生成一致的主题系统。",
-        "en": "Generate consistent theme systems for documents, web pages, or presentations."
-      },
-      "category": "design",
-      "professions": [
-        "designer",
-        "marketing",
-        "teacher",
-        "creator"
-      ],
-      "repo": "anthropics/skills",
-      "branch": "main",
-      "path": "skills/theme-factory",
-      "source": "Anthropic",
-      "stars": 178581,
-      "forks": 21134,
-      "openIssues": 1339,
-      "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T05:58:35Z",
-      "rating": 9.3,
-      "dimensions": {
-        "usefulness": 9.3,
-        "reliability": 9.3,
-        "ease": 9,
-        "maintenance": 9.3,
-        "documentation": 9.3,
-        "safety": 9.5
-      },
-      "review": {
-        "zh": "兼顾审美判断与可执行产出，适合快速形成视觉方案。",
-        "en": "Balances visual judgment with executable creative output."
-      },
-      "bestFor": {
-        "zh": "界面、品牌、视觉素材与设计系统",
-        "en": "Interfaces, brands, visual assets, and design systems"
-      },
-      "caution": {
-        "zh": "风险较低，但正式交付前仍应检查结果。",
-        "en": "Low risk, but review results before formal delivery."
-      },
-      "tags": [
-        "theme",
-        "color",
-        "typography"
-      ],
-      "official": true,
-      "featured": false,
-      "difficulty": "starter",
-      "maturity": "established",
-      "setupTimeMinutes": 5,
-      "risk": "low",
-      "platforms": [
-        "cross-platform"
-      ],
-      "permissions": [
-        "filesystem"
-      ],
-      "taskTypes": [
-        "design",
-        "configure"
-      ],
-      "prerequisites": {
-        "zh": "最好提供品牌规范、参考素材或目标受众。",
-        "en": "Works best with brand rules, references, or audience context."
-      },
-      "outputs": {
-        "zh": "设计稿、视觉资产或实现建议",
-        "en": "Designs, visual assets, or implementation guidance"
-      },
-      "available": true
-    },
-    {
-      "id": "vercel-react-best-practices",
-      "name": "React Best Practices",
-      "description": {
-        "zh": "依据 Vercel 工程经验审查 React 与 Next.js 代码，优化性能、数据流和打包结果。",
-        "en": "Review React and Next.js code using Vercel engineering guidance for performance, data flow, and bundles."
-      },
-      "category": "development",
-      "professions": [
-        "developer",
-        "architect"
-      ],
-      "repo": "vercel-labs/agent-skills",
-      "branch": "main",
-      "path": "skills/react-best-practices",
-      "source": "Vercel Labs",
-      "stars": 31593,
-      "forks": 2766,
-      "repoUpdatedAt": "2026-09-27T06:37:12Z",
-      "rating": 9.3,
-      "dimensions": {
-        "usefulness": 9.7,
-        "reliability": 9.5,
-        "ease": 9.2,
-        "maintenance": 9.6,
-        "documentation": 8.8,
-        "safety": 9.1
-      },
-      "review": {
-        "zh": "规则具体、来源可信，适合在功能完成后做一轮 React 性能和架构体检。",
-        "en": "Specific, credible rules make this ideal for a React performance and architecture pass after implementation."
-      },
-      "bestFor": {
-        "zh": "Next.js 性能优化、代码审查、架构调整",
-        "en": "Next.js optimization, code review, architecture improvements"
-      },
-      "caution": {
-        "zh": "部分建议针对 React/Next.js，不应机械套用到其他框架。",
-        "en": "Some guidance is React/Next.js-specific and should not be copied mechanically to other frameworks."
-      },
-      "tags": [
-        "react",
-        "nextjs",
-        "performance"
-      ],
-      "official": false,
-      "featured": true,
-      "difficulty": "intermediate",
-      "maturity": "growing",
-      "setupTimeMinutes": 5,
-      "risk": "medium",
-      "platforms": [
-        "cross-platform"
-      ],
-      "permissions": [
-        "filesystem"
-      ],
-      "taskTypes": [
-        "review",
-        "optimize",
-        "fix"
-      ],
-      "prerequisites": {
-        "zh": "需要现有代码仓库和可运行的开发环境。",
-        "en": "Requires an existing repository and working development environment."
-      },
-      "outputs": {
-        "zh": "代码、测试或可审查的变更",
-        "en": "Code, tests, or reviewable changes"
-      },
-      "license": "NOASSERTION",
-      "openIssues": 173,
-      "available": true
-    },
-    {
-      "id": "openai-security-best-practices",
-      "name": "Security Best Practices",
-      "description": {
-        "zh": "针对常见语言与框架进行安全审查，识别风险并给出可执行的加固建议。",
-        "en": "Review common languages and frameworks for security risks and provide actionable hardening guidance."
-      },
-      "category": "security",
-      "professions": [
-        "developer",
-        "devops",
-        "security"
-      ],
-      "repo": "openai/skills",
-      "branch": "main",
-      "path": "skills/.curated/security-best-practices",
-      "source": "OpenAI",
-      "stars": 27650,
-      "forks": 1872,
-      "repoUpdatedAt": "2026-09-27T05:59:00Z",
-      "rating": 9.3,
-      "dimensions": {
-        "usefulness": 9.6,
-        "reliability": 9.4,
-        "ease": 8.9,
-        "maintenance": 9.6,
-        "documentation": 9.4,
-        "safety": 9.1
-      },
-      "review": {
-        "zh": "适合在提交前补一次安全视角审查，能把抽象原则落到具体代码。",
-        "en": "A strong pre-merge security pass that turns general principles into concrete code actions."
-      },
-      "bestFor": {
-        "zh": "代码审查、上线前检查、安全整改",
-        "en": "Code review, release checks, security remediation"
-      },
-      "caution": {
-        "zh": "不能替代渗透测试、依赖扫描或专业审计。",
-        "en": "Does not replace penetration testing, dependency scanning, or professional audits."
-      },
-      "tags": [
-        "security",
-        "review",
-        "hardening"
-      ],
-      "official": true,
-      "featured": false,
-      "difficulty": "intermediate",
-      "maturity": "established",
-      "setupTimeMinutes": 10,
-      "risk": "low",
-      "platforms": [
-        "cross-platform"
-      ],
-      "permissions": [
-        "filesystem"
-      ],
-      "taskTypes": [
-        "audit",
-        "review",
-        "fix"
-      ],
-      "prerequisites": {
-        "zh": "需要代码库、系统边界和关键数据流说明。",
-        "en": "Requires the codebase, system boundaries, and key data flows."
-      },
-      "outputs": {
-        "zh": "风险清单、威胁模型或整改建议",
-        "en": "Risk registers, threat models, or remediation guidance"
-      },
-      "license": "NOASSERTION",
-      "openIssues": 298,
-      "available": true
-    },
-    {
-      "id": "superpowers-brainstorming",
-      "name": "Brainstorming",
-      "description": {
-        "zh": "在实现前通过问题澄清、备选方案和权衡形成可执行设计。",
-        "en": "Develop an executable design through clarification, alternatives, and tradeoffs before implementation."
-      },
-      "category": "project",
-      "professions": [
-        "product",
-        "developer",
-        "designer",
-        "founder"
-      ],
-      "repo": "obra/superpowers",
-      "branch": "main",
-      "path": "skills/brainstorming",
-      "source": "Superpowers",
-      "stars": 291999,
-      "forks": 26133,
-      "openIssues": 258,
-      "license": "MIT",
-      "repoUpdatedAt": "2026-09-27T06:22:56Z",
-      "rating": 9.2,
-      "dimensions": {
-        "usefulness": 9.1,
-        "reliability": 8.9,
-        "ease": 9,
-        "maintenance": 9,
-        "documentation": 8.8,
-        "safety": 9.5
-      },
-      "review": {
-        "zh": "帮助把模糊目标拆成可执行步骤，并保留决策上下文。",
-        "en": "Turns ambiguous goals into executable steps while preserving decisions."
-      },
-      "bestFor": {
-        "zh": "需求梳理、计划、任务推进与复盘",
-        "en": "Scoping, planning, execution, and retrospectives"
-      },
-      "caution": {
-        "zh": "风险较低，但正式交付前仍应检查结果。",
-        "en": "Low risk, but review results before formal delivery."
-      },
-      "tags": [
-        "brainstorming",
-        "design",
-        "decisions"
-      ],
-      "official": false,
-      "featured": false,
-      "difficulty": "starter",
-      "maturity": "growing",
-      "setupTimeMinutes": 3,
-      "risk": "low",
-      "platforms": [
-        "cross-platform"
-      ],
-      "permissions": [
-        "none"
-      ],
-      "taskTypes": [
-        "ideate",
-        "plan"
-      ],
-      "prerequisites": {
-        "zh": "需要提供目标、约束和当前状态。",
-        "en": "Requires goals, constraints, and current-state context."
-      },
-      "outputs": {
-        "zh": "计划、任务、决策或状态记录",
-        "en": "Plans, tasks, decisions, or status records"
-      },
-      "available": true
-    },
-    {
-      "id": "superpowers-verification-before-completion",
-      "name": "Verification Before Completion",
-      "description": {
-        "zh": "在宣称完成前运行与需求对应的验证，并记录实际结果。",
-        "en": "Run requirement-matched verification and capture evidence before claiming completion."
-      },
-      "category": "testing",
-      "professions": [
-        "developer",
-        "qa",
-        "devops",
-        "manager"
-      ],
-      "repo": "obra/superpowers",
-      "branch": "main",
-      "path": "skills/verification-before-completion",
-      "source": "Superpowers",
-      "stars": 291999,
-      "forks": 26133,
-      "openIssues": 258,
-      "license": "MIT",
-      "repoUpdatedAt": "2026-09-27T06:22:56Z",
-      "rating": 9.2,
-      "dimensions": {
-        "usefulness": 9.1,
-        "reliability": 8.9,
-        "ease": 9,
-        "maintenance": 9,
-        "documentation": 8.8,
-        "safety": 9.5
-      },
-      "review": {
-        "zh": "把重复验收变成可复现流程，适合发布前质量检查。",
-        "en": "Turns repetitive QA into reproducible checks before release."
-      },
-      "bestFor": {
-        "zh": "回归测试、验收与故障复现",
-        "en": "Regression testing, acceptance, and reproduction"
-      },
-      "caution": {
-        "zh": "风险较低，但正式交付前仍应检查结果。",
-        "en": "Low risk, but review results before formal delivery."
-      },
-      "tags": [
-        "verification",
-        "evidence",
-        "quality"
-      ],
-      "official": false,
-      "featured": false,
-      "difficulty": "starter",
-      "maturity": "growing",
-      "setupTimeMinutes": 2,
-      "risk": "low",
-      "platforms": [
-        "cross-platform"
-      ],
-      "permissions": [
-        "filesystem",
-        "shell"
-      ],
-      "taskTypes": [
-        "verify",
-        "audit"
-      ],
-      "prerequisites": {
-        "zh": "需要可访问的测试环境或样例。",
-        "en": "Requires an accessible test environment or fixture."
-      },
-      "outputs": {
-        "zh": "测试记录、截图或问题清单",
-        "en": "Test evidence, screenshots, or issue lists"
-      },
+      "openIssues": 253,
       "available": true
     },
     {
@@ -1601,12 +549,12 @@
       "branch": "main",
       "path": "skills/dispatching-parallel-agents",
       "source": "Superpowers",
-      "stars": 291999,
-      "forks": 26133,
-      "openIssues": 258,
+      "stars": 344228,
+      "forks": 30501,
+      "openIssues": 253,
       "license": "MIT",
-      "repoUpdatedAt": "2026-09-27T06:22:56Z",
-      "rating": 9.2,
+      "repoUpdatedAt": "2026-12-27T07:14:18Z",
+      "rating": 9.3,
       "dimensions": {
         "usefulness": 9.3,
         "reliability": 9.3,
@@ -1676,12 +624,12 @@
       "branch": "main",
       "path": "skills/finishing-a-development-branch",
       "source": "Superpowers",
-      "stars": 291999,
-      "forks": 26133,
-      "openIssues": 258,
+      "stars": 344228,
+      "forks": 30501,
+      "openIssues": 253,
       "license": "MIT",
-      "repoUpdatedAt": "2026-09-27T06:22:56Z",
-      "rating": 9.2,
+      "repoUpdatedAt": "2026-12-27T07:14:18Z",
+      "rating": 9.3,
       "dimensions": {
         "usefulness": 9.3,
         "reliability": 9.3,
@@ -1752,12 +700,12 @@
       "branch": "main",
       "path": "skills/subagent-driven-development",
       "source": "Superpowers",
-      "stars": 291999,
-      "forks": 26133,
-      "openIssues": 258,
+      "stars": 344228,
+      "forks": 30501,
+      "openIssues": 253,
       "license": "MIT",
-      "repoUpdatedAt": "2026-09-27T06:22:56Z",
-      "rating": 9.2,
+      "repoUpdatedAt": "2026-12-27T07:14:18Z",
+      "rating": 9.3,
       "dimensions": {
         "usefulness": 9.3,
         "reliability": 9.3,
@@ -1827,12 +775,12 @@
       "branch": "main",
       "path": "skills/using-git-worktrees",
       "source": "Superpowers",
-      "stars": 291999,
-      "forks": 26133,
-      "openIssues": 258,
+      "stars": 344228,
+      "forks": 30501,
+      "openIssues": 253,
       "license": "MIT",
-      "repoUpdatedAt": "2026-09-27T06:22:56Z",
-      "rating": 9.2,
+      "repoUpdatedAt": "2026-12-27T07:14:18Z",
+      "rating": 9.3,
       "dimensions": {
         "usefulness": 9.3,
         "reliability": 9.3,
@@ -1904,12 +852,12 @@
       "branch": "main",
       "path": "skills/using-superpowers",
       "source": "Superpowers",
-      "stars": 291999,
-      "forks": 26133,
-      "openIssues": 258,
+      "stars": 344228,
+      "forks": 30501,
+      "openIssues": 253,
       "license": "MIT",
-      "repoUpdatedAt": "2026-09-27T06:22:56Z",
-      "rating": 9.2,
+      "repoUpdatedAt": "2026-12-27T07:14:18Z",
+      "rating": 9.3,
       "dimensions": {
         "usefulness": 9.3,
         "reliability": 9.3,
@@ -1979,12 +927,12 @@
       "branch": "main",
       "path": "skills/writing-skills",
       "source": "Superpowers",
-      "stars": 291999,
-      "forks": 26133,
-      "openIssues": 258,
+      "stars": 344228,
+      "forks": 30501,
+      "openIssues": 253,
       "license": "MIT",
-      "repoUpdatedAt": "2026-09-27T06:22:56Z",
-      "rating": 9.2,
+      "repoUpdatedAt": "2026-12-27T07:14:18Z",
+      "rating": 9.3,
       "dimensions": {
         "usefulness": 9.3,
         "reliability": 9.3,
@@ -2039,6 +987,1058 @@
       }
     },
     {
+      "id": "anthropic-frontend-design",
+      "name": "Frontend Design",
+      "description": {
+        "zh": "为网站和应用生成更有辨识度、可用且接近生产质量的前端界面。",
+        "en": "Build distinctive, usable, production-oriented interfaces for websites and applications."
+      },
+      "category": "design",
+      "professions": [
+        "developer",
+        "designer",
+        "product"
+      ],
+      "repo": "anthropics/skills",
+      "branch": "main",
+      "path": "skills/frontend-design",
+      "source": "Anthropic",
+      "stars": 212612,
+      "forks": 24794,
+      "repoUpdatedAt": "2026-12-27T07:13:49Z",
+      "rating": 9.3,
+      "dimensions": {
+        "usefulness": 9.5,
+        "reliability": 9.1,
+        "ease": 9,
+        "maintenance": 9.5,
+        "documentation": 9.4,
+        "safety": 9.1
+      },
+      "review": {
+        "zh": "能显著改善默认生成界面的质感，兼顾视觉判断和可实现性。",
+        "en": "Meaningfully improves generic generated UIs while balancing visual judgment with implementation reality."
+      },
+      "bestFor": {
+        "zh": "产品原型、官网、后台与交互工具",
+        "en": "Product prototypes, websites, dashboards, interactive tools"
+      },
+      "caution": {
+        "zh": "必须结合现有设计系统和真实用户场景使用。",
+        "en": "Use it with the existing design system and real user context."
+      },
+      "tags": [
+        "frontend",
+        "ui",
+        "ux"
+      ],
+      "official": true,
+      "featured": false,
+      "difficulty": "intermediate",
+      "maturity": "established",
+      "setupTimeMinutes": 10,
+      "risk": "low",
+      "platforms": [
+        "cross-platform"
+      ],
+      "permissions": [
+        "filesystem"
+      ],
+      "taskTypes": [
+        "design",
+        "build",
+        "review"
+      ],
+      "prerequisites": {
+        "zh": "最好提供品牌规范、参考素材或目标受众。",
+        "en": "Works best with brand rules, references, or audience context."
+      },
+      "outputs": {
+        "zh": "设计稿、视觉资产或实现建议",
+        "en": "Designs, visual assets, or implementation guidance"
+      },
+      "license": "NOASSERTION",
+      "openIssues": 1692,
+      "available": true
+    },
+    {
+      "id": "anthropic-skill-creator",
+      "name": "Skill Creator",
+      "description": {
+        "zh": "把重复工作沉淀为结构清晰、触发准确、可维护的 Codex Skill。",
+        "en": "Turn repeatable work into well-structured, accurately triggered, maintainable Codex skills."
+      },
+      "category": "productivity",
+      "professions": [
+        "developer",
+        "operations",
+        "creator",
+        "founder"
+      ],
+      "repo": "anthropics/skills",
+      "branch": "main",
+      "path": "skills/skill-creator",
+      "source": "Anthropic",
+      "stars": 212612,
+      "forks": 24794,
+      "repoUpdatedAt": "2026-12-27T07:13:49Z",
+      "rating": 9.3,
+      "dimensions": {
+        "usefulness": 9.5,
+        "reliability": 9.2,
+        "ease": 8.7,
+        "maintenance": 9.4,
+        "documentation": 9.4,
+        "safety": 9.1
+      },
+      "review": {
+        "zh": "适合把团队 SOP 变成可重复调用的能力，是从“使用 Skills”走向“拥有工作流”的关键工具。",
+        "en": "A key bridge from using skills to owning repeatable workflows by turning team SOPs into reusable capabilities."
+      },
+      "bestFor": {
+        "zh": "团队 SOP、专业流程、个人自动化",
+        "en": "Team SOPs, specialist workflows, personal automation"
+      },
+      "caution": {
+        "zh": "需要投入时间验证触发描述、边界和示例。",
+        "en": "Requires time to validate trigger descriptions, boundaries, and examples."
+      },
+      "tags": [
+        "skills",
+        "workflow",
+        "automation"
+      ],
+      "official": true,
+      "featured": false,
+      "difficulty": "advanced",
+      "maturity": "established",
+      "setupTimeMinutes": 20,
+      "risk": "medium",
+      "platforms": [
+        "cross-platform"
+      ],
+      "permissions": [
+        "filesystem"
+      ],
+      "taskTypes": [
+        "plan",
+        "write",
+        "verify"
+      ],
+      "prerequisites": {
+        "zh": "涉及写入或移动文件时应先确认范围。",
+        "en": "Confirm scope before writing or moving files."
+      },
+      "outputs": {
+        "zh": "整理结果、自动化流程或知识资产",
+        "en": "Organized outputs, automations, or knowledge assets"
+      },
+      "license": "NOASSERTION",
+      "openIssues": 1692,
+      "available": true
+    },
+    {
+      "id": "anthropic-algorithmic-art",
+      "name": "Algorithmic Art",
+      "description": {
+        "zh": "使用代码与可控随机性生成具有一致风格的算法艺术。",
+        "en": "Generate stylistically coherent algorithmic art with code and controlled randomness."
+      },
+      "category": "design",
+      "professions": [
+        "designer",
+        "creator",
+        "developer",
+        "teacher"
+      ],
+      "repo": "anthropics/skills",
+      "branch": "main",
+      "path": "skills/algorithmic-art",
+      "source": "Anthropic",
+      "stars": 212612,
+      "forks": 24794,
+      "openIssues": 1692,
+      "license": "NOASSERTION",
+      "repoUpdatedAt": "2026-12-27T07:13:49Z",
+      "rating": 9.3,
+      "dimensions": {
+        "usefulness": 9.3,
+        "reliability": 9.3,
+        "ease": 8.7,
+        "maintenance": 9.3,
+        "documentation": 9.3,
+        "safety": 9.5
+      },
+      "review": {
+        "zh": "兼顾审美判断与可执行产出，适合快速形成视觉方案。",
+        "en": "Balances visual judgment with executable creative output."
+      },
+      "bestFor": {
+        "zh": "界面、品牌、视觉素材与设计系统",
+        "en": "Interfaces, brands, visual assets, and design systems"
+      },
+      "caution": {
+        "zh": "风险较低，但正式交付前仍应检查结果。",
+        "en": "Low risk, but review results before formal delivery."
+      },
+      "tags": [
+        "generative-art",
+        "canvas",
+        "creative-coding"
+      ],
+      "official": true,
+      "featured": false,
+      "difficulty": "intermediate",
+      "maturity": "established",
+      "setupTimeMinutes": 10,
+      "risk": "low",
+      "platforms": [
+        "web"
+      ],
+      "permissions": [
+        "filesystem"
+      ],
+      "taskTypes": [
+        "design",
+        "generate"
+      ],
+      "prerequisites": {
+        "zh": "最好提供品牌规范、参考素材或目标受众。",
+        "en": "Works best with brand rules, references, or audience context."
+      },
+      "outputs": {
+        "zh": "设计稿、视觉资产或实现建议",
+        "en": "Designs, visual assets, or implementation guidance"
+      },
+      "available": true
+    },
+    {
+      "id": "anthropic-brand-guidelines",
+      "name": "Brand Guidelines",
+      "description": {
+        "zh": "把品牌颜色、字体、语气和版式规则应用到具体交付物。",
+        "en": "Apply brand colors, typography, voice, and layout rules to deliverables."
+      },
+      "category": "design",
+      "professions": [
+        "designer",
+        "marketing",
+        "creator",
+        "operations"
+      ],
+      "repo": "anthropics/skills",
+      "branch": "main",
+      "path": "skills/brand-guidelines",
+      "source": "Anthropic",
+      "stars": 212612,
+      "forks": 24794,
+      "openIssues": 1692,
+      "license": "NOASSERTION",
+      "repoUpdatedAt": "2026-12-27T07:13:49Z",
+      "rating": 9.3,
+      "dimensions": {
+        "usefulness": 9.3,
+        "reliability": 9.3,
+        "ease": 9,
+        "maintenance": 9.3,
+        "documentation": 9.3,
+        "safety": 9.5
+      },
+      "review": {
+        "zh": "兼顾审美判断与可执行产出，适合快速形成视觉方案。",
+        "en": "Balances visual judgment with executable creative output."
+      },
+      "bestFor": {
+        "zh": "界面、品牌、视觉素材与设计系统",
+        "en": "Interfaces, brands, visual assets, and design systems"
+      },
+      "caution": {
+        "zh": "风险较低，但正式交付前仍应检查结果。",
+        "en": "Low risk, but review results before formal delivery."
+      },
+      "tags": [
+        "brand",
+        "identity",
+        "guidelines"
+      ],
+      "official": true,
+      "featured": false,
+      "difficulty": "starter",
+      "maturity": "established",
+      "setupTimeMinutes": 5,
+      "risk": "low",
+      "platforms": [
+        "cross-platform"
+      ],
+      "permissions": [
+        "filesystem"
+      ],
+      "taskTypes": [
+        "design",
+        "review"
+      ],
+      "prerequisites": {
+        "zh": "最好提供品牌规范、参考素材或目标受众。",
+        "en": "Works best with brand rules, references, or audience context."
+      },
+      "outputs": {
+        "zh": "设计稿、视觉资产或实现建议",
+        "en": "Designs, visual assets, or implementation guidance"
+      },
+      "available": true
+    },
+    {
+      "id": "anthropic-canvas-design",
+      "name": "Canvas Design",
+      "description": {
+        "zh": "为海报、图形和静态视觉内容建立构图并输出成品。",
+        "en": "Compose and produce posters, graphics, and other static visual work."
+      },
+      "category": "design",
+      "professions": [
+        "designer",
+        "marketing",
+        "creator",
+        "teacher"
+      ],
+      "repo": "anthropics/skills",
+      "branch": "main",
+      "path": "skills/canvas-design",
+      "source": "Anthropic",
+      "stars": 212612,
+      "forks": 24794,
+      "openIssues": 1692,
+      "license": "NOASSERTION",
+      "repoUpdatedAt": "2026-12-27T07:13:49Z",
+      "rating": 9.3,
+      "dimensions": {
+        "usefulness": 9.3,
+        "reliability": 9.3,
+        "ease": 8.7,
+        "maintenance": 9.3,
+        "documentation": 9.3,
+        "safety": 9.5
+      },
+      "review": {
+        "zh": "兼顾审美判断与可执行产出，适合快速形成视觉方案。",
+        "en": "Balances visual judgment with executable creative output."
+      },
+      "bestFor": {
+        "zh": "界面、品牌、视觉素材与设计系统",
+        "en": "Interfaces, brands, visual assets, and design systems"
+      },
+      "caution": {
+        "zh": "风险较低，但正式交付前仍应检查结果。",
+        "en": "Low risk, but review results before formal delivery."
+      },
+      "tags": [
+        "canvas",
+        "poster",
+        "graphic-design"
+      ],
+      "official": true,
+      "featured": false,
+      "difficulty": "intermediate",
+      "maturity": "established",
+      "setupTimeMinutes": 10,
+      "risk": "low",
+      "platforms": [
+        "cross-platform"
+      ],
+      "permissions": [
+        "filesystem"
+      ],
+      "taskTypes": [
+        "design",
+        "generate"
+      ],
+      "prerequisites": {
+        "zh": "最好提供品牌规范、参考素材或目标受众。",
+        "en": "Works best with brand rules, references, or audience context."
+      },
+      "outputs": {
+        "zh": "设计稿、视觉资产或实现建议",
+        "en": "Designs, visual assets, or implementation guidance"
+      },
+      "available": true
+    },
+    {
+      "id": "anthropic-doc-coauthoring",
+      "name": "Doc Coauthoring",
+      "description": {
+        "zh": "通过采访式流程共同起草、修改和校验结构化文档。",
+        "en": "Coauthor structured documents through an interview, drafting, and validation workflow."
+      },
+      "category": "documents",
+      "professions": [
+        "operations",
+        "product",
+        "researcher",
+        "manager"
+      ],
+      "repo": "anthropics/skills",
+      "branch": "main",
+      "path": "skills/doc-coauthoring",
+      "source": "Anthropic",
+      "stars": 212612,
+      "forks": 24794,
+      "openIssues": 1692,
+      "license": "NOASSERTION",
+      "repoUpdatedAt": "2026-12-27T07:13:49Z",
+      "rating": 9.3,
+      "dimensions": {
+        "usefulness": 9.3,
+        "reliability": 9.3,
+        "ease": 9,
+        "maintenance": 9.3,
+        "documentation": 9.3,
+        "safety": 9.5
+      },
+      "review": {
+        "zh": "关注内容结构与交付格式，适合正式办公材料。",
+        "en": "Focuses on both content structure and delivery format."
+      },
+      "bestFor": {
+        "zh": "报告、方案、合同草稿与办公文档",
+        "en": "Reports, proposals, drafts, and office documents"
+      },
+      "caution": {
+        "zh": "风险较低，但正式交付前仍应检查结果。",
+        "en": "Low risk, but review results before formal delivery."
+      },
+      "tags": [
+        "writing",
+        "documents",
+        "collaboration"
+      ],
+      "official": true,
+      "featured": false,
+      "difficulty": "starter",
+      "maturity": "established",
+      "setupTimeMinutes": 5,
+      "risk": "low",
+      "platforms": [
+        "cross-platform"
+      ],
+      "permissions": [
+        "filesystem"
+      ],
+      "taskTypes": [
+        "write",
+        "edit"
+      ],
+      "prerequisites": {
+        "zh": "需要明确交付格式、目标读者和内容材料。",
+        "en": "Requires the delivery format, target audience, and source material."
+      },
+      "outputs": {
+        "zh": "可交付文档与视觉校验结果",
+        "en": "Deliverable documents with visual verification"
+      },
+      "available": true
+    },
+    {
+      "id": "anthropic-internal-comms",
+      "name": "Internal Comms",
+      "description": {
+        "zh": "把项目状态、变更和决策整理为适合内部传播的沟通稿。",
+        "en": "Turn project status, changes, and decisions into clear internal communications."
+      },
+      "category": "communication",
+      "professions": [
+        "operations",
+        "manager",
+        "hr",
+        "executive"
+      ],
+      "repo": "anthropics/skills",
+      "branch": "main",
+      "path": "skills/internal-comms",
+      "source": "Anthropic",
+      "stars": 212612,
+      "forks": 24794,
+      "openIssues": 1692,
+      "license": "NOASSERTION",
+      "repoUpdatedAt": "2026-12-27T07:13:49Z",
+      "rating": 9.3,
+      "dimensions": {
+        "usefulness": 9.3,
+        "reliability": 9.3,
+        "ease": 9,
+        "maintenance": 9.3,
+        "documentation": 9.3,
+        "safety": 9.5
+      },
+      "review": {
+        "zh": "把分散信息整理成清晰沟通材料，减少遗漏和歧义。",
+        "en": "Turns scattered information into clear communication with fewer omissions."
+      },
+      "bestFor": {
+        "zh": "会议纪要、内部沟通与团队同步",
+        "en": "Meeting notes, internal communications, and team updates"
+      },
+      "caution": {
+        "zh": "风险较低，但正式交付前仍应检查结果。",
+        "en": "Low risk, but review results before formal delivery."
+      },
+      "tags": [
+        "communications",
+        "status",
+        "team"
+      ],
+      "official": true,
+      "featured": false,
+      "difficulty": "starter",
+      "maturity": "established",
+      "setupTimeMinutes": 5,
+      "risk": "low",
+      "platforms": [
+        "cross-platform"
+      ],
+      "permissions": [
+        "filesystem"
+      ],
+      "taskTypes": [
+        "write",
+        "summarize"
+      ],
+      "prerequisites": {
+        "zh": "需要会议材料或清晰的沟通对象。",
+        "en": "Requires meeting material or a defined audience."
+      },
+      "outputs": {
+        "zh": "纪要、公告、摘要或行动项",
+        "en": "Notes, announcements, summaries, or action items"
+      },
+      "available": true
+    },
+    {
+      "id": "anthropic-pdf",
+      "name": "PDF",
+      "description": {
+        "zh": "读取、创建、编辑并渲染验证 PDF 文件。",
+        "en": "Read, create, edit, and render-verify PDF files."
+      },
+      "category": "documents",
+      "professions": [
+        "operations",
+        "finance",
+        "legal",
+        "researcher"
+      ],
+      "repo": "anthropics/skills",
+      "branch": "main",
+      "path": "skills/pdf",
+      "source": "Anthropic",
+      "stars": 212612,
+      "forks": 24794,
+      "openIssues": 1692,
+      "license": "NOASSERTION",
+      "repoUpdatedAt": "2026-12-27T07:13:49Z",
+      "rating": 9.3,
+      "dimensions": {
+        "usefulness": 9.3,
+        "reliability": 9.3,
+        "ease": 8.7,
+        "maintenance": 9.3,
+        "documentation": 9.3,
+        "safety": 9.5
+      },
+      "review": {
+        "zh": "关注内容结构与交付格式，适合正式办公材料。",
+        "en": "Focuses on both content structure and delivery format."
+      },
+      "bestFor": {
+        "zh": "报告、方案、合同草稿与办公文档",
+        "en": "Reports, proposals, drafts, and office documents"
+      },
+      "caution": {
+        "zh": "风险较低，但正式交付前仍应检查结果。",
+        "en": "Low risk, but review results before formal delivery."
+      },
+      "tags": [
+        "pdf",
+        "document",
+        "render"
+      ],
+      "official": true,
+      "featured": false,
+      "difficulty": "intermediate",
+      "maturity": "established",
+      "setupTimeMinutes": 5,
+      "risk": "low",
+      "platforms": [
+        "cross-platform"
+      ],
+      "permissions": [
+        "filesystem"
+      ],
+      "taskTypes": [
+        "read",
+        "write",
+        "verify"
+      ],
+      "prerequisites": {
+        "zh": "需要明确交付格式、目标读者和内容材料。",
+        "en": "Requires the delivery format, target audience, and source material."
+      },
+      "outputs": {
+        "zh": "可交付文档与视觉校验结果",
+        "en": "Deliverable documents with visual verification"
+      },
+      "available": true
+    },
+    {
+      "id": "anthropic-slack-gif-creator",
+      "name": "Slack GIF Creator",
+      "description": {
+        "zh": "为 Slack 沟通制作体积合适、节奏清晰的动画 GIF。",
+        "en": "Create compact, well-paced animated GIFs for Slack communication."
+      },
+      "category": "media",
+      "professions": [
+        "creator",
+        "marketing",
+        "operations",
+        "designer"
+      ],
+      "repo": "anthropics/skills",
+      "branch": "main",
+      "path": "skills/slack-gif-creator",
+      "source": "Anthropic",
+      "stars": 212612,
+      "forks": 24794,
+      "openIssues": 1692,
+      "license": "NOASSERTION",
+      "repoUpdatedAt": "2026-12-27T07:13:49Z",
+      "rating": 9.3,
+      "dimensions": {
+        "usefulness": 9.3,
+        "reliability": 9.3,
+        "ease": 8.7,
+        "maintenance": 9.3,
+        "documentation": 9.3,
+        "safety": 9.5
+      },
+      "review": {
+        "zh": "适合音频、图像和视频等非结构化素材的生产与处理。",
+        "en": "Supports production and processing of audio, image, and video assets."
+      },
+      "bestFor": {
+        "zh": "转录、截图、语音与媒体处理",
+        "en": "Transcription, screenshots, speech, and media processing"
+      },
+      "caution": {
+        "zh": "风险较低，但正式交付前仍应检查结果。",
+        "en": "Low risk, but review results before formal delivery."
+      },
+      "tags": [
+        "gif",
+        "slack",
+        "animation"
+      ],
+      "official": true,
+      "featured": false,
+      "difficulty": "intermediate",
+      "maturity": "established",
+      "setupTimeMinutes": 10,
+      "risk": "low",
+      "platforms": [
+        "cross-platform"
+      ],
+      "permissions": [
+        "filesystem"
+      ],
+      "taskTypes": [
+        "design",
+        "generate"
+      ],
+      "prerequisites": {
+        "zh": "需要相应媒体文件或生成服务权限。",
+        "en": "Requires media files or access to the relevant generation service."
+      },
+      "outputs": {
+        "zh": "媒体文件、转录文本或处理结果",
+        "en": "Media files, transcripts, or processed outputs"
+      },
+      "available": true
+    },
+    {
+      "id": "anthropic-theme-factory",
+      "name": "Theme Factory",
+      "description": {
+        "zh": "为文档、网页或演示材料生成一致的主题系统。",
+        "en": "Generate consistent theme systems for documents, web pages, or presentations."
+      },
+      "category": "design",
+      "professions": [
+        "designer",
+        "marketing",
+        "teacher",
+        "creator"
+      ],
+      "repo": "anthropics/skills",
+      "branch": "main",
+      "path": "skills/theme-factory",
+      "source": "Anthropic",
+      "stars": 212612,
+      "forks": 24794,
+      "openIssues": 1692,
+      "license": "NOASSERTION",
+      "repoUpdatedAt": "2026-12-27T07:13:49Z",
+      "rating": 9.3,
+      "dimensions": {
+        "usefulness": 9.3,
+        "reliability": 9.3,
+        "ease": 9,
+        "maintenance": 9.3,
+        "documentation": 9.3,
+        "safety": 9.5
+      },
+      "review": {
+        "zh": "兼顾审美判断与可执行产出，适合快速形成视觉方案。",
+        "en": "Balances visual judgment with executable creative output."
+      },
+      "bestFor": {
+        "zh": "界面、品牌、视觉素材与设计系统",
+        "en": "Interfaces, brands, visual assets, and design systems"
+      },
+      "caution": {
+        "zh": "风险较低，但正式交付前仍应检查结果。",
+        "en": "Low risk, but review results before formal delivery."
+      },
+      "tags": [
+        "theme",
+        "color",
+        "typography"
+      ],
+      "official": true,
+      "featured": false,
+      "difficulty": "starter",
+      "maturity": "established",
+      "setupTimeMinutes": 5,
+      "risk": "low",
+      "platforms": [
+        "cross-platform"
+      ],
+      "permissions": [
+        "filesystem"
+      ],
+      "taskTypes": [
+        "design",
+        "configure"
+      ],
+      "prerequisites": {
+        "zh": "最好提供品牌规范、参考素材或目标受众。",
+        "en": "Works best with brand rules, references, or audience context."
+      },
+      "outputs": {
+        "zh": "设计稿、视觉资产或实现建议",
+        "en": "Designs, visual assets, or implementation guidance"
+      },
+      "available": true
+    },
+    {
+      "id": "vercel-react-best-practices",
+      "name": "React Best Practices",
+      "description": {
+        "zh": "依据 Vercel 工程经验审查 React 与 Next.js 代码，优化性能、数据流和打包结果。",
+        "en": "Review React and Next.js code using Vercel engineering guidance for performance, data flow, and bundles."
+      },
+      "category": "development",
+      "professions": [
+        "developer",
+        "architect"
+      ],
+      "repo": "vercel-labs/agent-skills",
+      "branch": "main",
+      "path": "skills/react-best-practices",
+      "source": "Vercel Labs",
+      "stars": 36406,
+      "forks": 3212,
+      "repoUpdatedAt": "2026-12-27T06:41:37Z",
+      "rating": 9.3,
+      "dimensions": {
+        "usefulness": 9.7,
+        "reliability": 9.5,
+        "ease": 9.2,
+        "maintenance": 9.6,
+        "documentation": 8.8,
+        "safety": 9.1
+      },
+      "review": {
+        "zh": "规则具体、来源可信，适合在功能完成后做一轮 React 性能和架构体检。",
+        "en": "Specific, credible rules make this ideal for a React performance and architecture pass after implementation."
+      },
+      "bestFor": {
+        "zh": "Next.js 性能优化、代码审查、架构调整",
+        "en": "Next.js optimization, code review, architecture improvements"
+      },
+      "caution": {
+        "zh": "部分建议针对 React/Next.js，不应机械套用到其他框架。",
+        "en": "Some guidance is React/Next.js-specific and should not be copied mechanically to other frameworks."
+      },
+      "tags": [
+        "react",
+        "nextjs",
+        "performance"
+      ],
+      "official": false,
+      "featured": true,
+      "difficulty": "intermediate",
+      "maturity": "growing",
+      "setupTimeMinutes": 5,
+      "risk": "medium",
+      "platforms": [
+        "cross-platform"
+      ],
+      "permissions": [
+        "filesystem"
+      ],
+      "taskTypes": [
+        "review",
+        "optimize",
+        "fix"
+      ],
+      "prerequisites": {
+        "zh": "需要现有代码仓库和可运行的开发环境。",
+        "en": "Requires an existing repository and working development environment."
+      },
+      "outputs": {
+        "zh": "代码、测试或可审查的变更",
+        "en": "Code, tests, or reviewable changes"
+      },
+      "license": "NOASSERTION",
+      "openIssues": 219,
+      "available": true
+    },
+    {
+      "id": "openai-security-best-practices",
+      "name": "Security Best Practices",
+      "description": {
+        "zh": "针对常见语言与框架进行安全审查，识别风险并给出可执行的加固建议。",
+        "en": "Review common languages and frameworks for security risks and provide actionable hardening guidance."
+      },
+      "category": "security",
+      "professions": [
+        "developer",
+        "devops",
+        "security"
+      ],
+      "repo": "openai/skills",
+      "branch": "main",
+      "path": "skills/.curated/security-best-practices",
+      "source": "OpenAI",
+      "stars": 30835,
+      "forks": 2221,
+      "repoUpdatedAt": "2026-12-27T07:09:20Z",
+      "rating": 9.3,
+      "dimensions": {
+        "usefulness": 9.6,
+        "reliability": 9.4,
+        "ease": 8.9,
+        "maintenance": 9.6,
+        "documentation": 9.4,
+        "safety": 9.1
+      },
+      "review": {
+        "zh": "适合在提交前补一次安全视角审查，能把抽象原则落到具体代码。",
+        "en": "A strong pre-merge security pass that turns general principles into concrete code actions."
+      },
+      "bestFor": {
+        "zh": "代码审查、上线前检查、安全整改",
+        "en": "Code review, release checks, security remediation"
+      },
+      "caution": {
+        "zh": "不能替代渗透测试、依赖扫描或专业审计。",
+        "en": "Does not replace penetration testing, dependency scanning, or professional audits."
+      },
+      "tags": [
+        "security",
+        "review",
+        "hardening"
+      ],
+      "official": true,
+      "featured": false,
+      "difficulty": "intermediate",
+      "maturity": "established",
+      "setupTimeMinutes": 10,
+      "risk": "low",
+      "platforms": [
+        "cross-platform"
+      ],
+      "permissions": [
+        "filesystem"
+      ],
+      "taskTypes": [
+        "audit",
+        "review",
+        "fix"
+      ],
+      "prerequisites": {
+        "zh": "需要代码库、系统边界和关键数据流说明。",
+        "en": "Requires the codebase, system boundaries, and key data flows."
+      },
+      "outputs": {
+        "zh": "风险清单、威胁模型或整改建议",
+        "en": "Risk registers, threat models, or remediation guidance"
+      },
+      "license": "NOASSERTION",
+      "openIssues": 305,
+      "available": true
+    },
+    {
+      "id": "superpowers-brainstorming",
+      "name": "Brainstorming",
+      "description": {
+        "zh": "在实现前通过问题澄清、备选方案和权衡形成可执行设计。",
+        "en": "Develop an executable design through clarification, alternatives, and tradeoffs before implementation."
+      },
+      "category": "project",
+      "professions": [
+        "product",
+        "developer",
+        "designer",
+        "founder"
+      ],
+      "repo": "obra/superpowers",
+      "branch": "main",
+      "path": "skills/brainstorming",
+      "source": "Superpowers",
+      "stars": 344228,
+      "forks": 30501,
+      "openIssues": 253,
+      "license": "MIT",
+      "repoUpdatedAt": "2026-12-27T07:14:18Z",
+      "rating": 9.2,
+      "dimensions": {
+        "usefulness": 9.1,
+        "reliability": 8.9,
+        "ease": 9,
+        "maintenance": 9,
+        "documentation": 8.8,
+        "safety": 9.5
+      },
+      "review": {
+        "zh": "帮助把模糊目标拆成可执行步骤，并保留决策上下文。",
+        "en": "Turns ambiguous goals into executable steps while preserving decisions."
+      },
+      "bestFor": {
+        "zh": "需求梳理、计划、任务推进与复盘",
+        "en": "Scoping, planning, execution, and retrospectives"
+      },
+      "caution": {
+        "zh": "风险较低，但正式交付前仍应检查结果。",
+        "en": "Low risk, but review results before formal delivery."
+      },
+      "tags": [
+        "brainstorming",
+        "design",
+        "decisions"
+      ],
+      "official": false,
+      "featured": false,
+      "difficulty": "starter",
+      "maturity": "growing",
+      "setupTimeMinutes": 3,
+      "risk": "low",
+      "platforms": [
+        "cross-platform"
+      ],
+      "permissions": [
+        "none"
+      ],
+      "taskTypes": [
+        "ideate",
+        "plan"
+      ],
+      "prerequisites": {
+        "zh": "需要提供目标、约束和当前状态。",
+        "en": "Requires goals, constraints, and current-state context."
+      },
+      "outputs": {
+        "zh": "计划、任务、决策或状态记录",
+        "en": "Plans, tasks, decisions, or status records"
+      },
+      "available": true
+    },
+    {
+      "id": "superpowers-verification-before-completion",
+      "name": "Verification Before Completion",
+      "description": {
+        "zh": "在宣称完成前运行与需求对应的验证，并记录实际结果。",
+        "en": "Run requirement-matched verification and capture evidence before claiming completion."
+      },
+      "category": "testing",
+      "professions": [
+        "developer",
+        "qa",
+        "devops",
+        "manager"
+      ],
+      "repo": "obra/superpowers",
+      "branch": "main",
+      "path": "skills/verification-before-completion",
+      "source": "Superpowers",
+      "stars": 344228,
+      "forks": 30501,
+      "openIssues": 253,
+      "license": "MIT",
+      "repoUpdatedAt": "2026-12-27T07:14:18Z",
+      "rating": 9.2,
+      "dimensions": {
+        "usefulness": 9.1,
+        "reliability": 8.9,
+        "ease": 9,
+        "maintenance": 9,
+        "documentation": 8.8,
+        "safety": 9.5
+      },
+      "review": {
+        "zh": "把重复验收变成可复现流程，适合发布前质量检查。",
+        "en": "Turns repetitive QA into reproducible checks before release."
+      },
+      "bestFor": {
+        "zh": "回归测试、验收与故障复现",
+        "en": "Regression testing, acceptance, and reproduction"
+      },
+      "caution": {
+        "zh": "风险较低，但正式交付前仍应检查结果。",
+        "en": "Low risk, but review results before formal delivery."
+      },
+      "tags": [
+        "verification",
+        "evidence",
+        "quality"
+      ],
+      "official": false,
+      "featured": false,
+      "difficulty": "starter",
+      "maturity": "growing",
+      "setupTimeMinutes": 2,
+      "risk": "low",
+      "platforms": [
+        "cross-platform"
+      ],
+      "permissions": [
+        "filesystem",
+        "shell"
+      ],
+      "taskTypes": [
+        "verify",
+        "audit"
+      ],
+      "prerequisites": {
+        "zh": "需要可访问的测试环境或样例。",
+        "en": "Requires an accessible test environment or fixture."
+      },
+      "outputs": {
+        "zh": "测试记录、截图或问题清单",
+        "en": "Test evidence, screenshots, or issue lists"
+      },
+      "available": true
+    },
+    {
       "id": "anthropic-claude-api",
       "name": "Claude API",
       "description": {
@@ -2055,11 +2055,11 @@
       "branch": "main",
       "path": "skills/claude-api",
       "source": "Anthropic",
-      "stars": 178581,
-      "forks": 21134,
-      "openIssues": 1339,
+      "stars": 212612,
+      "forks": 24794,
+      "openIssues": 1692,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T05:58:35Z",
+      "repoUpdatedAt": "2026-12-27T07:13:49Z",
       "rating": 9.2,
       "dimensions": {
         "usefulness": 9.3,
@@ -2131,11 +2131,11 @@
       "branch": "main",
       "path": "skills/web-artifacts-builder",
       "source": "Anthropic",
-      "stars": 178581,
-      "forks": 21134,
-      "openIssues": 1339,
+      "stars": 212612,
+      "forks": 24794,
+      "openIssues": 1692,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T05:58:35Z",
+      "repoUpdatedAt": "2026-12-27T07:13:49Z",
       "rating": 9.2,
       "dimensions": {
         "usefulness": 9.3,
@@ -2206,11 +2206,11 @@
       "branch": "main",
       "path": "skills/webapp-testing",
       "source": "Anthropic",
-      "stars": 178581,
-      "forks": 21134,
-      "openIssues": 1339,
+      "stars": 212612,
+      "forks": 24794,
+      "openIssues": 1692,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T05:58:35Z",
+      "repoUpdatedAt": "2026-12-27T07:13:49Z",
       "rating": 9.2,
       "dimensions": {
         "usefulness": 9.3,
@@ -2281,9 +2281,9 @@
       "branch": "main",
       "path": "skills/web-design-guidelines",
       "source": "Vercel Labs",
-      "stars": 31593,
-      "forks": 2766,
-      "repoUpdatedAt": "2026-09-27T06:37:12Z",
+      "stars": 36406,
+      "forks": 3212,
+      "repoUpdatedAt": "2026-12-27T06:41:37Z",
       "rating": 9.2,
       "dimensions": {
         "usefulness": 9.4,
@@ -2336,7 +2336,7 @@
         "en": "Designs, visual assets, or implementation guidance"
       },
       "license": "NOASSERTION",
-      "openIssues": 173,
+      "openIssues": 219,
       "available": true
     },
     {
@@ -2356,11 +2356,11 @@
       "branch": "main",
       "path": "skills/composition-patterns",
       "source": "Vercel Labs",
-      "stars": 31593,
-      "forks": 2766,
-      "openIssues": 173,
+      "stars": 36406,
+      "forks": 3212,
+      "openIssues": 219,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T06:37:12Z",
+      "repoUpdatedAt": "2026-12-27T06:41:37Z",
       "rating": 9.2,
       "dimensions": {
         "usefulness": 9.3,
@@ -2431,11 +2431,11 @@
       "branch": "main",
       "path": "skills/writing-guidelines",
       "source": "Vercel Labs",
-      "stars": 31593,
-      "forks": 2766,
-      "openIssues": 173,
+      "stars": 36406,
+      "forks": 3212,
+      "openIssues": 219,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T06:37:12Z",
+      "repoUpdatedAt": "2026-12-27T06:41:37Z",
       "rating": 9.2,
       "dimensions": {
         "usefulness": 9.3,
@@ -2507,11 +2507,11 @@
       "branch": "main",
       "path": "skills/.curated/define-goal",
       "source": "OpenAI",
-      "stars": 27650,
-      "forks": 1872,
-      "openIssues": 298,
+      "stars": 30835,
+      "forks": 2221,
+      "openIssues": 305,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T05:59:00Z",
+      "repoUpdatedAt": "2026-12-27T07:09:20Z",
       "rating": 9.2,
       "dimensions": {
         "usefulness": 9.3,
@@ -2582,11 +2582,11 @@
       "branch": "main",
       "path": "skills/.curated/jupyter-notebook",
       "source": "OpenAI",
-      "stars": 27650,
-      "forks": 1872,
-      "openIssues": 298,
+      "stars": 30835,
+      "forks": 2221,
+      "openIssues": 305,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T05:59:00Z",
+      "repoUpdatedAt": "2026-12-27T07:09:20Z",
       "rating": 9.2,
       "dimensions": {
         "usefulness": 9.3,
@@ -2658,11 +2658,11 @@
       "branch": "main",
       "path": "skills/.curated/screenshot",
       "source": "OpenAI",
-      "stars": 27650,
-      "forks": 1872,
-      "openIssues": 298,
+      "stars": 30835,
+      "forks": 2221,
+      "openIssues": 305,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T05:59:00Z",
+      "repoUpdatedAt": "2026-12-27T07:09:20Z",
       "rating": 9.2,
       "dimensions": {
         "usefulness": 9.3,
@@ -2735,11 +2735,11 @@
       "branch": "main",
       "path": "skills/.curated/security-threat-model",
       "source": "OpenAI",
-      "stars": 27650,
-      "forks": 1872,
-      "openIssues": 298,
+      "stars": 30835,
+      "forks": 2221,
+      "openIssues": 305,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T05:59:00Z",
+      "repoUpdatedAt": "2026-12-27T07:09:20Z",
       "rating": 9.2,
       "dimensions": {
         "usefulness": 9.3,
@@ -2808,11 +2808,11 @@
       "branch": "main",
       "path": "skills/.curated/aspnet-core",
       "source": "OpenAI",
-      "stars": 27650,
-      "forks": 1872,
-      "openIssues": 298,
+      "stars": 30835,
+      "forks": 2221,
+      "openIssues": 305,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T05:59:00Z",
+      "repoUpdatedAt": "2026-12-27T07:09:20Z",
       "rating": 9.2,
       "dimensions": {
         "usefulness": 9.4,
@@ -2884,11 +2884,11 @@
       "branch": "main",
       "path": "skills/.curated/figma-code-connect-components",
       "source": "OpenAI",
-      "stars": 27650,
-      "forks": 1872,
-      "openIssues": 298,
+      "stars": 30835,
+      "forks": 2221,
+      "openIssues": 305,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T05:59:00Z",
+      "repoUpdatedAt": "2026-12-27T07:09:20Z",
       "rating": 9.2,
       "dimensions": {
         "usefulness": 9.4,
@@ -2959,11 +2959,11 @@
       "branch": "main",
       "path": "skills/.curated/figma-create-design-system-rules",
       "source": "OpenAI",
-      "stars": 27650,
-      "forks": 1872,
-      "openIssues": 298,
+      "stars": 30835,
+      "forks": 2221,
+      "openIssues": 305,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T05:59:00Z",
+      "repoUpdatedAt": "2026-12-27T07:09:20Z",
       "rating": 9.2,
       "dimensions": {
         "usefulness": 9.4,
@@ -3035,11 +3035,11 @@
       "branch": "main",
       "path": "skills/.curated/figma-create-new-file",
       "source": "OpenAI",
-      "stars": 27650,
-      "forks": 1872,
-      "openIssues": 298,
+      "stars": 30835,
+      "forks": 2221,
+      "openIssues": 305,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T05:59:00Z",
+      "repoUpdatedAt": "2026-12-27T07:09:20Z",
       "rating": 9.2,
       "dimensions": {
         "usefulness": 9.4,
@@ -3110,11 +3110,11 @@
       "branch": "main",
       "path": "skills/.curated/figma-generate-design",
       "source": "OpenAI",
-      "stars": 27650,
-      "forks": 1872,
-      "openIssues": 298,
+      "stars": 30835,
+      "forks": 2221,
+      "openIssues": 305,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T05:59:00Z",
+      "repoUpdatedAt": "2026-12-27T07:09:20Z",
       "rating": 9.2,
       "dimensions": {
         "usefulness": 9.4,
@@ -3186,11 +3186,11 @@
       "branch": "main",
       "path": "skills/.curated/figma-generate-library",
       "source": "OpenAI",
-      "stars": 27650,
-      "forks": 1872,
-      "openIssues": 298,
+      "stars": 30835,
+      "forks": 2221,
+      "openIssues": 305,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T05:59:00Z",
+      "repoUpdatedAt": "2026-12-27T07:09:20Z",
       "rating": 9.2,
       "dimensions": {
         "usefulness": 9.4,
@@ -3262,11 +3262,11 @@
       "branch": "main",
       "path": "skills/.curated/figma-use",
       "source": "OpenAI",
-      "stars": 27650,
-      "forks": 1872,
-      "openIssues": 298,
+      "stars": 30835,
+      "forks": 2221,
+      "openIssues": 305,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T05:59:00Z",
+      "repoUpdatedAt": "2026-12-27T07:09:20Z",
       "rating": 9.2,
       "dimensions": {
         "usefulness": 9.4,
@@ -3338,11 +3338,11 @@
       "branch": "main",
       "path": "skills/.curated/figma",
       "source": "OpenAI",
-      "stars": 27650,
-      "forks": 1872,
-      "openIssues": 298,
+      "stars": 30835,
+      "forks": 2221,
+      "openIssues": 305,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T05:59:00Z",
+      "repoUpdatedAt": "2026-12-27T07:09:20Z",
       "rating": 9.2,
       "dimensions": {
         "usefulness": 9.4,
@@ -3416,11 +3416,11 @@
       "branch": "main",
       "path": "skills/.curated/notion-knowledge-capture",
       "source": "OpenAI",
-      "stars": 27650,
-      "forks": 1872,
-      "openIssues": 298,
+      "stars": 30835,
+      "forks": 2221,
+      "openIssues": 305,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T05:59:00Z",
+      "repoUpdatedAt": "2026-12-27T07:09:20Z",
       "rating": 9.2,
       "dimensions": {
         "usefulness": 9.4,
@@ -3493,11 +3493,11 @@
       "branch": "main",
       "path": "skills/.curated/pdf",
       "source": "OpenAI",
-      "stars": 27650,
-      "forks": 1872,
-      "openIssues": 298,
+      "stars": 30835,
+      "forks": 2221,
+      "openIssues": 305,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T05:59:00Z",
+      "repoUpdatedAt": "2026-12-27T07:09:20Z",
       "rating": 9.2,
       "dimensions": {
         "usefulness": 9.4,
@@ -3568,11 +3568,11 @@
       "branch": "main",
       "path": "skills/.curated/playwright-interactive",
       "source": "OpenAI",
-      "stars": 27650,
-      "forks": 1872,
-      "openIssues": 298,
+      "stars": 30835,
+      "forks": 2221,
+      "openIssues": 305,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T05:59:00Z",
+      "repoUpdatedAt": "2026-12-27T07:09:20Z",
       "rating": 9.2,
       "dimensions": {
         "usefulness": 9.4,
@@ -3644,11 +3644,11 @@
       "branch": "main",
       "path": "skills/.curated/security-ownership-map",
       "source": "OpenAI",
-      "stars": 27650,
-      "forks": 1872,
-      "openIssues": 298,
+      "stars": 30835,
+      "forks": 2221,
+      "openIssues": 305,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T05:59:00Z",
+      "repoUpdatedAt": "2026-12-27T07:09:20Z",
       "rating": 9.2,
       "dimensions": {
         "usefulness": 9.4,
@@ -3721,11 +3721,11 @@
       "branch": "main",
       "path": "skills/.curated/winui-app",
       "source": "OpenAI",
-      "stars": 27650,
-      "forks": 1872,
-      "openIssues": 298,
+      "stars": 30835,
+      "forks": 2221,
+      "openIssues": 305,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T05:59:00Z",
+      "repoUpdatedAt": "2026-12-27T07:09:20Z",
       "rating": 9.2,
       "dimensions": {
         "usefulness": 9.4,
@@ -3798,11 +3798,11 @@
       "branch": "main",
       "path": "skills/.system/imagegen",
       "source": "OpenAI",
-      "stars": 27650,
-      "forks": 1872,
-      "openIssues": 298,
+      "stars": 30835,
+      "forks": 2221,
+      "openIssues": 305,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T05:59:00Z",
+      "repoUpdatedAt": "2026-12-27T07:09:20Z",
       "rating": 9.2,
       "dimensions": {
         "usefulness": 9.4,
@@ -3872,11 +3872,11 @@
       "branch": "main",
       "path": "skills/.system/plugin-creator",
       "source": "OpenAI",
-      "stars": 27650,
-      "forks": 1872,
-      "openIssues": 298,
+      "stars": 30835,
+      "forks": 2221,
+      "openIssues": 305,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T05:59:00Z",
+      "repoUpdatedAt": "2026-12-27T07:09:20Z",
       "rating": 9.2,
       "dimensions": {
         "usefulness": 9.4,
@@ -3947,11 +3947,11 @@
       "branch": "main",
       "path": "skills/.system/skill-creator",
       "source": "OpenAI",
-      "stars": 27650,
-      "forks": 1872,
-      "openIssues": 298,
+      "stars": 30835,
+      "forks": 2221,
+      "openIssues": 305,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T05:59:00Z",
+      "repoUpdatedAt": "2026-12-27T07:09:20Z",
       "rating": 9.2,
       "dimensions": {
         "usefulness": 9.4,
@@ -4021,11 +4021,11 @@
       "branch": "main",
       "path": "skills/.system/skill-installer",
       "source": "OpenAI",
-      "stars": 27650,
-      "forks": 1872,
-      "openIssues": 298,
+      "stars": 30835,
+      "forks": 2221,
+      "openIssues": 305,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T05:59:00Z",
+      "repoUpdatedAt": "2026-12-27T07:09:20Z",
       "rating": 9.2,
       "dimensions": {
         "usefulness": 9.4,
@@ -4082,6 +4082,158 @@
       }
     },
     {
+      "id": "openai-speech",
+      "name": "Speech",
+      "description": {
+        "zh": "将文本转换为语音，并控制声音、格式和输出文件。",
+        "en": "Convert text to speech with control over voice, format, and output files."
+      },
+      "category": "media",
+      "professions": [
+        "creator",
+        "marketing",
+        "teacher",
+        "accessibility"
+      ],
+      "repo": "openai/skills",
+      "branch": "main",
+      "path": "skills/.curated/speech",
+      "source": "OpenAI",
+      "stars": 30835,
+      "forks": 2221,
+      "openIssues": 305,
+      "license": "NOASSERTION",
+      "repoUpdatedAt": "2026-12-27T07:09:20Z",
+      "rating": 9.2,
+      "dimensions": {
+        "usefulness": 9.3,
+        "reliability": 9.3,
+        "ease": 9,
+        "maintenance": 9.3,
+        "documentation": 9.3,
+        "safety": 8.9
+      },
+      "review": {
+        "zh": "适合音频、图像和视频等非结构化素材的生产与处理。",
+        "en": "Supports production and processing of audio, image, and video assets."
+      },
+      "bestFor": {
+        "zh": "转录、截图、语音与媒体处理",
+        "en": "Transcription, screenshots, speech, and media processing"
+      },
+      "caution": {
+        "zh": "会访问外部服务或修改文件，执行前应确认权限和范围。",
+        "en": "External access or file changes require permission and scope review."
+      },
+      "tags": [
+        "speech",
+        "audio",
+        "tts"
+      ],
+      "official": true,
+      "featured": false,
+      "difficulty": "starter",
+      "maturity": "established",
+      "setupTimeMinutes": 5,
+      "risk": "medium",
+      "platforms": [
+        "cross-platform"
+      ],
+      "permissions": [
+        "network",
+        "filesystem"
+      ],
+      "taskTypes": [
+        "generate",
+        "convert"
+      ],
+      "prerequisites": {
+        "zh": "需要相应媒体文件或生成服务权限。",
+        "en": "Requires media files or access to the relevant generation service."
+      },
+      "outputs": {
+        "zh": "媒体文件、转录文本或处理结果",
+        "en": "Media files, transcripts, or processed outputs"
+      },
+      "available": true
+    },
+    {
+      "id": "openai-transcribe",
+      "name": "Transcribe",
+      "description": {
+        "zh": "把音频或视频转成带说话人和时间信息的可编辑文本。",
+        "en": "Turn audio or video into editable text with speaker and timing context."
+      },
+      "category": "media",
+      "professions": [
+        "researcher",
+        "creator",
+        "operations",
+        "student"
+      ],
+      "repo": "openai/skills",
+      "branch": "main",
+      "path": "skills/.curated/transcribe",
+      "source": "OpenAI",
+      "stars": 30835,
+      "forks": 2221,
+      "openIssues": 305,
+      "license": "NOASSERTION",
+      "repoUpdatedAt": "2026-12-27T07:09:20Z",
+      "rating": 9.2,
+      "dimensions": {
+        "usefulness": 9.3,
+        "reliability": 9.3,
+        "ease": 9,
+        "maintenance": 9.3,
+        "documentation": 9.3,
+        "safety": 8.9
+      },
+      "review": {
+        "zh": "适合音频、图像和视频等非结构化素材的生产与处理。",
+        "en": "Supports production and processing of audio, image, and video assets."
+      },
+      "bestFor": {
+        "zh": "转录、截图、语音与媒体处理",
+        "en": "Transcription, screenshots, speech, and media processing"
+      },
+      "caution": {
+        "zh": "会访问外部服务或修改文件，执行前应确认权限和范围。",
+        "en": "External access or file changes require permission and scope review."
+      },
+      "tags": [
+        "transcription",
+        "audio",
+        "video"
+      ],
+      "official": true,
+      "featured": false,
+      "difficulty": "starter",
+      "maturity": "established",
+      "setupTimeMinutes": 5,
+      "risk": "medium",
+      "platforms": [
+        "cross-platform"
+      ],
+      "permissions": [
+        "network",
+        "filesystem"
+      ],
+      "taskTypes": [
+        "transcribe",
+        "summarize"
+      ],
+      "prerequisites": {
+        "zh": "需要相应媒体文件或生成服务权限。",
+        "en": "Requires media files or access to the relevant generation service."
+      },
+      "outputs": {
+        "zh": "媒体文件、转录文本或处理结果",
+        "en": "Media files, transcripts, or processed outputs"
+      },
+      "available": true
+    },
+    {
       "id": "superpowers-receiving-code-review",
       "name": "Receiving Code Review",
       "description": {
@@ -4098,11 +4250,11 @@
       "branch": "main",
       "path": "skills/receiving-code-review",
       "source": "Superpowers",
-      "stars": 291999,
-      "forks": 26133,
-      "openIssues": 258,
+      "stars": 344228,
+      "forks": 30501,
+      "openIssues": 253,
       "license": "MIT",
-      "repoUpdatedAt": "2026-09-27T06:22:56Z",
+      "repoUpdatedAt": "2026-12-27T07:14:18Z",
       "rating": 9.1,
       "dimensions": {
         "usefulness": 9.1,
@@ -4172,11 +4324,11 @@
       "branch": "main",
       "path": "skills/requesting-code-review",
       "source": "Superpowers",
-      "stars": 291999,
-      "forks": 26133,
-      "openIssues": 258,
+      "stars": 344228,
+      "forks": 30501,
+      "openIssues": 253,
       "license": "MIT",
-      "repoUpdatedAt": "2026-09-27T06:22:56Z",
+      "repoUpdatedAt": "2026-12-27T07:14:18Z",
       "rating": 9.1,
       "dimensions": {
         "usefulness": 9.1,
@@ -4247,11 +4399,11 @@
       "branch": "main",
       "path": "skills/writing-plans",
       "source": "Superpowers",
-      "stars": 291999,
-      "forks": 26133,
-      "openIssues": 258,
+      "stars": 344228,
+      "forks": 30501,
+      "openIssues": 253,
       "license": "MIT",
-      "repoUpdatedAt": "2026-09-27T06:22:56Z",
+      "repoUpdatedAt": "2026-12-27T07:14:18Z",
       "rating": 9.1,
       "dimensions": {
         "usefulness": 9.1,
@@ -4322,11 +4474,11 @@
       "branch": "main",
       "path": "skills/executing-plans",
       "source": "Superpowers",
-      "stars": 291999,
-      "forks": 26133,
-      "openIssues": 258,
+      "stars": 344228,
+      "forks": 30501,
+      "openIssues": 253,
       "license": "MIT",
-      "repoUpdatedAt": "2026-09-27T06:22:56Z",
+      "repoUpdatedAt": "2026-12-27T07:14:18Z",
       "rating": 9.1,
       "dimensions": {
         "usefulness": 9.1,
@@ -4396,11 +4548,11 @@
       "branch": "main",
       "path": "skills/mcp-builder",
       "source": "Anthropic",
-      "stars": 178581,
-      "forks": 21134,
-      "openIssues": 1339,
+      "stars": 212612,
+      "forks": 24794,
+      "openIssues": 1692,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T05:58:35Z",
+      "repoUpdatedAt": "2026-12-27T07:13:49Z",
       "rating": 9.1,
       "dimensions": {
         "usefulness": 9.3,
@@ -4474,11 +4626,11 @@
       "branch": "master",
       "path": "changelog-generator",
       "source": "Composio",
-      "stars": 75691,
-      "forks": 8802,
-      "openIssues": 1543,
+      "stars": 82301,
+      "forks": 10577,
+      "openIssues": 2014,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T06:24:11Z",
+      "repoUpdatedAt": "2026-12-27T07:06:01Z",
       "rating": 9.1,
       "dimensions": {
         "usefulness": 9.1,
@@ -4550,11 +4702,11 @@
       "branch": "master",
       "path": "meeting-insights-analyzer",
       "source": "Composio",
-      "stars": 75691,
-      "forks": 8802,
-      "openIssues": 1543,
+      "stars": 82301,
+      "forks": 10577,
+      "openIssues": 2014,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T06:24:11Z",
+      "repoUpdatedAt": "2026-12-27T07:06:01Z",
       "rating": 9.1,
       "dimensions": {
         "usefulness": 9.1,
@@ -4625,11 +4777,11 @@
       "branch": "master",
       "path": "tailored-resume-generator",
       "source": "Composio",
-      "stars": 75691,
-      "forks": 8802,
-      "openIssues": 1543,
+      "stars": 82301,
+      "forks": 10577,
+      "openIssues": 2014,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T06:24:11Z",
+      "repoUpdatedAt": "2026-12-27T07:06:01Z",
       "rating": 9.1,
       "dimensions": {
         "usefulness": 9.1,
@@ -4700,11 +4852,11 @@
       "branch": "main",
       "path": "skills/react-native-skills",
       "source": "Vercel Labs",
-      "stars": 31593,
-      "forks": 2766,
-      "openIssues": 173,
+      "stars": 36406,
+      "forks": 3212,
+      "openIssues": 219,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T06:37:12Z",
+      "repoUpdatedAt": "2026-12-27T06:41:37Z",
       "rating": 9.1,
       "dimensions": {
         "usefulness": 9.3,
@@ -4775,11 +4927,11 @@
       "branch": "main",
       "path": "skills/vercel-optimize",
       "source": "Vercel Labs",
-      "stars": 31593,
-      "forks": 2766,
-      "openIssues": 173,
+      "stars": 36406,
+      "forks": 3212,
+      "openIssues": 219,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T06:37:12Z",
+      "repoUpdatedAt": "2026-12-27T06:41:37Z",
       "rating": 9.1,
       "dimensions": {
         "usefulness": 9.3,
@@ -4850,11 +5002,11 @@
       "branch": "main",
       "path": "skills/deploy-to-vercel",
       "source": "Vercel Labs",
-      "stars": 31593,
-      "forks": 2766,
-      "openIssues": 173,
+      "stars": 36406,
+      "forks": 3212,
+      "openIssues": 219,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T06:37:12Z",
+      "repoUpdatedAt": "2026-12-27T06:41:37Z",
       "rating": 9.1,
       "dimensions": {
         "usefulness": 9.3,
@@ -4925,11 +5077,11 @@
       "branch": "main",
       "path": "skills/react-view-transitions",
       "source": "Vercel Labs",
-      "stars": 31593,
-      "forks": 2766,
-      "openIssues": 173,
+      "stars": 36406,
+      "forks": 3212,
+      "openIssues": 219,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T06:37:12Z",
+      "repoUpdatedAt": "2026-12-27T06:41:37Z",
       "rating": 9.1,
       "dimensions": {
         "usefulness": 9.3,
@@ -4999,11 +5151,11 @@
       "branch": "main",
       "path": "skills/vercel-cli-with-tokens",
       "source": "Vercel Labs",
-      "stars": 31593,
-      "forks": 2766,
-      "openIssues": 173,
+      "stars": 36406,
+      "forks": 3212,
+      "openIssues": 219,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T06:37:12Z",
+      "repoUpdatedAt": "2026-12-27T06:41:37Z",
       "rating": 9.1,
       "dimensions": {
         "usefulness": 9.3,
@@ -5077,9 +5229,9 @@
       "branch": "main",
       "path": "skills/.curated/notion-research-documentation",
       "source": "OpenAI",
-      "stars": 27650,
-      "forks": 1872,
-      "repoUpdatedAt": "2026-09-27T05:59:00Z",
+      "stars": 30835,
+      "forks": 2221,
+      "repoUpdatedAt": "2026-12-27T07:09:20Z",
       "rating": 9.1,
       "dimensions": {
         "usefulness": 9.4,
@@ -5133,7 +5285,7 @@
         "en": "Organized outputs, automations, or knowledge assets"
       },
       "license": "NOASSERTION",
-      "openIssues": 298,
+      "openIssues": 305,
       "available": true
     },
     {
@@ -5153,11 +5305,11 @@
       "branch": "main",
       "path": "skills/.curated/chatgpt-apps",
       "source": "OpenAI",
-      "stars": 27650,
-      "forks": 1872,
-      "openIssues": 298,
+      "stars": 30835,
+      "forks": 2221,
+      "openIssues": 305,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T05:59:00Z",
+      "repoUpdatedAt": "2026-12-27T07:09:20Z",
       "rating": 9.1,
       "dimensions": {
         "usefulness": 9.3,
@@ -5229,11 +5381,11 @@
       "branch": "main",
       "path": "skills/.curated/cli-creator",
       "source": "OpenAI",
-      "stars": 27650,
-      "forks": 1872,
-      "openIssues": 298,
+      "stars": 30835,
+      "forks": 2221,
+      "openIssues": 305,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T05:59:00Z",
+      "repoUpdatedAt": "2026-12-27T07:09:20Z",
       "rating": 9.1,
       "dimensions": {
         "usefulness": 9.3,
@@ -5306,11 +5458,11 @@
       "branch": "main",
       "path": "skills/.curated/cloudflare-deploy",
       "source": "OpenAI",
-      "stars": 27650,
-      "forks": 1872,
-      "openIssues": 298,
+      "stars": 30835,
+      "forks": 2221,
+      "openIssues": 305,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T05:59:00Z",
+      "repoUpdatedAt": "2026-12-27T07:09:20Z",
       "rating": 9.1,
       "dimensions": {
         "usefulness": 9.3,
@@ -5381,11 +5533,11 @@
       "branch": "main",
       "path": "skills/.curated/figma-implement-design",
       "source": "OpenAI",
-      "stars": 27650,
-      "forks": 1872,
-      "openIssues": 298,
+      "stars": 30835,
+      "forks": 2221,
+      "openIssues": 305,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T05:59:00Z",
+      "repoUpdatedAt": "2026-12-27T07:09:20Z",
       "rating": 9.1,
       "dimensions": {
         "usefulness": 9.3,
@@ -5456,11 +5608,11 @@
       "branch": "main",
       "path": "skills/.curated/gh-address-comments",
       "source": "OpenAI",
-      "stars": 27650,
-      "forks": 1872,
-      "openIssues": 298,
+      "stars": 30835,
+      "forks": 2221,
+      "openIssues": 305,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T05:59:00Z",
+      "repoUpdatedAt": "2026-12-27T07:09:20Z",
       "rating": 9.1,
       "dimensions": {
         "usefulness": 9.3,
@@ -5532,11 +5684,11 @@
       "branch": "main",
       "path": "skills/.curated/gh-fix-ci",
       "source": "OpenAI",
-      "stars": 27650,
-      "forks": 1872,
-      "openIssues": 298,
+      "stars": 30835,
+      "forks": 2221,
+      "openIssues": 305,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T05:59:00Z",
+      "repoUpdatedAt": "2026-12-27T07:09:20Z",
       "rating": 9.1,
       "dimensions": {
         "usefulness": 9.3,
@@ -5610,11 +5762,11 @@
       "branch": "main",
       "path": "skills/.curated/linear",
       "source": "OpenAI",
-      "stars": 27650,
-      "forks": 1872,
-      "openIssues": 298,
+      "stars": 30835,
+      "forks": 2221,
+      "openIssues": 305,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T05:59:00Z",
+      "repoUpdatedAt": "2026-12-27T07:09:20Z",
       "rating": 9.1,
       "dimensions": {
         "usefulness": 9.3,
@@ -5685,11 +5837,11 @@
       "branch": "main",
       "path": "skills/.curated/migrate-to-codex",
       "source": "OpenAI",
-      "stars": 27650,
-      "forks": 1872,
-      "openIssues": 298,
+      "stars": 30835,
+      "forks": 2221,
+      "openIssues": 305,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T05:59:00Z",
+      "repoUpdatedAt": "2026-12-27T07:09:20Z",
       "rating": 9.1,
       "dimensions": {
         "usefulness": 9.3,
@@ -5759,11 +5911,11 @@
       "branch": "main",
       "path": "skills/.curated/netlify-deploy",
       "source": "OpenAI",
-      "stars": 27650,
-      "forks": 1872,
-      "openIssues": 298,
+      "stars": 30835,
+      "forks": 2221,
+      "openIssues": 305,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T05:59:00Z",
+      "repoUpdatedAt": "2026-12-27T07:09:20Z",
       "rating": 9.1,
       "dimensions": {
         "usefulness": 9.3,
@@ -5835,11 +5987,11 @@
       "branch": "main",
       "path": "skills/.curated/notion-meeting-intelligence",
       "source": "OpenAI",
-      "stars": 27650,
-      "forks": 1872,
-      "openIssues": 298,
+      "stars": 30835,
+      "forks": 2221,
+      "openIssues": 305,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T05:59:00Z",
+      "repoUpdatedAt": "2026-12-27T07:09:20Z",
       "rating": 9.1,
       "dimensions": {
         "usefulness": 9.3,
@@ -5910,11 +6062,11 @@
       "branch": "main",
       "path": "skills/.curated/notion-spec-to-implementation",
       "source": "OpenAI",
-      "stars": 27650,
-      "forks": 1872,
-      "openIssues": 298,
+      "stars": 30835,
+      "forks": 2221,
+      "openIssues": 305,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T05:59:00Z",
+      "repoUpdatedAt": "2026-12-27T07:09:20Z",
       "rating": 9.1,
       "dimensions": {
         "usefulness": 9.3,
@@ -5987,11 +6139,11 @@
       "branch": "main",
       "path": "skills/.curated/render-deploy",
       "source": "OpenAI",
-      "stars": 27650,
-      "forks": 1872,
-      "openIssues": 298,
+      "stars": 30835,
+      "forks": 2221,
+      "openIssues": 305,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T05:59:00Z",
+      "repoUpdatedAt": "2026-12-27T07:09:20Z",
       "rating": 9.1,
       "dimensions": {
         "usefulness": 9.3,
@@ -6063,11 +6215,11 @@
       "branch": "main",
       "path": "skills/.curated/sentry",
       "source": "OpenAI",
-      "stars": 27650,
-      "forks": 1872,
-      "openIssues": 298,
+      "stars": 30835,
+      "forks": 2221,
+      "openIssues": 305,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T05:59:00Z",
+      "repoUpdatedAt": "2026-12-27T07:09:20Z",
       "rating": 9.1,
       "dimensions": {
         "usefulness": 9.3,
@@ -6122,158 +6274,6 @@
       "available": true
     },
     {
-      "id": "openai-speech",
-      "name": "Speech",
-      "description": {
-        "zh": "将文本转换为语音，并控制声音、格式和输出文件。",
-        "en": "Convert text to speech with control over voice, format, and output files."
-      },
-      "category": "media",
-      "professions": [
-        "creator",
-        "marketing",
-        "teacher",
-        "accessibility"
-      ],
-      "repo": "openai/skills",
-      "branch": "main",
-      "path": "skills/.curated/speech",
-      "source": "OpenAI",
-      "stars": 27650,
-      "forks": 1872,
-      "openIssues": 298,
-      "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T05:59:00Z",
-      "rating": 9.1,
-      "dimensions": {
-        "usefulness": 9.3,
-        "reliability": 9.3,
-        "ease": 9,
-        "maintenance": 9.3,
-        "documentation": 9.3,
-        "safety": 8.9
-      },
-      "review": {
-        "zh": "适合音频、图像和视频等非结构化素材的生产与处理。",
-        "en": "Supports production and processing of audio, image, and video assets."
-      },
-      "bestFor": {
-        "zh": "转录、截图、语音与媒体处理",
-        "en": "Transcription, screenshots, speech, and media processing"
-      },
-      "caution": {
-        "zh": "会访问外部服务或修改文件，执行前应确认权限和范围。",
-        "en": "External access or file changes require permission and scope review."
-      },
-      "tags": [
-        "speech",
-        "audio",
-        "tts"
-      ],
-      "official": true,
-      "featured": false,
-      "difficulty": "starter",
-      "maturity": "established",
-      "setupTimeMinutes": 5,
-      "risk": "medium",
-      "platforms": [
-        "cross-platform"
-      ],
-      "permissions": [
-        "network",
-        "filesystem"
-      ],
-      "taskTypes": [
-        "generate",
-        "convert"
-      ],
-      "prerequisites": {
-        "zh": "需要相应媒体文件或生成服务权限。",
-        "en": "Requires media files or access to the relevant generation service."
-      },
-      "outputs": {
-        "zh": "媒体文件、转录文本或处理结果",
-        "en": "Media files, transcripts, or processed outputs"
-      },
-      "available": true
-    },
-    {
-      "id": "openai-transcribe",
-      "name": "Transcribe",
-      "description": {
-        "zh": "把音频或视频转成带说话人和时间信息的可编辑文本。",
-        "en": "Turn audio or video into editable text with speaker and timing context."
-      },
-      "category": "media",
-      "professions": [
-        "researcher",
-        "creator",
-        "operations",
-        "student"
-      ],
-      "repo": "openai/skills",
-      "branch": "main",
-      "path": "skills/.curated/transcribe",
-      "source": "OpenAI",
-      "stars": 27650,
-      "forks": 1872,
-      "openIssues": 298,
-      "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T05:59:00Z",
-      "rating": 9.1,
-      "dimensions": {
-        "usefulness": 9.3,
-        "reliability": 9.3,
-        "ease": 9,
-        "maintenance": 9.3,
-        "documentation": 9.3,
-        "safety": 8.9
-      },
-      "review": {
-        "zh": "适合音频、图像和视频等非结构化素材的生产与处理。",
-        "en": "Supports production and processing of audio, image, and video assets."
-      },
-      "bestFor": {
-        "zh": "转录、截图、语音与媒体处理",
-        "en": "Transcription, screenshots, speech, and media processing"
-      },
-      "caution": {
-        "zh": "会访问外部服务或修改文件，执行前应确认权限和范围。",
-        "en": "External access or file changes require permission and scope review."
-      },
-      "tags": [
-        "transcription",
-        "audio",
-        "video"
-      ],
-      "official": true,
-      "featured": false,
-      "difficulty": "starter",
-      "maturity": "established",
-      "setupTimeMinutes": 5,
-      "risk": "medium",
-      "platforms": [
-        "cross-platform"
-      ],
-      "permissions": [
-        "network",
-        "filesystem"
-      ],
-      "taskTypes": [
-        "transcribe",
-        "summarize"
-      ],
-      "prerequisites": {
-        "zh": "需要相应媒体文件或生成服务权限。",
-        "en": "Requires media files or access to the relevant generation service."
-      },
-      "outputs": {
-        "zh": "媒体文件、转录文本或处理结果",
-        "en": "Media files, transcripts, or processed outputs"
-      },
-      "available": true
-    },
-    {
       "id": "openai-vercel-deploy",
       "name": "Vercel Deploy",
       "description": {
@@ -6291,11 +6291,11 @@
       "branch": "main",
       "path": "skills/.curated/vercel-deploy",
       "source": "OpenAI",
-      "stars": 27650,
-      "forks": 1872,
-      "openIssues": 298,
+      "stars": 30835,
+      "forks": 2221,
+      "openIssues": 305,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T05:59:00Z",
+      "repoUpdatedAt": "2026-12-27T07:09:20Z",
       "rating": 9.1,
       "dimensions": {
         "usefulness": 9.3,
@@ -6366,9 +6366,9 @@
       "branch": "master",
       "path": "content-research-writer",
       "source": "Composio",
-      "stars": 75691,
-      "forks": 8802,
-      "repoUpdatedAt": "2026-09-27T06:24:11Z",
+      "stars": 82301,
+      "forks": 10577,
+      "repoUpdatedAt": "2026-12-27T07:06:01Z",
       "rating": 9,
       "dimensions": {
         "usefulness": 9.2,
@@ -6423,7 +6423,7 @@
         "en": "Structured content, copy, or publishable drafts"
       },
       "license": "NOASSERTION",
-      "openIssues": 1543,
+      "openIssues": 2014,
       "available": true
     },
     {
@@ -6443,9 +6443,9 @@
       "branch": "master",
       "path": "lead-research-assistant",
       "source": "Composio",
-      "stars": 75691,
-      "forks": 8802,
-      "repoUpdatedAt": "2026-09-27T06:24:11Z",
+      "stars": 82301,
+      "forks": 10577,
+      "repoUpdatedAt": "2026-12-27T07:06:01Z",
       "rating": 9,
       "dimensions": {
         "usefulness": 9.1,
@@ -6498,7 +6498,7 @@
         "en": "Lead lists, account briefs, or outreach guidance"
       },
       "license": "NOASSERTION",
-      "openIssues": 1543,
+      "openIssues": 2014,
       "available": true
     },
     {
@@ -6519,11 +6519,11 @@
       "branch": "master",
       "path": "competitive-ads-extractor",
       "source": "Composio",
-      "stars": 75691,
-      "forks": 8802,
-      "openIssues": 1543,
+      "stars": 82301,
+      "forks": 10577,
+      "openIssues": 2014,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T06:24:11Z",
+      "repoUpdatedAt": "2026-12-27T07:06:01Z",
       "rating": 9,
       "dimensions": {
         "usefulness": 9.1,
@@ -6595,11 +6595,11 @@
       "branch": "master",
       "path": "developer-growth-analysis",
       "source": "Composio",
-      "stars": 75691,
-      "forks": 8802,
-      "openIssues": 1543,
+      "stars": 82301,
+      "forks": 10577,
+      "openIssues": 2014,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T06:24:11Z",
+      "repoUpdatedAt": "2026-12-27T07:06:01Z",
       "rating": 9,
       "dimensions": {
         "usefulness": 9.1,
@@ -6671,11 +6671,11 @@
       "branch": "master",
       "path": "file-organizer",
       "source": "Composio",
-      "stars": 75691,
-      "forks": 8802,
-      "openIssues": 1543,
+      "stars": 82301,
+      "forks": 10577,
+      "openIssues": 2014,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T06:24:11Z",
+      "repoUpdatedAt": "2026-12-27T07:06:01Z",
       "rating": 9,
       "dimensions": {
         "usefulness": 9.1,
@@ -6746,11 +6746,11 @@
       "branch": "master",
       "path": "invoice-organizer",
       "source": "Composio",
-      "stars": 75691,
-      "forks": 8802,
-      "openIssues": 1543,
+      "stars": 82301,
+      "forks": 10577,
+      "openIssues": 2014,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T06:24:11Z",
+      "repoUpdatedAt": "2026-12-27T07:06:01Z",
       "rating": 9,
       "dimensions": {
         "usefulness": 9.1,
@@ -6821,11 +6821,11 @@
       "branch": "master",
       "path": "twitter-algorithm-optimizer",
       "source": "Composio",
-      "stars": 75691,
-      "forks": 8802,
-      "openIssues": 1543,
+      "stars": 82301,
+      "forks": 10577,
+      "openIssues": 2014,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T06:24:11Z",
+      "repoUpdatedAt": "2026-12-27T07:06:01Z",
       "rating": 9,
       "dimensions": {
         "usefulness": 9.1,
@@ -6896,11 +6896,11 @@
       "branch": "master",
       "path": "video-downloader",
       "source": "Composio",
-      "stars": 75691,
-      "forks": 8802,
-      "openIssues": 1543,
+      "stars": 82301,
+      "forks": 10577,
+      "openIssues": 2014,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T06:24:11Z",
+      "repoUpdatedAt": "2026-12-27T07:06:01Z",
       "rating": 8.9,
       "dimensions": {
         "usefulness": 9.1,
@@ -6971,11 +6971,11 @@
       "branch": "master",
       "path": "artifacts-builder",
       "source": "Composio",
-      "stars": 75691,
-      "forks": 8802,
-      "openIssues": 1543,
+      "stars": 82301,
+      "forks": 10577,
+      "openIssues": 2014,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T06:24:11Z",
+      "repoUpdatedAt": "2026-12-27T07:06:01Z",
       "rating": 8.8,
       "dimensions": {
         "usefulness": 8.9,
@@ -7048,11 +7048,11 @@
       "branch": "master",
       "path": "connect-apps",
       "source": "Composio",
-      "stars": 75691,
-      "forks": 8802,
-      "openIssues": 1543,
+      "stars": 82301,
+      "forks": 10577,
+      "openIssues": 2014,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T06:24:11Z",
+      "repoUpdatedAt": "2026-12-27T07:06:01Z",
       "rating": 8.8,
       "dimensions": {
         "usefulness": 8.9,
@@ -7125,11 +7125,11 @@
       "branch": "master",
       "path": "domain-name-brainstormer",
       "source": "Composio",
-      "stars": 75691,
-      "forks": 8802,
-      "openIssues": 1543,
+      "stars": 82301,
+      "forks": 10577,
+      "openIssues": 2014,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T06:24:11Z",
+      "repoUpdatedAt": "2026-12-27T07:06:01Z",
       "rating": 8.8,
       "dimensions": {
         "usefulness": 8.9,
@@ -7200,11 +7200,11 @@
       "branch": "master",
       "path": "image-enhancer",
       "source": "Composio",
-      "stars": 75691,
-      "forks": 8802,
-      "openIssues": 1543,
+      "stars": 82301,
+      "forks": 10577,
+      "openIssues": 2014,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T06:24:11Z",
+      "repoUpdatedAt": "2026-12-27T07:06:01Z",
       "rating": 8.8,
       "dimensions": {
         "usefulness": 8.9,
@@ -7274,11 +7274,11 @@
       "branch": "master",
       "path": "langsmith-fetch",
       "source": "Composio",
-      "stars": 75691,
-      "forks": 8802,
-      "openIssues": 1543,
+      "stars": 82301,
+      "forks": 10577,
+      "openIssues": 2014,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T06:24:11Z",
+      "repoUpdatedAt": "2026-12-27T07:06:01Z",
       "rating": 8.8,
       "dimensions": {
         "usefulness": 8.9,
@@ -7351,11 +7351,11 @@
       "branch": "master",
       "path": "skill-share",
       "source": "Composio",
-      "stars": 75691,
-      "forks": 8802,
-      "openIssues": 1543,
+      "stars": 82301,
+      "forks": 10577,
+      "openIssues": 2014,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T06:24:11Z",
+      "repoUpdatedAt": "2026-12-27T07:06:01Z",
       "rating": 8.8,
       "dimensions": {
         "usefulness": 8.9,
@@ -7429,11 +7429,11 @@
       "branch": "master",
       "path": "connect",
       "source": "Composio",
-      "stars": 75691,
-      "forks": 8802,
-      "openIssues": 1543,
+      "stars": 82301,
+      "forks": 10577,
+      "openIssues": 2014,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T06:24:11Z",
+      "repoUpdatedAt": "2026-12-27T07:06:01Z",
       "rating": 8.8,
       "dimensions": {
         "usefulness": 8.9,
@@ -7505,11 +7505,11 @@
       "branch": "master",
       "path": "raffle-winner-picker",
       "source": "Composio",
-      "stars": 75691,
-      "forks": 8802,
-      "openIssues": 1543,
+      "stars": 82301,
+      "forks": 10577,
+      "openIssues": 2014,
       "license": "NOASSERTION",
-      "repoUpdatedAt": "2026-09-27T06:24:11Z",
+      "repoUpdatedAt": "2026-12-27T07:06:01Z",
       "rating": 8.8,
       "dimensions": {
         "usefulness": 8.9,
